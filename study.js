@@ -158,6 +158,17 @@
     return "학습 중";
   }
 
+  function chapterProgressSummary(units, records, phase) {
+    const chapterUnits = units.filter((unit) => unit.phase === phase && unit.path.startsWith("chapters/"));
+    const entries = chapterUnits.map((unit) => records.find((item) => item.id === unit.id)
+      || { id: unit.id, plannedDate: unit.date, sessions: [] });
+    return {
+      total: entries.length,
+      started: entries.filter((entry) => entry.sessions.length).length,
+      explainable: entries.filter((entry) => explanationStreak(entry) >= 3).length,
+    };
+  }
+
   function dueStudyEntries(entries, today = localDateString()) {
     return entries.filter(({ entry }) => {
       const reviewDate = nextReviewDate(entry);
@@ -327,6 +338,7 @@
     module.exports = {
       STUDY_UNITS,
       addDays,
+      chapterProgressSummary,
       daysBetween,
       dueStudyEntries,
       formatDuration,
@@ -861,6 +873,29 @@
       } else {
         focus.textContent = "23일 계획의 학습 기록이 모두 있습니다. 복습 예정일을 확인하세요.";
       }
+
+      dashboard.querySelectorAll("[data-chapter-unit]").forEach((item) => {
+        const unit = STUDY_UNITS.find((candidate) => candidate.id === item.dataset.chapterUnit);
+        if (!unit) return;
+        const entry = unitEntry(unit);
+        const last = entry.sessions[entry.sessions.length - 1];
+        const reviewDate = nextReviewDate(entry);
+        const status = item.querySelector("[data-chapter-status]");
+        status.textContent = last
+          ? `${progressStatus(entry, today)} · 최근 ${last.date}${reviewDate ? ` · 다음 ${reviewDate}` : ""}`
+          : "미시작";
+      });
+
+      dashboard.querySelectorAll("[data-subject-progress]").forEach((subject) => {
+        const phase = `${subject.dataset.subjectProgress}과목`;
+        const result = chapterProgressSummary(STUDY_UNITS, progress, phase);
+        const meter = subject.querySelector("progress");
+        const label = subject.querySelector("[data-subject-summary]");
+        meter.max = result.total;
+        meter.value = result.started;
+        meter.textContent = `${result.started}/${result.total}`;
+        label.textContent = `${result.started}/${result.total} 시작 · ${result.explainable}/${result.total} 설명 가능`;
+      });
 
       plan.replaceChildren();
       entries.forEach(({ unit, entry }) => {

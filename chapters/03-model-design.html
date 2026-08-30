@@ -80,6 +80,21 @@
         <li><strong>5. 구축</strong><span>기준모형, 전처리, 학습, 튜닝</span></li>
         <li><strong>6. 기록</strong><span>버전, 난수 시드(random seed), 변수 정의, 선택 근거</span></li>
       </ol>
+      <figure class="learning-figure visual-flow">
+        <svg viewBox="0 0 760 180" role="img" aria-labelledby="design-flow-title design-flow-desc">
+          <title id="design-flow-title">관측 단위에서 시험까지 이어지는 모형 설계 흐름</title>
+          <desc id="design-flow-desc">고객-월 행과 이탈 목표를 먼저 정하고, 과거 자료를 학습과 검증에, 가장 뒤 기간을 시험에 쓰며 시험 정보가 앞 단계로 돌아가지 않게 막는 흐름이다.</desc>
+          <rect x="12" y="45" width="128" height="72" rx="8" fill="#e8f1fb"/><text x="76" y="75" text-anchor="middle">관측 단위</text><text x="76" y="98" text-anchor="middle">고객-월</text>
+          <path d="M145 81h50" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="200" y="45" width="128" height="72" rx="8" fill="#e8f1fb"/><text x="264" y="75" text-anchor="middle">목표</text><text x="264" y="98" text-anchor="middle">30일 이탈</text>
+          <path d="M333 81h50" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="388" y="45" width="128" height="72" rx="8" fill="#eaf7ef"/><text x="452" y="75" text-anchor="middle">학습·검증</text><text x="452" y="98" text-anchor="middle">과거 1~10월</text>
+          <path d="M521 81h50" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)"/>
+          <rect x="576" y="45" width="128" height="72" rx="8" fill="#fff1df"/><text x="640" y="75" text-anchor="middle">시험</text><text x="640" y="98" text-anchor="middle">뒤 11~12월</text>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="currentColor"/></marker></defs>
+        </svg>
+        <figcaption>2과목에서 만든 행은 “고객”이 아니라 <strong>고객-월</strong>이다. 10월까지 아는 행동으로 다음 30일 이탈을 예측하고, 뒤 기간은 마지막 확인용으로 남긴다.</figcaption>
+      </figure>
 
       <article id="problem-types" class="concept">
         <h3>1. 먼저 관측 단위와 목표를 고정한다</h3>
@@ -192,6 +207,17 @@
           </tbody>
         </table>
       </div>
+      <figure class="learning-figure concept-figure">
+        <svg viewBox="0 0 760 200" role="img" aria-labelledby="leak-title leak-desc">
+          <title id="leak-title">올바른 전처리와 데이터 누수 비교</title>
+          <desc id="leak-desc">왼쪽은 학습 데이터로 평균을 구해 검증과 시험에 적용한다. 오른쪽은 전체 데이터 평균을 먼저 구해 시험 정보가 학습에 섞이는 누수다.</desc>
+          <text x="190" y="25" text-anchor="middle">올바른 순서</text><text x="565" y="25" text-anchor="middle">누수 순서</text>
+          <rect x="35" y="50" width="130" height="48" rx="8" fill="#eaf7ef"/><text x="100" y="79" text-anchor="middle">학습 평균 52</text><path d="M170 74h55" stroke="currentColor" stroke-width="2" marker-end="url(#leak-arrow)"/><rect x="230" y="50" width="120" height="48" rx="8" fill="#e8f1fb"/><text x="290" y="79" text-anchor="middle">변환 기준</text><path d="M290 103v38" stroke="currentColor" stroke-width="2"/><path d="M290 141H135M290 141h155" stroke="currentColor" stroke-width="2"/><text x="135" y="170" text-anchor="middle">검증에 적용</text><text x="445" y="170" text-anchor="middle">시험에 적용</text>
+          <rect x="445" y="50" width="160" height="48" rx="8" fill="#ffe5e5"/><text x="525" y="79" text-anchor="middle">전체 평균 57</text><path d="M610 74h55" stroke="currentColor" stroke-width="2" marker-end="url(#leak-arrow)"/><rect x="670" y="50" width="70" height="48" rx="8" fill="#ffe5e5"/><text x="705" y="79" text-anchor="middle">학습</text><text x="585" y="125" text-anchor="middle">시험 분포가 평균에 이미 반영됨</text>
+          <defs><marker id="leak-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="currentColor"/></marker></defs>
+        </svg>
+        <figcaption>시험 고객의 값까지 평균 57에 넣으면, 실제 운영 때는 알 수 없던 시험 분포를 미리 본 셈이다. 분할 뒤 학습 집합의 평균 52만 <code>fit</code>한다.</figcaption>
+      </figure>
 
       <article class="concept">
         <h3>1. 무작위·층화·시간순 분할</h3>
@@ -221,7 +247,7 @@
           데이터베이스에 열이 존재한다는 사실과 예측 시점에 사용할 수 있다는 사실은 다르다.
         </p>
         <aside class="warning">
-          <h3>시험과 실기의 혼동 지점</h3>
+          <h3>분할에서 흔히 넘는 평가 경계</h3>
           <ul>
             <li><strong>검증 ≠ 시험:</strong> 검증은 선택에 쓰고, 시험은 선택 완료 뒤 한 번 확인한다.</li>
             <li><strong>seed ≠ 성능 향상:</strong> seed는 재현성을 주지만 대표성과 공정성을 자동 보장하지 않는다.</li>
@@ -235,7 +261,7 @@
 
     <section id="recall" aria-labelledby="recall-title">
       <p class="eyebrow">5분 · 답을 보지 않고 떠올리기</p>
-      <h2 id="recall-title">먼저 답해 보고 펼쳐 보세요</h2>
+      <h2 id="recall-title">설계 근거를 스스로 설명해 보기</h2>
       <div class="details-list">
         <details><summary>1. 모형 선정 전에 고정할 네 가지는?</summary><p>업무 질문, 관측 단위, 목표변수, 성공 기준과 운영 제약이다.</p></details>
         <details><summary>2. 연속형·범주형·무레이블 데이터의 대표 문제 유형은?</summary><p>각각 회귀, 분류, 군집이다.</p></details>
@@ -261,8 +287,8 @@
         </li>
         <li>
           <p>기준모형의 주된 목적은?</p>
-          <ol class="choices" type="A"><li>복잡한 모형의 성능을 무조건 높인다.</li><li>후보모형의 추가 가치를 비교할 기준을 만든다.</li><li>시험 데이터를 학습에 포함한다.</li><li>하이퍼파라미터 수를 늘린다.</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 기준모형은 비교 출발점이다. A·D는 보장되지 않고 C는 평가 경계를 훼손한다.</p></details>
+          <ol class="choices" type="A"><li>단순 규칙 자체의 예측 성능을 최대화한다.</li><li>후보모형의 추가 가치를 비교할 기준을 만든다.</li><li>학습 집합의 표본 수를 늘린다.</li><li>하이퍼파라미터 탐색 범위를 정한다.</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 기준모형은 복잡한 후보가 단순 규칙보다 얼마나 나아졌는지 비교하는 출발점이다. A는 기준모형을 최적화하는 일로 목적이 다르고, C·D는 데이터 양·탐색 범위를 바꾸는 별도 절차다.</p></details>
         </li>
         <li>
           <p>하이퍼파라미터 선택에 주로 사용하는 데이터는?</p>
@@ -291,7 +317,7 @@
         </li>
         <li>
           <p><code>random_state</code>를 정수로 고정하는 주된 효과는?</p>
-          <ol class="choices" type="A"><li>누수를 자동 제거한다.</li><li>클래스 불균형을 자동 해결한다.</li><li>무작위 절차를 재현할 수 있게 한다.</li><li>항상 같은 정확도를 보장한다.</li></ol>
+          <ol class="choices" type="A"><li>전처리 누수를 발견하는 기준을 만든다.</li><li>각 분할의 클래스 비율을 맞춘다.</li><li>무작위 절차를 재현할 수 있게 한다.</li><li>서로 다른 표본에서도 점수를 같게 만든다.</li></ol>
           <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 난수 절차를 재현한다. 누수·불균형은 별도 설계 문제이며, 데이터·코드가 바뀌면 정확도도 달라질 수 있다.</p></details>
         </li>
         <li>
@@ -301,8 +327,8 @@
         </li>
         <li>
           <p>시험 데이터 성능을 본 뒤 변수를 바꾸고 다시 시험하는 일을 반복하면 생기는 문제는?</p>
-          <ol class="choices" type="A"><li>시험 데이터가 선택 과정에 간접 참여한다.</li><li>학습 표본이 자동 증가한다.</li><li>모형이 항상 단순해진다.</li><li>재현성이 자동 개선된다.</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 시험 결과에 맞춰 선택했으므로 시험 집합에 과적합할 수 있다. B·C·D는 그 반복에서 따라오지 않는다.</p></details>
+          <ol class="choices" type="A"><li>시험 데이터가 선택 과정에 간접 참여한다.</li><li>검증 집합의 표본 수가 늘어난다.</li><li>학습 손실이 기준모형보다 작아진다.</li><li>난수 시드의 효과가 사라진다.</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 시험 결과에 맞춰 변수를 고르면 시험 집합에도 과적합할 수 있다. B는 집합 크기, C는 학습 적합, D는 재현성의 문제로 이 반복의 결과가 아니다.</p></details>
         </li>
       </ol>
     </section>
@@ -331,12 +357,12 @@ X_train, X_test, y_train, y_test = train_test_split(
 
     <section class="panel finish" aria-labelledby="finish-title">
       <p class="eyebrow">마무리</p>
-      <h2 id="finish-title">30초 설계 설명</h2>
-      <p>“질문과 관측 단위 → 목표변수 → 후보와 기준모형 → 환경 → 분할 → 누수 차단” 순서로 말한다.</p>
+      <h2 id="finish-title">왜 이 분할이 공정한지 설명하기</h2>
+      <p>고객-월 행에서 어떤 시점의 정보를 쓰고 무엇을 예측하는지 먼저 말한다. 그다음 단순 기준모형과 후보를 검증 집합에서 비교하고, 뒤 기간의 시험 자료는 선택이 끝날 때까지 건드리지 않는 이유를 설명한다.</p>
     </section>
 
     <aside class="panel compact" aria-labelledby="related-title">
-      <p class="eyebrow">개념 연결</p><h2 id="related-title">함께 볼 개념</h2>
+      <p class="eyebrow">설계를 완성하는 다음 질문</p><h2 id="related-title">문제 정의·변환·평가로 잇기</h2>
       <ul class="steps">
         <li><strong>전제</strong><span><a href="01-analysis-planning.html#problem">업무 질문과 분석 목표 정의</a></span></li>
         <li><strong>적용</strong><span><a href="02-preprocessing.html#transform">학습 경계 안의 변수 변환</a></span></li>
@@ -346,10 +372,10 @@ X_train, X_test, y_train, y_test = train_test_split(
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">근거와 추가 학습</p>
-      <h2 id="sources-title">이 단원을 만든 자료</h2>
+      <p class="eyebrow">분할 원칙을 확인한 자료</p>
+      <h2 id="sources-title">분할·누수 판단의 근거</h2>
       <ul class="sources">
-        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
+        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제기준 적용기간 2024-01-01~2026-12-31, 확인일 2026-08-31</li>
         <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html">scikit-learn train_test_split API</a> — 분할·층화·재현성 인자</li>
         <li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn 교차검증 안내</a> — 학습·검증과 분할 전략</li>
         <li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn 흔한 함정</a> — 전처리 불일치와 데이터 누수</li>
@@ -364,7 +390,7 @@ X_train, X_test, y_train, y_test = train_test_split(
   </main>
 
   <footer>
-    <div class="page narrow"><p>설명과 문제는 공식·1차 자료를 대조해 새로 작성했다.</p></div>
+    <div class="page narrow"><p>분할 기준은 실제 예측 시점에 알 수 있는 정보만 남기는지로 다시 확인한다.</p></div>
   </footer>
   <script src="../study.js" defer></script>
 </body>

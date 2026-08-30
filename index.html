@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="빅데이터분석기사 제13회 필기 준비를 위한 학습 계획·개념 연결·문제 풀이 자료">
+  <meta name="description" content="처음 배우는 사람도 기초부터 따라갈 수 있는 빅데이터분석기사 필기 교재와 진도표">
   <title>빅데이터분석기사 학습</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -15,15 +15,17 @@
       <p class="eyebrow">제13회 필기 · 2026년 9월 5일</p>
       <h1>빅데이터분석기사 학습</h1>
       <p class="lede">
-        진단 결과를 기준으로 3과목부터 보강한다. 개념을 연결해 이해하고, 회상과 문제 풀이로 확인한다.
+        처음 공부한다면 기초 안내와 1과목부터 읽고, 이미 진단을 마쳤다면 취약 과목부터 보강한다.
+        설명을 읽은 뒤에는 회상 질문과 문제로 이해한 내용을 점검한다.
       </p>
-      <p class="status"><strong>구성:</strong> 12개 단원 · 회상 172개 · 단원문제 172개 · 종합문제 115개 · 실기 연결</p>
+      <p class="status"><strong>구성:</strong> 기초 안내 · 공식 12개 단원 · 회상 · 단원문제 · 종합문제 · 실기 연결</p>
     </div>
   </header>
 
   <nav class="top-nav" aria-label="학습 자료 탐색">
     <div class="page nav-links">
       <a href="#dashboard">학습 현황</a>
+      <a href="chapters/00-foundations.html">처음 시작</a>
       <a href="#chapters">과목별 단원</a>
       <a href="#supplements">집중훈련</a>
       <a href="review/quick-review.html">개념 연결</a>
@@ -42,6 +44,21 @@
         <a class="button secondary" href="review/exam-guide.html">일정·준비물 확인</a>
       </div>
 
+      <div class="learning-routes" aria-label="학습 경로 선택">
+        <article>
+          <p class="eyebrow">처음 배우는 경우</p>
+          <h3>기초 → 1과목 → 2과목 → 3과목 → 4과목</h3>
+          <p>용어와 수식 읽는 법부터 시작해 데이터가 수집되고, 정리되고, 모형과 의사결정으로 이어지는 순서다.</p>
+          <a class="button" href="chapters/00-foundations.html">기초 안내부터 시작</a>
+        </article>
+        <article>
+          <p class="eyebrow">진단을 마친 경우</p>
+          <h3>취약 과목부터 보강</h3>
+          <p>현재 진단에서는 3과목이 과락 기준선이므로 3 → 2 → 4 → 1과목 순서가 효율적이다. 이 순서는 입문 순서가 아니라 개인 보강 순서다.</p>
+          <a class="button secondary" href="chapters/03-model-design.html?unit=day-01">3과목 보강 시작</a>
+        </article>
+      </div>
+
       <div class="score-grid" aria-label="진단 점수와 목표">
         <article><strong>46/80</strong><span>현재 진단</span></article>
         <article><strong>48/80</strong><span>공식 최저점 환산</span></article>
@@ -57,9 +74,57 @@
       </div>
       <div class="dashboard-focus" data-study-focus>오늘 학습을 계산 중이다.</div>
 
+      <section class="chapter-progress" aria-labelledby="chapter-progress-title" data-chapter-progress>
+        <div class="chapter-progress-heading">
+          <div>
+            <p class="eyebrow">공식 12단원</p>
+            <h3 id="chapter-progress-title">과목별 진도와 바로가기</h3>
+          </div>
+          <p class="muted">상태는 각 단원 아래에서 남긴 학습 기록을 기준으로 갱신된다.</p>
+        </div>
+        <div class="subject-progress-grid">
+          <article class="subject-progress" data-subject-progress="1">
+            <div><h4>1과목 · 분석기획</h4><span data-subject-summary>0/3 시작</span></div>
+            <progress max="3" value="0" aria-label="1과목 시작한 단원 수">0/3</progress>
+            <ul>
+              <li data-chapter-unit="day-16"><a href="chapters/01-bigdata-understanding.html?unit=day-16">빅데이터의 이해</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-17"><a href="chapters/01-analysis-planning.html?unit=day-17">데이터분석 계획</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-18"><a href="chapters/01-collection-storage.html?unit=day-18">수집·저장 계획</a><span data-chapter-status>미시작</span></li>
+            </ul>
+          </article>
+          <article class="subject-progress" data-subject-progress="2">
+            <div><h4>2과목 · 탐색</h4><span data-subject-summary>0/3 시작</span></div>
+            <progress max="3" value="0" aria-label="2과목 시작한 단원 수">0/3</progress>
+            <ul>
+              <li data-chapter-unit="day-08"><a href="chapters/02-preprocessing.html?unit=day-08">데이터 전처리</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-09"><a href="chapters/02-exploration.html?unit=day-09">데이터 탐색</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-10"><a href="chapters/02-statistics.html?unit=day-10">통계기법 이해</a><span data-chapter-status>미시작</span></li>
+            </ul>
+          </article>
+          <article class="subject-progress" data-subject-progress="3">
+            <div><h4>3과목 · 모델링</h4><span data-subject-summary>0/4 시작</span></div>
+            <progress max="4" value="0" aria-label="3과목 시작한 단원 수">0/4</progress>
+            <ul>
+              <li data-chapter-unit="day-01"><a href="chapters/03-model-design.html?unit=day-01">모형 설계·분할</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-02"><a href="chapters/03-regression.html?unit=day-02">회귀·로지스틱</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-03"><a href="chapters/03-classification.html?unit=day-03">나무·신경망·SVM</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-04"><a href="chapters/03-unsupervised-advanced.html?unit=day-04">비지도·고급기법</a><span data-chapter-status>미시작</span></li>
+            </ul>
+          </article>
+          <article class="subject-progress" data-subject-progress="4">
+            <div><h4>4과목 · 결과해석</h4><span data-subject-summary>0/2 시작</span></div>
+            <progress max="2" value="0" aria-label="4과목 시작한 단원 수">0/2</progress>
+            <ul>
+              <li data-chapter-unit="day-13"><a href="chapters/04-evaluation-improvement.html?unit=day-13">모형 평가·개선</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-14"><a href="chapters/04-interpretation-utilization.html?unit=day-14">결과 해석·활용</a><span data-chapter-status>미시작</span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
       <details class="study-plan-disclosure">
-        <summary>23일 권장 계획과 날짜 조정</summary>
-        <p>취약한 3과목부터 시작해 <strong>3과목 → 2과목 → 4과목 → 1과목 → 최종복습</strong> 순서로 진행한다. 계획일은 여기서 바꿀 수 있다.</p>
+        <summary>개인 진단용 23일 계획과 날짜 조정</summary>
+        <p>이 계획은 진단 결과가 있는 학습자를 위한 보강 순서다. 처음 공부한다면 위 기초 안내와 공식 과목 순서를 먼저 따른다. 계획일은 여기서 바꿀 수 있다.</p>
         <ol class="study-plan" data-study-plan></ol>
       </details>
       <p class="source-note">학습 기록과 변경한 날짜는 현재 브라우저에 저장된다. 기기를 바꾸기 전에는 화면 아래 <strong>저장한 카드</strong>에서 전체 JSON 백업을 내려받는다.</p>
@@ -79,7 +144,7 @@
     <section id="chapters" aria-labelledby="chapters-title">
       <p class="eyebrow">공식 범위 목차</p>
       <h2 id="chapters-title">1과목 · 빅데이터 분석기획</h2>
-      <p class="source-note">아래 목차는 공식 과목 순서다. 실제 학습은 위 23일 계획의 우선순위를 따른다.</p>
+      <p class="source-note">처음 공부할 때는 아래 공식 과목 순서가 개념의 선수관계를 이해하기 쉽다. 진단 결과가 있다면 위 개인 보강 순서를 사용한다.</p>
       <div class="chapter-grid">
         <article class="chapter-card">
           <div>
@@ -207,7 +272,7 @@
             <h3>연관성·군집·고급 분석기법</h3>
             <p>연관지표·군집법과 PCA·시계열·베이지안·앙상블·비모수 기법의 적용 경계를 다룬다.</p>
             <ul class="tags" aria-label="단원 특징">
-              <li>약 55분</li><li>회상 15개</li><li>문제 15개</li><li>Python</li>
+              <li>약 85분</li><li>회상 15개</li><li>문제 15개</li><li>Python</li>
             </ul>
           </div>
           <a class="button" href="chapters/03-unsupervised-advanced.html">단원 학습</a>
@@ -366,19 +431,19 @@
         </article>
       </div>
       <p class="source-note">
-        범위 기준: <a href="https://www.dataq.or.kr/www/sub/a_07.do">한국데이터산업진흥원 데이터자격시험</a>
+        범위 기준: <a href="https://www.dataq.or.kr/www/sub/a_07.do">한국데이터산업진흥원 데이터자격시험</a> · 출제기준 적용기간 2024-01-01~2026-12-31 · 확인일 2026-08-31. 2027년 기준이 공고되면 범위를 다시 확인해야 한다.
       </p>
     </section>
 
     <section id="method" aria-labelledby="method-title">
       <p class="eyebrow">한 단원 사용법</p>
-      <h2 id="method-title">25분 학습 루프</h2>
+      <h2 id="method-title">한 번에 한 학습 블록씩</h2>
       <ol class="steps">
-        <li><strong>3분</strong><span>사전 질문에 답해 현재 기억을 확인하세요.</span></li>
-        <li><strong>10분</strong><span>핵심 관계와 오해하기 쉬운 경계를 읽으세요.</span></li>
-        <li><strong>5분</strong><span>화면을 가리고 회상 질문에 답하세요.</span></li>
-        <li><strong>5분</strong><span>객관식 문제를 풀고 선택 근거를 확인하세요.</span></li>
-        <li><strong>2분+</strong><span>필요한 단원은 Python 예제로 검증하세요.</span></li>
+        <li><strong>질문</strong><span>사전 질문으로 이미 아는 내용과 모르는 내용을 가른다.</span></li>
+        <li><strong>설명</strong><span>사례와 그림을 따라가며 용어·수식이 필요한 이유를 이해한다.</span></li>
+        <li><strong>회상</strong><span>화면을 덮고 개념을 자기 말로 설명한다.</span></li>
+        <li><strong>문제</strong><span>비슷한 선택지 사이에서 적용 조건과 근거를 고른다.</span></li>
+        <li><strong>검증</strong><span>필요한 단원은 계산이나 Python 예제로 결과를 재현한다.</span></li>
       </ol>
       <p class="source-note">학습 완료는 페이지 열람이 아니라 회상과 문제 풀이 뒤에 판단한다. 각 페이지 아래에서 실제 학습일과 현재 상태를 기록한다. 회상과 간격 복습의 근거는 <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger &amp; Karpicke(2006)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/19076480/">Cepeda 등(2008)</a>을 참고했다. 1·3·7·14일 간격은 이 사이트의 단순 시작 규칙이며 공식 권고가 아니다.</p>
     </section>
@@ -404,7 +469,7 @@
 
   <footer>
     <div class="page">
-      <p>빅데이터분석기사 제13회 학습 자료 · 기준일 2026-08-13</p>
+      <p>빅데이터분석기사 학습 자료 · 출제기준·운영정보 확인일 2026-08-31</p>
     </div>
   </footer>
   <script src="study.js" defer></script>

@@ -56,7 +56,7 @@
     </section>
 
     <section id="meaning" aria-labelledby="meaning-title">
-      <p class="eyebrow">핵심 1 · 정의와 특성</p><h2 id="meaning-title">데이터 특성과 처리 체계를 함께 본다</h2>
+      <p class="eyebrow">용량이 아니라 처리 조건</p><h2 id="meaning-title">데이터 특성과 처리 체계를 함께 본다</h2>
       <ol class="concept-map">
         <li><strong>Volume</strong><span>기존 방식에 부담이 되는 규모</span></li>
         <li><strong>Variety</strong><span>형식·출처·의미의 다양성</span></li>
@@ -110,7 +110,7 @@
     </section>
 
     <section id="value" aria-labelledby="value-title">
-      <p class="eyebrow">핵심 2 · 지식과 분석 가치</p><h2 id="value-title">원시 사실이 행동으로 이어질 때 가치가 생긴다</h2>
+      <p class="eyebrow">관측값을 의사결정으로</p><h2 id="value-title">원시 사실이 행동으로 이어질 때 가치가 생긴다</h2>
       <article class="concept">
         <h3>1. 데이터·정보·지식·지혜(DIKW)는 변환의 방향을 설명하는 개념 지도다</h3>
         <ol class="steps">
@@ -151,7 +151,7 @@
     </section>
 
     <section id="organization-ai" aria-labelledby="organization-ai-title">
-      <p class="eyebrow">핵심 3 · 조직과 인공지능</p><h2 id="organization-ai-title">분석 역량은 기술만으로 운영되지 않는다</h2>
+      <p class="eyebrow">사람·책임·학습 시스템</p><h2 id="organization-ai-title">분석 역량은 기술만으로 운영되지 않는다</h2>
       <article class="concept">
         <h3>1. 분석조직은 통제와 현장 이해 사이에서 균형을 잡는다</h3>
         <div class="table-wrap" tabindex="0" aria-label="분석조직 운영 형태 비교">
@@ -193,7 +193,7 @@
     </section>
 
     <section id="architecture" aria-labelledby="architecture-title">
-      <p class="eyebrow">핵심 4 · 기술과 역할</p><h2 id="architecture-title">제품 이름보다 흐름과 책임을 본다</h2>
+      <p class="eyebrow">역할로 읽는 플랫폼</p><h2 id="architecture-title">제품 이름보다 흐름과 책임을 본다</h2>
       <p>NIST 빅데이터 참조 아키텍처는 특정 제품 조합이 아니라 상호작용하는 역할로 시스템을 설명한다. 하나의 조직이나 제품이 여러 역할을 맡을 수 있다.</p>
       <div class="table-wrap" tabindex="0" aria-label="NIST 빅데이터 참조 아키텍처 역할">
         <table>
@@ -208,6 +208,17 @@
         </table>
       </div>
       <p>관리와 보안·개인정보보호는 마지막 한 단계가 아니라 모든 역할과 생애주기를 가로지른다. 데이터 흐름은 대체로 수집 → 준비 → 분석 → 시각화 → 접근·행동으로 볼 수 있고, 분석은 전체 생애주기의 일부다.</p>
+      <figure class="learning-figure visual-flow concept-figure">
+        <svg viewBox="0 0 720 150" role="img" aria-labelledby="lifecycle-title lifecycle-desc">
+          <title id="lifecycle-title">데이터 생애주기</title>
+          <desc id="lifecycle-desc">수집한 데이터가 저장, 품질 확인, 분석, 의사결정으로 이어지고 결과가 다시 수집과 문제 정의를 바꾸는 순환 흐름이다.</desc>
+          <path d="M118 75H220M278 75H380M438 75H540M598 75H675M675 75C690 15 45 15 60 53" fill="none" stroke="currentColor" stroke-width="3" marker-end="url(#arrow)"/>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>
+          <g fill="none" stroke="currentColor" stroke-width="2"><rect x="18" y="48" width="100" height="54" rx="8"/><rect x="178" y="48" width="100" height="54" rx="8"/><rect x="338" y="48" width="100" height="54" rx="8"/><rect x="498" y="48" width="100" height="54" rx="8"/></g>
+          <g text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-size="17"><text x="68" y="75">수집</text><text x="228" y="75">저장·품질</text><text x="388" y="75">분석</text><text x="548" y="75">판단·행동</text></g>
+        </svg>
+        <figcaption>데이터는 저장만으로 가치가 생기지 않는다. 품질과 권한을 확인한 분석 결과가 실제 행동으로 쓰이고, 그 결과가 다음 수집·문제 정의를 바꾼다.</figcaption>
+      </figure>
 
       <div class="table-wrap" tabindex="0" aria-label="대표 빅데이터 플랫폼 구성요소">
         <table>
@@ -236,7 +247,7 @@
     </section>
 
     <section id="risk" aria-labelledby="risk-title">
-      <p class="eyebrow">핵심 5 · 기회와 위험</p><h2 id="risk-title">분석 가능하다는 것과 사용해도 된다는 것은 다르다</h2>
+      <p class="eyebrow">가치와 피해를 함께 계산하기</p><h2 id="risk-title">분석 가능하다는 것과 사용해도 된다는 것은 다르다</h2>
       <div class="two-columns">
         <article class="panel"><h3>대표 기회</h3><ul><li>이상 징후의 조기 탐지</li><li>개인화와 자원 배분</li><li>운영 병목과 낭비 발견</li><li>새로운 서비스·연구 가능성</li></ul></article>
         <article class="panel"><h3>대표 위험</h3><ul><li>개인정보 침해와 목적 외 이용</li><li>대표성 부족·역사적 편향의 확대</li><li>잘못된 상관관계와 자동화 과신</li><li>보안·독점·디지털 격차</li></ul></article>
@@ -255,7 +266,7 @@
     </section>
 
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">7분 · 답을 보지 않고 떠올리기</p><h2 id="recall-title">먼저 답해 보고 펼쳐 보세요</h2>
+      <p class="eyebrow">7분 · 회상 점검</p><h2 id="recall-title">개념 사이의 경계를 스스로 설명하기</h2>
       <div class="details-list">
         <details><summary>1. NIST 정의에서 데이터 특성 외에 함께 요구되는 것은?</summary><p>효율적인 저장·조작·분석을 위한 확장 가능한 아키텍처다.</p></details>
         <details><summary>2. 3V는 무엇인가?</summary><p>규모(Volume), 다양성(Variety), 속도(Velocity)다.</p></details>
@@ -279,27 +290,27 @@
     <section id="quiz" aria-labelledby="quiz-title">
       <p class="eyebrow">16분 · 자체 제작 문제</p><h2 id="quiz-title">16문제로 정의의 경계를 확인하기</h2>
       <ol class="quiz-list">
-        <li><p>빅데이터에 대한 설명으로 가장 적절한 것은?</p><ol type="A"><li>정해진 용량 기준을 넘는 모든 파일이다.</li><li>비정형 데이터만을 뜻한다.</li><li>데이터 특성 때문에 확장 가능한 저장·처리·분석 구조가 필요한 경우다.</li><li>분산 저장된 데이터는 크기와 관계없이 모두 빅데이터다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 절대 크기나 형식 하나가 아니라 규모·다양성·속도·변동성 등의 특성과 필요한 처리 구조를 함께 본다.</p></details></li>
+        <li><p>빅데이터에 대한 설명으로 가장 적절한 것은?</p><ol type="A"><li>파일 하나의 용량이 기준을 넘으면 처리 방식과 관계없이 빅데이터다.</li><li>여러 형식의 원본을 모은 경우에만 빅데이터라고 한다.</li><li>데이터 특성 때문에 확장 가능한 저장·처리·분석 구조가 필요한 경우다.</li><li>분산 저장을 사용하면 데이터 규모와 지연시간 요구는 판단 대상이 아니다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 규모·다양성·속도·변동성과 필요한 처리 구조를 함께 본다. A는 용량만, B는 다양성만, D는 구현 방식만으로 판단하는 오류다.</p></details></li>
         <li><p>다음 중 속도(Velocity)의 문제에 가장 가까운 것은?</p><ol type="A"><li>영상과 표를 함께 저장한다.</li><li>결제 이상을 수 초 안에 탐지해야 한다.</li><li>누적 로그가 수 PB에 이르렀다.</li><li>측정값에 오류가 많다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 생성·유입·처리와 응답의 시간 요구다. A는 다양성, C는 규모, D는 신뢰성에 가깝다.</p></details></li>
-        <li><p>빅데이터의 V 특성에 관한 판단으로 옳은 것은?</p><ol type="A"><li>모든 기관이 동일한 5V를 정의한다.</li><li>3V 이외의 특성은 모두 틀린 표현이다.</li><li>가치는 데이터 용량과 같은 뜻이다.</li><li>설명 틀에 따라 신뢰성·가치·변동성 등이 추가될 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 목록의 구성은 문헌마다 다르므로 용어의 의미와 문맥을 판단한다.</p></details></li>
-        <li><p>반정형 데이터의 예로 가장 적절한 것은?</p><ol type="A"><li>고정 스키마의 주문 테이블</li><li>키와 중첩 구조를 가진 JSON 이벤트</li><li>원시 음성 파형</li><li>종이 설문지</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> JSON은 키와 구조를 자체적으로 포함하지만 행·열이 고정될 필요는 없다.</p></details></li>
-        <li><p>DIKW에서 수치에 “최근 3일 반품 건수”라는 맥락을 붙인 단계는?</p><ol type="A"><li>Data</li><li>Information</li><li>Knowledge</li><li>Wisdom</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 원시 관측값에 의미와 관계를 부여해 정보가 된다.</p></details></li>
-        <li><p>예측 분석에서 처방 분석으로 넘어갈 때 추가로 가장 필요한 것은?</p><ol type="A"><li>미래 값의 추정만 반복한다.</li><li>효용·비용·자원·정책 제약을 반영한다.</li><li>모든 변수를 비정형으로 바꾼다.</li><li>상관계수를 인과효과로 해석한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 처방은 가능한 행동 가운데 목적과 제약을 만족하는 선택을 만든다.</p></details></li>
-        <li><p>NIST 참조 아키텍처에서 처리·저장·전송 인프라를 제공하는 역할은?</p><ol type="A"><li>데이터 소비자</li><li>시스템 조정자</li><li>빅데이터 프레임워크 제공자</li><li>데이터 제공자</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 응용 제공자는 생애주기 기능을, 프레임워크 제공자는 그 기반 인프라를 제공한다.</p></details></li>
-        <li><p>수평 확장(scale-out)의 설명은?</p><ol type="A"><li>한 서버의 CPU와 메모리만 증설한다.</li><li>여러 노드를 추가해 부하를 나눈다.</li><li>데이터를 모두 한 파일로 합친다.</li><li>분석 결과를 시각화한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 여러 노드를 추가하는 방식이며 분산 운영 복잡성도 생긴다.</p></details></li>
-        <li><p>빅데이터가 많을수록 자동으로 분석 품질이 좋아진다는 주장에 대한 반례는?</p><ol type="A"><li>대표성 없는 표본이 같은 방식으로 더 많이 수집된다.</li><li>메타데이터가 관리된다.</li><li>검증 자료가 분리된다.</li><li>업무 지표가 사전에 정해진다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 체계적 선택 편향은 관측 수 증가만으로 사라지지 않는다.</p></details></li>
-        <li><p>진단 분석에서 발견한 강한 연관을 원인으로 단정할 수 없는 이유는?</p><ol type="A"><li>데이터가 정형이기 때문이다.</li><li>교란과 역인과 같은 대안 설명이 남기 때문이다.</li><li>기술 분석보다 항상 자료가 적기 때문이다.</li><li>분산 처리를 사용하기 때문이다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 인과 주장은 대안 설명을 통제하는 별도 설계가 필요하다.</p></details></li>
-        <li><p>보안과 개인정보보호를 적용하는 시점으로 가장 적절한 것은?</p><ol type="A"><li>분석 결과를 공개하기 직전에만</li><li>데이터를 삭제할 때만</li><li>수집부터 이용·보관·파기까지 생애주기 전체에</li><li>모형 정확도가 낮을 때만</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 위험 관리는 하나의 후처리 단계가 아니라 모든 역할과 단계에 걸친다.</p></details></li>
-        <li><p>데이터 가치 평가로 가장 적절한 것은?</p><ol type="A"><li>저장한 바이트 수만 센다.</li><li>수집 가능한 데이터는 모두 무기한 보관한다.</li><li>의사결정 편익에서 수집·운영·위험 비용을 함께 고려한다.</li><li>예측 정확도만 높으면 가치는 확정된다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 모형 점수는 중간 지표이며 실제 행동의 편익·비용·위험이 최종 가치 판단에 들어간다.</p></details></li>
-        <li><p>집중형 분석조직에 관한 설명으로 가장 적절한 것은?</p><ol type="A"><li>현업 부서마다 서로 다른 표준을 쓰기 쉽다.</li><li>전문가와 공통 도구를 모으기 좋지만 현업과 거리가 생길 수 있다.</li><li>책임 구분이 필요하지 않다.</li><li>모든 조직에 항상 가장 우수하다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 전문성과 표준화가 강점이지만 업무 맥락과 실행 속도를 보완해야 한다.</p></details></li>
-        <li><p>중앙 조직이 공통 플랫폼을 관리하고 현업 분석가가 부서 과제를 수행한다. 가장 가까운 형태는?</p><ol type="A"><li>연합형</li><li>완전 집중형</li><li>외부 위탁형만 가능</li><li>분석조직이 없는 형태</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 중앙의 표준화와 현업의 문제 해결을 결합하는 연합형 사례다.</p></details></li>
-        <li><p>AI·머신러닝·딥러닝의 관계로 옳은 것은?</p><ol type="A"><li>세 용어는 언제나 같은 뜻이다.</li><li>딥러닝이 AI 전체를 포함한다.</li><li>머신러닝은 AI의 한 접근이고 딥러닝은 머신러닝의 한 갈래다.</li><li>규칙 기반 시스템만 머신러닝이다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 일반적인 포함 관계는 AI ⊃ 머신러닝 ⊃ 딥러닝이다.</p></details></li>
-        <li><p>빅데이터와 AI에 관한 판단으로 옳은 것은?</p><ol type="A"><li>대용량 저장소를 만들면 곧바로 AI가 완성된다.</li><li>모든 빅데이터 분석은 딥러닝이다.</li><li>AI는 항상 대규모 학습 데이터가 있어야만 가능하다.</li><li>빅데이터 기반은 AI에 쓰일 수 있지만 둘은 같은 개념이 아니다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 빅데이터는 데이터 생애주기와 처리 기반, AI는 지능적 작업을 수행하는 방법과 시스템에 초점이 있다.</p></details></li>
+        <li><p>빅데이터의 V 특성에 관한 판단으로 옳은 것은?</p><ol type="A"><li>3V는 규모·신뢰성·가치의 조합을 뜻한다.</li><li>5V는 NIST가 정한 단 하나의 공식 목록이다.</li><li>Value는 데이터의 저장 용량을 나타내는 지표다.</li><li>설명 틀에 따라 신뢰성·가치·변동성 등이 추가될 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> V 목록은 문헌의 설명 목적에 따라 확장된다. A는 3V의 구성, B는 목록의 지위, C는 가치의 뜻을 잘못 연결했다.</p></details></li>
+        <li><p>반정형 데이터의 예로 가장 적절한 것은?</p><ol type="A"><li>고정 스키마의 주문 테이블</li><li>키와 중첩 구조를 가진 JSON 이벤트</li><li>원시 음성 파형</li><li>종이 설문지</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> JSON은 키·태그와 중첩 구조를 스스로 가지되 행·열 스키마가 고정되지 않는다는 조건이 핵심이다. A는 스키마가 고정된 정형 데이터이고, C는 내용에서 특징을 추출해야 하는 비정형 데이터다.</p></details></li>
+        <li><p>DIKW에서 수치에 “최근 3일 반품 건수”라는 맥락을 붙인 단계는?</p><ol type="A"><li>Data</li><li>Information</li><li>Knowledge</li><li>Wisdom</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 관측값 38·40·42에 기간·대상·측정 의미를 붙였으므로 Information이다. C는 포장 변경 뒤 반품이 늘었다는 패턴 해석, D는 그 해석을 바탕으로 행동을 고르는 단계다.</p></details></li>
+        <li><p>예측 분석에서 처방 분석으로 넘어갈 때 추가로 가장 필요한 것은?</p><ol type="A"><li>예측확률이 높은 대상을 순서대로 나열한다.</li><li>효용·비용·자원·정책 제약을 반영한다.</li><li>예측모형의 평균오차가 낮은지 다시 계산한다.</li><li>과거 행동과 결과의 상관계수가 큰지 확인한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 처방은 가능한 행동 중 목적과 제약을 만족하는 선택을 만든다. A·C·D는 예측의 순위·성능·연관을 다루지만 행동의 비용과 제약을 최적화하지 않는다.</p></details></li>
+        <li><p>NIST 참조 아키텍처에서 처리·저장·전송 인프라를 제공하는 역할은?</p><ol type="A"><li>데이터 소비자</li><li>시스템 조정자</li><li>빅데이터 프레임워크 제공자</li><li>데이터 제공자</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 처리·저장·전송이라는 기반 인프라의 책임이 결정 조건이다. B는 요구·정책과 전체 조정, A는 결과 사용, D는 원천 생성·제공을 맡으며 응용 제공자는 이 인프라 위에서 수집·분석 기능을 제공한다.</p></details></li>
+        <li><p>수평 확장(scale-out)의 설명은?</p><ol type="A"><li>기존 서버의 CPU·메모리·디스크를 늘린다.</li><li>여러 노드를 추가해 부하를 나눈다.</li><li>한 노드의 데이터를 더 큰 블록으로 재배치한다.</li><li>처리 작업을 더 작은 순차 배치로 나눈다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> scale-out은 노드를 추가해 용량·병렬성을 늘린다. A는 scale-up이고 C·D는 데이터·작업 구성의 조정이지 장비 수를 늘리는 확장이 아니다.</p></details></li>
+        <li><p>빅데이터가 많을수록 분석 품질도 높아진다는 주장에 대한 반례는?</p><ol type="A"><li>대표성 없는 표본이 같은 방식으로 더 많이 수집된다.</li><li>수집 경로별 누락률을 비교해 보정 가능성을 점검한다.</li><li>시간 순서로 검증 자료를 분리한다.</li><li>업무 지표와 오류 비용을 사전에 정한다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 같은 집단만 과대표집하면 관측 수가 늘어도 선택 편향은 남는다. B~D는 편향·일반화 가능성을 점검하거나 평가를 설계하는 조치다.</p></details></li>
+        <li><p>진단 분석에서 발견한 강한 연관을 원인으로 단정할 수 없는 이유는?</p><ol type="A"><li>관측 단위가 행·열로 정리돼 있기 때문이다.</li><li>교란과 역인과 같은 대안 설명이 남기 때문이다.</li><li>관찰 기간이 길면 연관의 방향이 바뀔 수 있기 때문이다.</li><li>분산 처리가 집계값의 상관계수를 계산하기 때문이다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 인과 주장은 교란·역인과·선택 편향 같은 대안 설명을 통제하는 별도 설계가 필요하다. C·D는 분석에서 점검할 수 있지만 연관만으로 인과를 단정할 수 없는 일반적 이유는 아니다.</p></details></li>
+        <li><p>보안과 개인정보보호를 적용하는 시점으로 가장 적절한 것은?</p><ol type="A"><li>저장소에 적재한 뒤 접근 권한을 설정하는 단계</li><li>외부 제공을 검토할 때 재식별 위험을 평가하는 단계</li><li>수집부터 이용·보관·파기까지 생애주기 전체에</li><li>모형을 운영 환경에 배포할 때 감사기록을 남기는 단계</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 생애주기 전체의 통제가 필요하다. A·B·D는 각각 중요한 통제 지점이지만 그 시점만 관리하면 수집·처리·보관 중의 위험이 남는다.</p></details></li>
+        <li><p>데이터 가치 평가로 가장 적절한 것은?</p><ol type="A"><li>저장한 기간과 데이터량을 합산해 비교한다.</li><li>예측 정확도 개선폭을 비용과 분리해 평가한다.</li><li>의사결정 편익에서 수집·운영·위험 비용을 함께 고려한다.</li><li>재사용 가능성이 높으면 목적별 권한·품질 검토 없이 가치를 인정한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 최종 가치는 행동의 편익과 비용·위험의 차이다. B는 유용한 중간 지표지만 오류 비용과 실제 사용을 빼면 가치 자체를 말하지 못한다.</p></details></li>
+        <li><p>집중형 분석조직에 관한 설명으로 가장 적절한 것은?</p><ol type="A"><li>현업 부서가 지표와 도구를 독자적으로 정하기 쉽다.</li><li>전문가와 공통 도구를 모으기 좋지만 현업과 거리가 생길 수 있다.</li><li>중앙 조직은 표준만 정하고 데이터 품질 책임을 갖지 않는다.</li><li>현업의 요청은 공통 플랫폼과 무관하게 별도 방식으로 처리한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 집중형은 전문성·표준화에 강점이 있지만 현장 문제를 늦게 이해할 위험이 있다. A는 분산형에 가깝고 C·D는 중앙 조직의 책임과 공통 기반 역할을 빠뜨린다.</p></details></li>
+        <li><p>중앙 조직이 공통 플랫폼을 관리하고 현업 분석가가 부서 과제를 수행한다. 가장 가까운 형태는?</p><ol type="A"><li>연합형</li><li>집중형</li><li>분산형</li><li>외부 위탁형</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 중앙의 공통 표준·플랫폼과 현업의 문제 해결을 결합한 연합형이다. B는 실행 인력까지 중앙에 집중하고, C는 공통 기반의 중앙 역할이 약하며, D는 조직 내부 운영 형태가 아니다.</p></details></li>
+        <li><p>AI·머신러닝·딥러닝의 관계로 옳은 것은?</p><ol type="A"><li>머신러닝은 규칙을 사람이 작성한 AI만을 가리킨다.</li><li>딥러닝은 AI 전체보다 넓은 개념이다.</li><li>머신러닝은 AI의 한 접근이고 딥러닝은 머신러닝의 한 갈래다.</li><li>딥러닝은 데이터에서 규칙을 학습하지 않는 분석 기법이다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 일반적인 포함 관계는 AI ⊃ 머신러닝 ⊃ 딥러닝이다. A는 규칙 기반 접근과 학습을 혼동했고 B·D는 포함 관계와 학습 방식을 거꾸로 말한다.</p></details></li>
+        <li><p>빅데이터와 AI에 관한 판단으로 옳은 것은?</p><ol type="A"><li>대용량 저장소는 학습 목표·라벨·검증 설계까지 대신한다.</li><li>AI는 신경망 학습만을 뜻하므로 규칙 기반 추론이나 통계모형 기반 의사결정은 AI와 무관하다.</li><li>AI의 범위는 지도학습 모형으로 한정된다.</li><li>빅데이터 기반은 AI에 쓰일 수 있지만 둘은 같은 개념이 아니다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 빅데이터는 수집·저장·처리의 데이터 기반, AI는 지능적 작업을 수행하는 방법·시스템이다. B는 AI 범위를 신경망 학습으로 좁혀 규칙 기반 추론을 배제한 가장 가까운 오류이고, A는 데이터 기반이 학습 목표·라벨·검증을 대신한다고 본 오류다.</p></details></li>
       </ol>
     </section>
 
     <aside class="panel compact" aria-labelledby="related-title">
-      <p class="eyebrow">개념 연결</p><h2 id="related-title">함께 볼 개념</h2>
+      <p class="eyebrow">정의에서 설계로</p><h2 id="related-title">빅데이터 특성을 과제·저장·평가에 적용하기</h2>
       <ul class="steps">
         <li><strong>적용</strong><span><a href="01-analysis-planning.html#problem">업무 목표를 분석 문제로 바꾸는 기준</a></span></li>
         <li><strong>적용</strong><span><a href="01-collection-storage.html#storage">처리 요구에 맞는 저장 기술 선택</a></span></li>
@@ -309,7 +320,7 @@
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">근거와 더 읽을 거리</p><h2 id="sources-title">공식·1차 자료</h2>
+      <p class="eyebrow">정의와 구조를 확인한 원문</p><h2 id="sources-title">NIST 프레임워크와 DATAQ 출제범위</h2>
       <ul class="sources">
         <li><a href="https://csrc.nist.gov/Topics/Technologies/big-data">NIST CSRC · Big Data 정의</a> — 규모·다양성·속도·변동성과 확장 가능한 아키텍처.</li>
         <li><a href="https://www.nist.gov/itl/big-data-nist/documents/nbdif-version-20-final">NIST Big Data Interoperability Framework Version 2.0</a> — 개념, 용어와 전체 프레임워크.</li>
@@ -317,7 +328,7 @@
         <li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST · AI Risk Management Framework</a> — AI 시스템의 특성과 위험 관리 관점.</li>
         <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">한국데이터산업진흥원 · 빅데이터분석기사 출제범위</a> — 단원 범위의 기준.</li>
       </ul>
-      <p class="source-note">설명은 위 자료를 토대로 새로 작성했다. V의 개수처럼 문헌별 표현이 다른 내용은 하나의 절대 목록으로 단정하지 않았다.</p>
+      <p class="source-note">DATAQ 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 설명은 위 자료를 토대로 새로 작성했고, V의 개수처럼 문헌별 표현이 다른 내용은 하나의 절대 목록으로 단정하지 않았다.</p>
     </section>
 
     <nav class="bottom-nav" aria-label="다음 단원"><a href="../index.html">← 학습 홈</a><a href="01-analysis-planning.html">다음: 분석계획 →</a></nav>

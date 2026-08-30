@@ -31,32 +31,31 @@ python examples/practical_pipeline.py
 # 원하는 위치에 예측 저장
 python examples/practical_pipeline.py --output predictions.csv</code></pre>
       <p><a class="button secondary" href="../examples/practical_pipeline.py" download>실행 파일 내려받기</a></p>
-      <p class="muted"><code>pip install</code> 명령은 로컬 연습용이다. 실제 시험에서는 제공 패키지만 사용할 수 있으며 추가 설치는 허용되지 않는다. 이 예제는 학습용 흐름이며 의료 판단에 쓰는 모형이 아니다.</p>
+      <p class="muted"><code>pip install</code> 명령은 내 컴퓨터에서만 쓰는 연습용이다. 이 예제는 공식 문제·공식 답안·공식 실기 패키지가 아니며, 의료 판단에 쓰는 모형도 아니다.</p>
     </section>
 
     <section id="environment" aria-labelledby="environment-title">
       <p class="eyebrow">DATAQ 공식 체험환경</p><h2 id="environment-title">코드보다 먼저 실행 조건에 적응한다</h2>
+      <p>아래 항목은 링크한 DATAQ 체험환경과 공개 가이드에서 확인할 수 있는 사용 연습의 기준이다. <strong>2026년 8월 31일 현재 제13회 실기의 회차별 패키지·버전·제출 형식 세부사항은 아직 모두 공지되지 않았다.</strong> 이번 회차에 실제로 적용되는 조건은 시험 전 DATAQ 공지와 체험환경 안내가 정한다.</p>
       <ul class="check-list">
-        <li>시험은 Chrome 기반 CBT 환경에서 진행된다.</li>
-        <li>문제마다 R 또는 Python을 선택할 수 있다.</li>
-        <li>한 줄 실행, 자동완성, 단축키와 그래프 기능은 제공되지 않는다.</li>
-        <li>코드 실행 시간은 1분으로 제한된다.</li>
-        <li>시험 환경에 제공된 패키지만 사용할 수 있고 추가 패키지를 설치할 수 없다.</li>
-        <li>제2유형 CSV는 문제에서 요구한 파일명·열·행·인덱스 조건을 정확히 맞춘다.</li>
-        <li>패키지와 버전을 포함한 환경은 회차별로 달라질 수 있으므로 응시 회차의 공식 안내를 다시 확인한다.</li>
+        <li>공개 체험환경에서 Chrome 기반 CBT 조작을 직접 확인한다.</li>
+        <li>공개 가이드에서 R 또는 Python 선택 방식과 제공 기능을 확인하되, 제13회에도 같은 조건이라고 가정하지 않는다.</li>
+        <li>공개 가이드에는 코드 실행 시간은 1분으로 제한된다고 적혀 있다. 자동완성·단축키·그래프 기능과 함께 체험에서 확인하되, 회차 안내가 다르면 회차 안내를 따른다.</li>
+        <li>공개 가이드에는 제공된 패키지만 쓰며 추가 패키지를 설치할 수 없다고 적혀 있다. 정확한 패키지와 버전은 회차별 공식 안내를 확인한다.</li>
+        <li>CSV 제출형 문제는 그 문제에 적힌 파일명·열 순서·행 수·인덱스 조건을 그대로 따른다. 이 예제의 출력 형식은 연습용이다.</li>
       </ul>
       <p><a class="button" href="https://dataq.goorm.io/exam/3/%EC%B2%B4%ED%97%98%ED%95%98%EA%B8%B0/quiz/1">공식 실기 체험환경 열기</a> <a class="button secondary" href="https://kr.object.gov-ncloudstorage.com/dataq/dataq-10th/%5BK-DATA%5D%20%EB%B9%85%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D%EA%B8%B0%EC%82%AC%20%EC%8B%A4%EA%B8%B0%20%EC%B2%B4%ED%97%98%ED%99%98%EA%B2%BD%20%EA%B0%80%EC%9D%B4%EB%93%9C_250605.pdf">체험환경 가이드(PDF)</a></p>
-      <aside class="warning"><h3>체험 문제의 용도</h3><p>체험 문제는 CBT 조작과 실행 환경을 확인하기 위한 자료다. 실제 시험의 문항 유형·난도·출제 경향을 보장하지 않는다.</p></aside>
+      <aside class="warning"><h3>체험 문제의 용도</h3><p>체험 문제는 CBT 조작과 실행 환경을 확인하는 공식 자료다. 반면 이 페이지의 데이터·코드·질문은 출제범위를 참고해 만든 자체 연습이다. 둘 다 실제 시험의 문항 유형·난도·출제 경향을 보장하지 않는다.</p></aside>
     </section>
 
     <section id="flow" aria-labelledby="flow-title">
       <p class="eyebrow">전체 흐름</p><h2 id="flow-title">각 단계가 다음 단계의 경계를 만든다</h2>
-      <p class="muted">다음 흐름은 공식 출제범위를 바탕으로 재구성한 자체 연습이며, 실제 시험 풀이 절차를 그대로 재현한 것이 아니다.</p>
-      <article class="concept"><h3>1. 읽기와 품질 점검</h3><p><code>pd.read_csv</code> 뒤에 목표값이 0·1인지 확인하고, 연습을 위해 일부 <code>mean area</code> 값에 만든 결측은 파이프라인 안에서 처리한다. 자료형·행 수·결측·중복·목표 분포는 모형보다 먼저 확인할 항목이다.</p></article>
-      <article class="concept"><h3>2. 분할과 파생변수</h3><p>반지름/둘레 비율과 고정 경계의 질감 구간을 만든다. 두 변수 모두 한 행의 현재 입력만 사용해 미래 정보나 전체 자료의 통계량을 보지 않는다. 그 뒤 목표 비율을 보존한 학습·시험 분할로 최종 평가 자료를 봉인한다.</p></article>
-      <article class="concept"><h3>3. 전처리 파이프라인</h3><p>수치형은 중앙값 대체와 표준화, 범주형은 최빈값 대체와 원-핫 인코딩을 적용한다. <code>ColumnTransformer</code>와 <code>Pipeline</code>으로 묶었기 때문에 교차검증의 각 학습 폴드에서만 대체값·평균·범주 목록을 학습한다.</p></article>
-      <article class="concept"><h3>4. 기준모형과 후보 비교</h3><p>해석 가능한 로지스틱 회귀를 기준선으로 두고 랜덤 포레스트와 비교한다. 학습 자료 안의 5-fold 층화 교차검증 ROC-AUC로 후보를 고르며, 최종 시험 자료는 이 선택에 쓰지 않는다.</p></article>
-      <article class="concept"><h3>5. 독립 평가와 저장</h3><p>선택이 끝난 모형을 전체 학습 자료에 적합하고 시험 ROC-AUC·F1을 한 번 계산한다. 행 ID, 실제값, 예측값, 악성 확률을 CSV로 저장해 후속 검토가 가능하게 한다.</p></article>
+      <p class="muted">다음은 현행 출제범위(2024-01-01~2026-12-31, 2026-08-31 확인)를 참고해 만든 자체 연습 흐름이다. 실제 제13회 문제의 풀이 순서나 제출 형식을 재현한 것이 아니다.</p>
+      <article class="concept"><h3>1. 읽기와 품질 점검</h3><p><code>pd.read_csv</code>로 파일을 읽은 뒤 먼저 행·열 수와 자료형을 본다. 목표값이 0과 1인지, 결측과 중복 행이 몇 개인지, 양성 비율이 한쪽으로 치우쳤는지를 적는다. 예제에서 일부 <code>mean area</code>에 넣은 결측은 실수로 생긴 누락을 흉내 낸 것이다. 이 확인을 먼저 해야 숫자로 읽힌 코드값이나 잘못된 목표 열을 모형이 학습하는 일을 막을 수 있다.</p></article>
+      <article class="concept"><h3>2. 분할과 파생변수</h3><p>반지름/둘레 비율과 고정 경계의 질감 구간을 만든다. 둘 다 같은 행의 측정값만 써서 계산하므로, 다른 환자의 평균이나 나중에 확정되는 결과를 끌어오지 않는다. 그 다음 양성 비율을 비슷하게 유지한 학습·시험 분할을 만든다. 시험 행은 후보 모형과 임계값을 고르는 동안 열어 보지 않는 최종 확인용 자료다.</p></article>
+      <article class="concept"><h3>3. 전처리 파이프라인</h3><p>수치형 열은 학습 행의 중앙값으로 결측을 채우고 평균 0, 표준편차 1이 되도록 표준화한다. 범주형 열은 학습 행의 최빈값으로 채운 뒤 범주마다 0·1 열을 만든다. <code>ColumnTransformer</code>와 <code>Pipeline</code>에 이 순서를 넣으면, 교차검증마다 각 학습 폴드에서만 중앙값·평균·범주 목록을 배운다. 검증 폴드는 그 값을 적용만 하므로 평가 자료의 분포가 미리 새지 않는다.</p></article>
+      <article class="concept"><h3>4. 기준모형과 후보 비교</h3><p>먼저 계수와 확률을 설명하기 쉬운 로지스틱 회귀를 기준선으로 둔다. 같은 전처리 뒤 랜덤 포레스트도 후보로 두고, 학습 자료 안에서 5-fold 층화 교차검증 ROC-AUC 평균을 비교한다. 점수 차이가 작으면 정밀도·재현율, 실행 시간, 확률 보정과 설명 가능성도 함께 살핀다. 최종 시험 자료는 이 선택에 쓰지 않는다.</p></article>
+      <article class="concept"><h3>5. 독립 평가와 저장</h3><p>후보 선택이 끝난 뒤에만 선택한 모형을 전체 학습 자료에 다시 맞추고 시험 자료에서 ROC-AUC와 F1을 한 번 계산한다. 행 ID, 실제값, 예측값, 양성 확률을 CSV로 남기면 어떤 행이 틀렸는지 다시 확인할 수 있다. 이 CSV는 예제의 검토 기록일 뿐, 시험에서 요구하는 제출 파일 형식의 본보기가 아니다.</p></article>
     </section>
 
     <section id="code" aria-labelledby="code-title">
@@ -80,7 +79,7 @@ cv_auc = cross_val_score(
     cv=StratifiedKFold(5, shuffle=True, random_state=42),
     scoring="roc_auc",
 ).mean()</code></pre>
-      <p>전체 자료를 먼저 <code>fit_transform</code>한 뒤 교차검증하는 코드보다 길지만, 평가 폴드가 중앙값과 스케일에 들어가지 않는다는 계약이 코드 구조에 남는다.</p>
+      <p>전체 자료를 먼저 <code>fit_transform</code>하면 검증 행의 중앙값과 평균이 학습 단계에 섞인다. 이 코드는 전처리와 모형을 한 파이프라인에 넣어, 각 교차검증에서 학습 폴드만 <code>fit</code>하고 검증 폴드는 <code>transform</code>하게 만든다.</p>
     </section>
 
     <section id="checks" aria-labelledby="checks-title">

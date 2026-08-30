@@ -6,6 +6,7 @@ const path = require("node:path");
 const {
   STUDY_UNITS,
   addDays,
+  chapterProgressSummary,
   commitStudyData,
   daysBetween,
   dueStudyEntries,
@@ -102,6 +103,13 @@ const resetProgress = parseProgress(JSON.stringify([{
 }]))[0];
 assert.equal(nextReviewDate(resetProgress), "2026-08-17", "실패 뒤 첫 성공은 1일 간격부터 다시 시작한다");
 assert.equal(progressStatus(resetProgress, "2026-08-16"), "학습 중");
+assert.deepEqual(chapterProgressSummary(STUDY_UNITS, [], "3과목"), { total: 4, started: 0, explainable: 0 });
+let explainableProgress = [];
+explainableProgress = recordStudySession(explainableProgress, "day-01", "2026-08-13", "2026-08-13", "explain");
+explainableProgress = recordStudySession(explainableProgress, "day-01", "2026-08-13", "2026-08-14", "explain");
+explainableProgress = recordStudySession(explainableProgress, "day-01", "2026-08-13", "2026-08-17", "explain");
+assert.deepEqual(chapterProgressSummary(STUDY_UNITS, explainableProgress, "3과목"), { total: 4, started: 1, explainable: 1 });
+assert.deepEqual(chapterProgressSummary(STUDY_UNITS, progress, "1과목"), { total: 3, started: 0, explainable: 0 });
 assert.equal(addDays("2026-08-13", 1), "2026-08-14");
 assert.equal(daysBetween("2026-08-13", "2026-09-05"), 23);
 assert.equal(localDateString(new Date(2026, 7, 13, 23, 30)), "2026-08-13");

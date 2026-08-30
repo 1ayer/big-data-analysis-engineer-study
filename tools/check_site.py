@@ -31,15 +31,35 @@ class PageParser(HTMLParser):
         self.misconception_slots = 0
         self.misconception_fields = 0
         self.data_attrs = set()
+        self.data_attr_counts = Counter()
         self.text_parts = []
         self.quiz_answers = []
         self.quiz_subject = None
         self.in_quiz_answer = False
+        self.figure_count = 0
+        self.figcaption_count = 0
+        self.svg_count = 0
+        self.svg_title_count = 0
+        self.svg_desc_count = 0
+        self.in_svg = False
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
-        self.data_attrs.update(key for key in values if key.startswith("data-"))
+        data_attrs = [key for key in values if key.startswith("data-")]
+        self.data_attrs.update(data_attrs)
+        self.data_attr_counts.update(data_attrs)
         frame = (tag, values)
+        if tag == "figure":
+            self.figure_count += 1
+        if tag == "figcaption":
+            self.figcaption_count += 1
+        if tag == "svg":
+            self.svg_count += 1
+            self.in_svg = True
+        if self.in_svg and tag == "title":
+            self.svg_title_count += 1
+        if self.in_svg and tag == "desc":
+            self.svg_desc_count += 1
         if tag == "html":
             self.lang = values.get("lang")
         if tag == "title":
@@ -92,6 +112,8 @@ class PageParser(HTMLParser):
                 self.quiz_subject = None
             if opened_tag == "section" and attrs.get("id") == self.section:
                 self.section = None
+            if opened_tag == "svg":
+                self.in_svg = False
             if opened_tag == tag:
                 break
 
@@ -115,8 +137,8 @@ def check():
     parsed = {path: parse_page(path) for path in pages}
     errors = []
 
-    if len(pages) != 20:
-        errors.append(f"HTML {len(pages)}개(학습 사이트는 정확히 20개 필요)")
+    if len(pages) != 21:
+        errors.append(f"HTML {len(pages)}개(학습 사이트는 정확히 21개 필요)")
 
     for path, page in parsed.items():
         label = path.relative_to(ROOT)
@@ -138,6 +160,35 @@ def check():
                 errors.append(f"{label}: 객관식 {page.quiz_count}개(최소 10개)")
             if page.source_links < 2:
                 errors.append(f"{label}: 외부 출처 {page.source_links}개(최소 2개)")
+            if page.figure_count < 1:
+                errors.append(f"{label}: 개념 관계를 설명하는 figure가 필요합니다")
+            if page.figcaption_count != page.figure_count:
+                errors.append(f"{label}: 모든 figure에 figcaption이 필요합니다")
+            if page.svg_count and (page.svg_title_count < page.svg_count or page.svg_desc_count < page.svg_count):
+                errors.append(f"{label}: 모든 SVG에 title과 desc가 필요합니다")
+            answer_counts = Counter(answer for _, answer in page.quiz_answers)
+            if len(page.quiz_answers) != page.quiz_count:
+                errors.append(f"{label}: 문제 수와 정답 해설 수가 같아야 합니다({page.quiz_count}/{len(page.quiz_answers)})")
+            missing_answers = set("ABCD") - set(answer_counts)
+            if missing_answers:
+                errors.append(f"{label}: 단원문제 정답 위치에 {sorted(missing_answers)}가 없습니다({dict(answer_counts)})")
+            if len(set(answer_counts.values())) == 1:
+                errors.append(f"{label}: 단원문제 정답 위치를 기계적으로 균등 배치하지 않습니다({dict(answer_counts)})")
+
+            if path.name != "00-foundations.html":
+                source_text = path.read_text(encoding="utf-8")
+                for value in ("2024-01-01~2026-12-31", "2026-08-31"):
+                    if value not in source_text:
+                        errors.append(f"{label}: 공식 출제기준 정보 '{value}'가 필요합니다")
+                for phrase in (
+                    "먼저 답해 보고 펼쳐 보세요",
+                    ">개념 연결<",
+                    ">함께 볼 개념<",
+                    ">이 단원을 만든 자료<",
+                    "설명과 문제는 공식·1차 자료를 대조해 새로 작성했다.",
+                ):
+                    if phrase in source_text:
+                        errors.append(f"{label}: 반복 템플릿 문구 '{phrase.strip('<>')}'를 문맥에 맞게 고칩니다")
 
         if path.name == "mock-exam.html":
             if page.quiz_count != 80:
@@ -154,8 +205,10 @@ def check():
                 errors.append(f"{label}: 120분 타이머 연결 속성이 모두 필요합니다")
             for subject in ("1", "2", "3", "4"):
                 answer_counts = Counter(answer for item_subject, answer in page.quiz_answers if item_subject == subject)
-                if answer_counts != Counter({answer: 5 for answer in "ABCD"}):
-                    errors.append(f"{label}: {subject}과목 정답 위치는 A~D 각 5개여야 합니다({dict(answer_counts)})")
+                if set(answer_counts) != set("ABCD"):
+                    errors.append(f"{label}: {subject}과목 정답 위치에 A~D가 모두 필요합니다({dict(answer_counts)})")
+                if len(set(answer_counts.values())) == 1:
+                    errors.append(f"{label}: {subject}과목 정답 위치를 기계적으로 균등 배치하지 않습니다({dict(answer_counts)})")
             answer_rows = re.findall(r'<p><strong>[1-4]과목:</strong>(.*?)</p>', path.read_text(encoding="utf-8"), re.S)
             answer_key = {int(number): answer for number, answer in re.findall(r"(\d+)\s+([ABCD])", " ".join(answer_rows))}
             quiz_key = dict(enumerate((answer for _, answer in page.quiz_answers), start=1))
@@ -163,8 +216,14 @@ def check():
                 errors.append(f"{label}: 전체 정답표가 문항별 정답과 일치해야 합니다")
 
         text = " ".join(page.text_parts)
-        if path.name == "index.html" and "data-study-dashboard" not in page.data_attrs:
-            errors.append(f"{label}: 학습 현황 대시보드가 필요합니다")
+        if path.name == "index.html":
+            if "data-study-dashboard" not in page.data_attrs:
+                errors.append(f"{label}: 학습 현황 대시보드가 필요합니다")
+            if "data-chapter-progress" not in page.data_attrs or page.data_attr_counts["data-chapter-unit"] != 12:
+                errors.append(f"{label}: 공식 12단원 진도판과 단원 연결이 필요합니다")
+            for value in ("2024-01-01~2026-12-31", "2026-08-31", "chapters/00-foundations.html"):
+                if value not in path.read_text(encoding="utf-8"):
+                    errors.append(f"{label}: 공식 기준 또는 기초 안내 '{value}'가 필요합니다")
 
         if path.name == "exam-guide.html":
             if page.source_links < 5:
@@ -183,8 +242,16 @@ def check():
             errors.append(f"{label}: 문제 {page.quiz_count}개(정확히 {expected_quizzes[path.name]}개 필요)")
         if path.name == "modeling-challenge.html":
             answer_counts = Counter(answer for _, answer in page.quiz_answers)
-            if answer_counts != Counter({answer: 5 for answer in "ABCD"}):
-                errors.append(f"{label}: 정답 위치는 A~D 각 5개여야 합니다({dict(answer_counts)})")
+            if set(answer_counts) != set("ABCD"):
+                errors.append(f"{label}: 정답 위치에 A~D가 모두 필요합니다({dict(answer_counts)})")
+            if len(set(answer_counts.values())) == 1:
+                errors.append(f"{label}: 정답 위치를 기계적으로 균등 배치하지 않습니다({dict(answer_counts)})")
+        if path.name == "formula-drills.html":
+            answer_counts = Counter(answer for _, answer in page.quiz_answers)
+            if set(answer_counts) != set("ABCD"):
+                errors.append(f"{label}: 정답 위치에 A~D가 모두 필요합니다({dict(answer_counts)})")
+            if len(set(answer_counts.values())) == 1:
+                errors.append(f"{label}: 정답 위치를 기계적으로 균등 배치하지 않습니다({dict(answer_counts)})")
 
         if path.name == "misconception-lab.html":
             if page.misconception_slots != 7:
@@ -213,6 +280,10 @@ def check():
             if not target.exists():
                 errors.append(f"{label}: 없는 스크립트 {src}")
 
+    total_quizzes = sum(page.quiz_count for page in parsed.values())
+    if total_quizzes != 297:
+        errors.append(f"전체 문제 {total_quizzes}개(기존 287개와 기초 10개, 정확히 297개 필요)")
+
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     if css.count("{") != css.count("}"):
         errors.append("styles.css: 중괄호 수가 맞지 않습니다")
@@ -227,6 +298,10 @@ def check():
         (".misconception-slot", "오개념 교정 기록"),
         (".study-dashboard", "학습 현황 대시보드"),
         (".study-record", "학습일 기록"),
+        (".chapter-progress", "12단원 진도판"),
+        (".learning-figure", "개념 그림"),
+        (".learning-figure > svg", "그림 내부 가로 스크롤"),
+        (".visual-flow:not(figure)", "도식 컨테이너와 figure 구분"),
         ("[data-mock-timer-display]", "모의고사 타이머"),
     ):
         if token not in css:
@@ -247,6 +322,7 @@ def check():
         ("localDateString", "현지 날짜 처리"),
         ("makeStudyBackup", "통합 JSON 백업"),
         ("setupMockTimer", "120분 타이머 동작"),
+        ("chapterProgressSummary", "과목별 진도 집계"),
     ):
         if token not in study_script:
             errors.append(f"study.js: {label} 구현이 필요합니다")

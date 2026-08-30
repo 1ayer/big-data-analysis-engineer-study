@@ -324,6 +324,100 @@ pre code {
   margin: 1.25rem 0;
 }
 
+.learning-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.learning-routes article {
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.learning-routes h3,
+.subject-progress h4 {
+  margin: 0 0 0.5rem;
+  line-height: 1.35;
+}
+
+.learning-routes p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.chapter-progress {
+  margin-block: 2rem;
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.chapter-progress-heading,
+.subject-progress > div:first-child,
+.subject-progress li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chapter-progress-heading > p {
+  max-width: 34rem;
+  text-align: right;
+}
+
+.subject-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.subject-progress {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.subject-progress > div span,
+.subject-progress li span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.subject-progress > div span {
+  white-space: nowrap;
+}
+
+.subject-progress li span {
+  text-align: right;
+}
+
+.subject-progress progress {
+  width: 100%;
+  height: 0.65rem;
+  margin-block: 0.35rem 0.8rem;
+  accent-color: var(--accent);
+}
+
+.subject-progress ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subject-progress li {
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.subject-progress li a {
+  font-weight: 700;
+}
+
 .study-plan-disclosure {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -451,6 +545,133 @@ pre code {
   margin-top: 0.25rem;
   color: var(--muted);
   font-size: 0.88rem;
+}
+
+.learning-figure {
+  overflow-x: auto;
+  margin: 2rem 0 3rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.learning-figure figcaption {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.visual-flow:not(figure) {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  min-width: 34rem;
+  padding: 0;
+  list-style: none;
+}
+
+.visual-flow:not(figure) > * {
+  position: relative;
+  flex: 1;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--accent-soft);
+  text-align: center;
+}
+
+.visual-flow:not(figure) > * + *::before {
+  position: absolute;
+  top: 50%;
+  left: -0.55rem;
+  content: "→";
+  color: var(--accent-dark);
+  font-weight: 800;
+  transform: translate(-50%, -50%);
+}
+
+.visual-flow:not(figure) strong,
+.visual-flow:not(figure) span {
+  display: block;
+}
+
+.visual-flow:not(figure) span {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.visual-grid:not(figure) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.visual-grid:not(figure) > * {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--paper);
+}
+
+svg.concept-figure,
+.learning-figure > svg {
+  display: block;
+  width: 100%;
+  min-width: 34rem;
+  height: auto;
+  color: var(--ink);
+}
+
+.concept-figure .axis,
+.concept-figure .grid-line {
+  fill: none;
+  stroke: #8b948d;
+  stroke-width: 1.5;
+}
+
+.concept-figure .grid-line {
+  stroke: #d8d6ca;
+  stroke-dasharray: 4 4;
+}
+
+.concept-figure .series,
+.concept-figure .accent-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.concept-figure .warm-line {
+  fill: none;
+  stroke: #bb6b16;
+  stroke-width: 3;
+}
+
+.concept-figure .point {
+  fill: var(--accent);
+}
+
+.concept-figure .warm-point {
+  fill: #bb6b16;
+}
+
+.concept-figure .area {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.concept-figure .label {
+  fill: currentColor;
+  font: 14px Pretendard, "Noto Sans KR", sans-serif;
+}
+
+.concept-figure .small-label {
+  fill: var(--muted);
+  font: 12px Pretendard, "Noto Sans KR", sans-serif;
 }
 
 .chapter-number {
@@ -957,7 +1178,10 @@ footer p {
   .concept-map,
   .equation-grid,
   .choices,
-  .dashboard-summary {
+  .dashboard-summary,
+  .learning-routes,
+  .subject-progress-grid,
+  .visual-grid:not(figure) {
     grid-template-columns: 1fr;
   }
 
@@ -966,9 +1190,14 @@ footer p {
   }
 
   .dashboard-heading,
-  .study-plan-item {
+  .study-plan-item,
+  .chapter-progress-heading {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .chapter-progress-heading > p {
+    text-align: left;
   }
 
   .study-plan-item label,

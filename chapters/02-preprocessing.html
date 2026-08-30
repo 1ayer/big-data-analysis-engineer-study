@@ -58,6 +58,28 @@
       </ol>
     </section>
 
+    <section class="panel" aria-labelledby="case-title">
+      <p class="eyebrow">공통 사례 · 세 장을 잇는 작은 표</p>
+      <h2 id="case-title">월간 주문 8건에서 7월 이탈을 예측한다</h2>
+      <p>온라인 상점은 6월 30일에 고객의 7월 이탈 여부를 예측하려 한다. 아래는 고객별 최근 30일 주문금액(만원)이다. C04의 금액 <strong>999</strong>는 원천 영수증상 99.9를 10배로 입력한 오류이고, C06의 금액은 비어 있다. C08은 실제로 80만원을 쓴 VIP 고객이다. 이 표는 다음 장에서 분포와 관계를, 마지막 장에서 표본 추론을 설명하는 같은 사례다.</p>
+      <div class="table-wrap" tabindex="0" aria-label="공통 주문 사례">
+        <table><thead><tr><th>고객</th><th>주문금액(만원)</th><th>방문횟수</th><th>7월 이탈</th></tr></thead><tbody>
+          <tr><td>C01</td><td>12</td><td>2</td><td>아니오</td></tr><tr><td>C02</td><td>15</td><td>3</td><td>아니오</td></tr><tr><td>C03</td><td>18</td><td>3</td><td>아니오</td></tr><tr><td>C04</td><td>999 → 99.9</td><td>1</td><td>예</td></tr>
+          <tr><td>C05</td><td>22</td><td>4</td><td>아니오</td></tr><tr><td>C06</td><td>결측</td><td>2</td><td>예</td></tr><tr><td>C07</td><td>31</td><td>5</td><td>아니오</td></tr><tr><td>C08</td><td>80</td><td>8</td><td>아니오</td></tr>
+        </tbody></table>
+      </div>
+      <p>목표는 숫자를 보기 좋게 만드는 일이 아니라 <strong>6월 30일에 알 수 있는 정보</strong>를 신뢰할 수 있게 표현하는 일이다. 따라서 C04는 원천 자료로 수정하고, C06은 결측 원인·비율·목표와의 관계를 확인한 뒤 학습 자료에서 정한 값으로만 대체한다. C08은 큰 값이지만 오류라는 근거가 없으므로 남긴다.</p>
+      <figure class="learning-figure visual-flow visual-grid concept-figure">
+        <svg viewBox="0 0 760 170" role="img" aria-labelledby="prep-figure-title prep-figure-desc">
+          <title id="prep-figure-title">주문 사례의 전처리 판단 흐름</title><desc id="prep-figure-desc">원본 값 999는 영수증 확인 뒤 99.9로 수정하고, 결측값은 원인을 확인한 뒤 학습 자료의 중앙값으로 대체하며, 유효한 VIP의 80은 보존한다.</desc>
+          <rect x="12" y="48" width="155" height="66" rx="8" fill="#e8f0fe"/><text x="28" y="76">원본 점검</text><text x="28" y="98">999 · 결측 · 80</text><path d="M174 81h72" stroke="#345" stroke-width="3"/><path d="M238 73l12 8-12 8" fill="none" stroke="#345" stroke-width="3"/>
+          <rect x="258" y="28" width="205" height="106" rx="8" fill="#fff4df"/><text x="274" y="56">원인과 시점 확인</text><text x="274" y="80">999: 입력 오류 → 수정</text><text x="274" y="102">결측: 학습자료로 기준 결정</text><text x="274" y="124">80: 유효한 VIP → 보존</text><path d="M470 81h72" stroke="#345" stroke-width="3"/><path d="M534 73l12 8-12 8" fill="none" stroke="#345" stroke-width="3"/>
+          <rect x="554" y="48" width="190" height="66" rx="8" fill="#e7f6ec"/><text x="570" y="76">변환 기록</text><text x="570" y="98">규칙·영향 행 수·누수 점검</text>
+        </svg>
+        <figcaption>전처리 판단은 “경계 밖이면 삭제”가 아니라 원천 근거, 분석 시점, 처리 전후 영향을 남기는 과정이다.</figcaption>
+      </figure>
+    </section>
+
     <section id="map" aria-labelledby="map-title">
       <p class="eyebrow">개념 지도</p>
       <h2 id="map-title">진단 → 정제 → 통합 → 변환 → 축소 → 기록</h2>
@@ -76,7 +98,7 @@
     </section>
 
     <section id="quality" aria-labelledby="quality-title">
-      <p class="eyebrow">핵심 1 · 정제와 통합</p>
+      <p class="eyebrow">원천 오류를 찾아 고치기</p>
       <h2 id="quality-title">결측·이상·중복의 원인을 먼저 분류한다</h2>
 
       <article class="concept">
@@ -172,7 +194,7 @@
     </section>
 
     <section id="transform" aria-labelledby="transform-title">
-      <p class="eyebrow">핵심 2 · 변환과 축소</p>
+      <p class="eyebrow">모형 입력을 안정시키는 변환</p>
       <h2 id="transform-title">모형이 읽을 표현으로 바꾸되 정보를 잃는 이유를 안다</h2>
 
       <article class="concept">
@@ -239,7 +261,7 @@
         <h3>5. 클래스 불균형은 정확도보다 평가 설계부터 바꾼다</h3>
         <p>양성 1% 자료에서 모두 음성이라 답하면 정확도는 99%지만 양성을 하나도 찾지 못한다. 층화 분할로 평가 집합의 비율을 관리하고 혼동행렬·정밀도·재현율 같은 지표를 본 뒤, 필요하면 클래스 가중치나 학습 집합의 과소·과대표집을 검토한다.</p>
         <aside class="warning">
-          <h3>시험과 실기의 혼동 지점</h3>
+          <h3>변환 기준이 섞이기 쉬운 경우</h3>
           <ul>
             <li><strong>표준화 ≠ 정규분포화:</strong> 평균과 스케일을 바꿀 뿐 분포 모양을 자동으로 정규분포로 만들지 않는다.</li>
             <li><strong>정규화:</strong> 문맥에 따라 [0,1] 스케일 또는 벡터 노름 변환을 가리킬 수 있어 공식을 확인한다.</li>
@@ -251,8 +273,8 @@
     </section>
 
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">7분 · 답을 보지 않고 떠올리기</p>
-      <h2 id="recall-title">먼저 답해 보고 펼쳐 보세요</h2>
+      <p class="eyebrow">7분 · 회상 점검</p>
+      <h2 id="recall-title">처리 선택의 근거를 스스로 말해 보기</h2>
       <div class="details-list">
         <details><summary>1. 데이터 품질의 다섯 점검 축은?</summary><p>완전성, 유효성, 일관성, 유일성, 적시성이다.</p></details>
         <details><summary>2. NaN을 동등 비교 대신 전용 함수로 확인하는 이유는?</summary><p>NaN은 일반 숫자와 달리 자기 자신과도 같지 않은 비교 의미를 가지므로 <code>isna</code>·<code>isnan</code> 등을 써야 한다.</p></details>
@@ -276,19 +298,19 @@
       <h2 id="quiz-title">14문제로 처리 기준 확인하기</h2>
       <ol class="quiz-list">
         <li><p>필수 고객 ID가 비어 있는 문제와 가장 직접적으로 관련된 품질 축은?</p><ol class="choices" type="A"><li>완전성</li><li>적시성</li><li>유일성</li><li>정밀도</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 필요한 값의 존재 여부는 완전성이다. 적시성은 갱신 시점, 유일성은 중복, 정밀도는 측정 세밀도와 관련한다.</p></details></li>
-        <li><p>결측값 처리에 대한 설명으로 가장 타당한 것은?</p><ol class="choices" type="A"><li>모든 결측은 행 삭제가 최선이다.</li><li>평균 대체는 원래 분산을 항상 보존한다.</li><li>원인과 비율, 변수 역할을 보고 방법을 정한다.</li><li>MNAR는 관측된 다른 변수만으로 완전히 설명된다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 목적과 결측 메커니즘을 함께 본다. A는 편향·표본손실, B는 분산 축소 위험, D는 MAR에 가까운 설명이다.</p></details></li>
+        <li><p>결측값 처리 원칙으로 가장 타당한 것은?</p><ol class="choices" type="A"><li>목표변수 결측은 입력변수 결측과 같은 방식으로 대체해도 된다.</li><li>평균 대체는 다른 변수와의 관계를 보존하므로 원인 분석 없이 우선 적용한다.</li><li>MNAR는 관측된 다른 변수만으로 결측을 설명할 수 있다.</li><li>원인과 비율, 변수 역할을 보고 방법을 정한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 결측의 원인·비율·변수 역할·분석 목적을 함께 보고 처리한다. B는 평균 대체가 분산과 변수 관계를 왜곡할 수 있다는 점을 거꾸로 말했고, C는 MAR에 가까운 설명이다.</p></details></li>
         <li><p>극단값이 많은 소득 변수의 단순 대체값으로 평균보다 먼저 검토할 통계량은?</p><ol class="choices" type="A"><li>중앙값</li><li>최댓값</li><li>범위</li><li>합계</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 중앙값은 극단값 영향이 작다. 나머지는 중심 위치 대체값으로 부적절하다. 다만 실제 선택은 결측 원인과 분석 목적도 본다.</p></details></li>
-        <li><p>Q1=10, Q3=18일 때 1.5IQR 기준의 위쪽 경계는?</p><ol class="choices" type="A"><li>20</li><li>26</li><li>30</li><li>38</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> IQR=8, 위쪽 경계=18+1.5×8=30이다. 경계 밖은 검토 후보이지 자동 오류가 아니다.</p></details></li>
-        <li><p>상자그림 위쪽 경계를 넘은 대형 거래를 발견했을 때 첫 대응으로 가장 적절한 것은?</p><ol class="choices" type="A"><li>무조건 삭제한다.</li><li>평균으로 바꾼다.</li><li>원천 기록과 업무 맥락을 확인한다.</li><li>목표값으로 사용한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 오류인지 유효한 희귀 사건인지 확인이 먼저다. A·B는 정보 손실, D는 분석 질문 없이 역할을 바꾼다.</p></details></li>
-        <li><p>일대일로 예상한 두 표를 결합했더니 행 수와 매출 합계가 늘었다. 가장 먼저 볼 것은?</p><ol class="choices" type="A"><li>키의 중복과 다중 매칭</li><li>글꼴 크기</li><li>표준화 평균</li><li>난수 seed</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 어느 한쪽 키가 중복되면 데카르트식 행 증식이 일어날 수 있다. B·C·D는 조인 증식 원인이 아니다.</p></details></li>
-        <li><p>평균 70, 표준편차 10인 변수에서 값 90의 z 점수는?</p><ol class="choices" type="A"><li>0.2</li><li>2</li><li>7</li><li>9</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> (90−70)/10=2이다.</p></details></li>
-        <li><p>최솟값 20, 최댓값 100인 변수를 [0,1]로 바꿀 때 값 60은?</p><ol class="choices" type="A"><li>0.4</li><li>0.5</li><li>0.6</li><li>0.75</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> (60−20)/(100−20)=40/80=0.5다.</p></details></li>
-        <li><p>명목형 도시 변수에 1, 2, 3을 부여할 때 생길 수 있는 문제는?</p><ol class="choices" type="A"><li>없는 순서·거리를 암시한다.</li><li>결측이 모두 제거된다.</li><li>표본 수가 늘어난다.</li><li>항상 차원이 늘어난다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 단순 숫자 코드는 모형이 크기와 간격으로 해석할 수 있다. B·C는 무관하고 D는 원-핫에서 주로 생긴다.</p></details></li>
-        <li><p>원-핫 인코딩에 가장 잘 맞는 변수는?</p><ol class="choices" type="A"><li>순서 없는 결제수단</li><li>섭씨 온도</li><li>연속형 매출</li><li>시간순 일자</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 결제수단은 명목형 범주다. 나머지는 수치·시간 의미를 보존하는 표현을 먼저 검토한다.</p></details></li>
-        <li><p>전체 데이터의 평균으로 결측 대체 후 시험 데이터를 분리한 경우는?</p><ol class="choices" type="A"><li>시험 분포가 대체 기준에 들어간 누수다.</li><li>올바른 독립 평가다.</li><li>클래스 불균형 해결이다.</li><li>차원 축소다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 시험 정보가 학습 과정에 반영됐다. 먼저 분할하고 학습 평균만 써야 한다.</p></details></li>
-        <li><p>양성 1% 분류에서 정확도만으로 모형을 고를 때의 핵심 위험은?</p><ol class="choices" type="A"><li>모두 음성으로 예측해도 99%가 될 수 있다.</li><li>정확도는 항상 0이 된다.</li><li>양성이 자동 증식한다.</li><li>변수 표준편차가 1이 된다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 다수 클래스만 맞혀 높은 정확도를 얻을 수 있다. 혼동행렬과 정밀도·재현율 등 목적에 맞는 지표가 필요하다.</p></details></li>
-        <li><p>6월 1일 연체를 예측할 때 누수가 있는 파생변수는?</p><ol class="choices" type="A"><li>5월 31일까지의 최근 30일 결제 횟수</li><li>6월 1일 당시 고객 등급</li><li>6월 10일 확정된 추심 결과</li><li>가입일부터 6월 1일까지의 경과일</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 예측 기준시점 뒤에 확정되는 정보는 당시 사용할 수 없어 목표를 미리 알려주는 누수가 된다.</p></details></li>
-        <li><p>부채/소득 비율 파생변수를 만들 때 가장 먼저 확인할 사항은?</p><ol class="choices" type="A"><li>분모가 0 또는 매우 작은지와 단위가 맞는지</li><li>모든 값을 정수로 반올림할지</li><li>목표값으로 결측을 채울지</li><li>시험 자료의 평균을 미리 넣을지</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 불안정한 분모와 단위 불일치는 매우 큰 값이나 의미 없는 비율을 만든다.</p></details></li>
+        <li><p>Q1=10, Q3=18일 때 1.5IQR 기준의 위쪽 경계는?</p><ol class="choices" type="A"><li>20</li><li>26</li><li>30</li><li>38</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> IQR=Q3−Q1=8, 위쪽 경계는 Q3+1.5IQR=18+12=30이다. A는 Q3에 2를 더한 값, B는 IQR을 한 번만 더한 값, D는 Q3에 2.5IQR을 더한 계산 오류다. 경계 밖은 검토 후보이지 자동 오류가 아니다.</p></details></li>
+        <li><p>상자그림 위쪽 경계를 넘은 대형 거래를 발견했을 때 첫 대응으로 가장 적절한 것은?</p><ol class="choices" type="A"><li>같은 고객의 과거 거래와 비교해 수치만 중앙값으로 바꾼다.</li><li>상자그림의 경계 계산 방식을 바꿔 정상 범위에 넣는다.</li><li>원천 기록과 업무 맥락을 확인한다.</li><li>해당 거래를 별도 집단으로 표시한 뒤 입력 변수에서만 제외한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 오류인지 유효한 희귀 사건인지 원천·업무 맥락으로 확인하는 것이 먼저다. A·B·D는 확인 전에 값을 바꾸거나 분석 역할을 정해 정보 손실과 편향을 낳을 수 있다.</p></details></li>
+        <li><p>일대일로 예상한 두 표를 결합했더니 행 수와 매출 합계가 늘었다. 가장 먼저 볼 것은?</p><ol class="choices" type="A"><li>키의 중복과 다중 매칭</li><li>결합 뒤 중복 행만 제거하면 되는지</li><li>결측값을 평균으로 채웠는지</li><li>수치 열의 스케일 범위</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 어느 한쪽 키가 중복되면 행이 증식할 수 있다. B는 원인을 숨길 수 있고, C·D는 조인 관계 자체를 설명하지 못한다.</p></details></li>
+        <li><p>평균 70, 표준편차 10인 변수에서 값 90의 z 점수는?</p><ol class="choices" type="A"><li>0.2</li><li>2</li><li>7</li><li>9</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 평균에서의 차이 90−70=20을 표준편차 10으로 나누어 2다. A는 20을 100으로 나눈 비율 오류, C는 평균 70을 10으로 나눈 오류, D는 원자료 90을 표준편차로 나눈 오류다.</p></details></li>
+        <li><p>최솟값 20, 최댓값 100인 변수를 [0,1]로 바꿀 때 값 60은?</p><ol class="choices" type="A"><li>0.4</li><li>0.5</li><li>0.6</li><li>0.75</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 최소-최대 변환은 (60−20)/(100−20)=40/80=0.5다. A는 분모를 최대값 100으로 쓴 오류, C는 최소값을 빼지 않은 오류, D는 60을 80으로 나눈 오류다.</p></details></li>
+        <li><p>명목형 도시 변수에 1, 2, 3을 부여할 때 생길 수 있는 문제는?</p><ol class="choices" type="A"><li>없는 순서·거리를 암시한다.</li><li>희귀 도시의 관측 비율을 바꾼다.</li><li>수치형 변수의 결측 패턴을 보정한다.</li><li>범주 수준별 계수를 더 쉽게 해석하게 한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 단순 숫자 코드는 선형모형이나 거리 기반 모형이 크기와 간격으로 해석하게 만들 수 있다. B~D는 코딩값 자체가 만드는 순서 문제를 설명하지 못한다.</p></details></li>
+        <li><p>원-핫 인코딩에 가장 잘 맞는 변수는?</p><ol class="choices" type="A"><li>순서 없는 결제수단</li><li>섭씨 온도</li><li>연속형 매출</li><li>시간순 일자</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 범주 사이 순서·간격이 없는 명목형 결제수단이 조건에 맞는다. B·C는 수치 간 거리 정보를, D는 시간 순서·주기 정보를 먼저 보존해야 하므로 원-핫을 바로 적용하면 의미를 잃을 수 있다.</p></details></li>
+        <li><p>전체 데이터의 평균으로 결측 대체 후 시험 데이터를 분리한 경우는?</p><ol class="choices" type="A"><li>시험 분포가 대체 기준에 들어간 누수다.</li><li>올바른 독립 평가다.</li><li>클래스 불균형 해결이다.</li><li>차원 축소다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 시험 행의 값이 전체 평균이라는 대체 기준에 들어가 학습 과정에 간접 유입된 것이 결정 조건이다. B는 먼저 분할해 학습 자료 평균만 적합했을 때이고, C·D는 대체 통계량 계산과 관련 없는 다른 전처리 목적이다.</p></details></li>
+        <li><p>양성 1% 분류에서 정확도만으로 모형을 고를 때의 핵심 위험은?</p><ol class="choices" type="A"><li>모두 음성으로 예측해도 99%가 될 수 있다.</li><li>층화 분할을 하면 양성 사례의 오류 비용이 사라진다.</li><li>정확도가 높으면 정밀도와 재현율의 균형도 높다.</li><li>임계값은 업무 비용과 무관하게 0.5로 정한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 다수 클래스만 맞혀도 높은 정확도를 얻을 수 있다. B는 표본 비율 관리의 역할을 과장했고 C·D는 정확도·임계값이 정밀도·재현율과 오류 비용을 대신 판단한다고 본 오류다.</p></details></li>
+        <li><p>6월 1일 연체를 예측할 때 누수가 있는 파생변수는?</p><ol class="choices" type="A"><li>5월 31일까지의 최근 30일 결제 횟수</li><li>6월 1일 당시 고객 등급</li><li>6월 10일 확정된 추심 결과</li><li>가입일부터 6월 1일까지의 경과일</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 6월 10일 확정 정보는 6월 1일 예측 시점에 알 수 없어 누수다. A·B·D는 기준시점까지의 기록으로 만들 수 있으며, 특히 A는 관측창을 5월 31일에서 닫았다는 조건이 중요하다.</p></details></li>
+        <li><p>부채/소득 비율 파생변수를 만들 때 가장 먼저 확인할 사항은?</p><ol class="choices" type="A"><li>분모가 0 또는 매우 작은지와 단위가 맞는지</li><li>모든 값을 정수로 반올림할지</li><li>목표값으로 결측을 채울지</li><li>시험 자료의 평균을 미리 넣을지</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 소득 분모가 0·매우 작으면 비율이 발산하고, 부채와 소득의 기간·통화 단위가 다르면 의미가 없다. B는 표현 정밀도, C는 목표 누수, D는 시험 정보 유입 문제라 비율의 정의역과 단위를 점검하는 조건이 아니다.</p></details></li>
       </ol>
     </section>
 
@@ -305,12 +327,12 @@ z_scores = [(x - mean(filled)) / stdev(filled) for x in filled]</code></pre>
     </section>
 
     <section class="panel finish" aria-labelledby="finish-title">
-      <p class="eyebrow">마무리</p><h2 id="finish-title">30초 처리 근거</h2>
-      <p>“문제 발견 → 발생 원인 확인 → 후보 처리법의 가정 → 처리 전후 영향 → 학습 데이터에서만 기준 추정” 순서로 설명한다.</p>
+      <p class="eyebrow">처리 결정을 마무리하며</p><h2 id="finish-title">변환은 값을 고치는 일이 아니라 측정 과정을 보존하는 일이다</h2>
+      <p>예를 들어 고액 거래가 오류인지 확인하지 않고 중앙값으로 바꾸면 실제 사기 신호까지 지울 수 있다. 원천·정의·결측 원인·결합 키를 먼저 확인하고 학습 자료에서 정한 변환을 검증 자료에 같은 방식으로 적용해야 비교 가능한 평가가 된다.</p>
     </section>
 
     <aside class="panel compact" aria-labelledby="related-title">
-      <p class="eyebrow">개념 연결</p><h2 id="related-title">함께 볼 개념</h2>
+      <p class="eyebrow">처리 뒤에 확인할 것</p><h2 id="related-title">정제 규칙이 분포와 관계의 해석을 바꾸는 지점</h2>
       <ul class="steps">
         <li><strong>전제</strong><span><a href="01-collection-storage.html#quality">수집 단계의 품질과 데이터 계보</a></span></li>
         <li><strong>적용</strong><span><a href="02-exploration.html#univariate">단변량 분포와 이상 후보 탐색</a></span></li>
@@ -320,7 +342,7 @@ z_scores = [(x - mean(filled)) / stdev(filled) for x in filled]</code></pre>
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">근거와 추가 학습</p><h2 id="sources-title">이 단원을 만든 자료</h2>
+      <p class="eyebrow">결측·병합·변환을 확인할 문서</p><h2 id="sources-title">pandas·scikit-learn·NIST 처리 기준</h2>
       <ul class="sources">
         <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
         <li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">pandas 결측 데이터 안내</a> — 결측 표현과 판별·삭제·대체</li>
@@ -331,6 +353,7 @@ z_scores = [(x - mean(filled)) / stdev(filled) for x in filled]</code></pre>
         <li><a href="https://scikit-learn.org/stable/modules/feature_selection.html">scikit-learn 변수 선택</a> — 필터·재귀·모형 기반 선택</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST 이상값 탐지</a> — 이상값의 원인·z 점수·강건한 대안과 처리 원칙</li>
       </ul>
+      <p class="source-note">DATAQ 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 실제 전처리는 원천 시스템의 정의·권한·운영 시점과 함께 검증한다.</p>
     </section>
 
     <nav class="bottom-nav" aria-label="단원 이동">
@@ -339,7 +362,7 @@ z_scores = [(x - mean(filled)) / stdev(filled) for x in filled]</code></pre>
     </nav>
   </main>
 
-  <footer><div class="page narrow"><p>설명과 문제는 공식·1차 자료를 대조해 새로 작성했다.</p></div></footer>
+  <footer><div class="page narrow"><p>2과목 · 데이터 전처리: 원천 오류와 변환 기준을 분리해 점검한다.</p></div></footer>
   <script src="../study.js" defer></script>
 </body>
 </html>

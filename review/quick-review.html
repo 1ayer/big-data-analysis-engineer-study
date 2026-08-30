@@ -15,7 +15,7 @@
       <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">학습 홈</a><span aria-hidden="true">/</span><span>종합복습</span></nav>
       <p class="eyebrow">개념 지도 · 네 과목 압축</p>
       <h1>개념 연결 지도와 직전요약</h1>
-      <p class="lede">핵심 개념의 전제·비교·적용·평가 관계를 따라가며 기억이 막힌 지점만 상세 설명으로 돌아간다.</p>
+      <p class="lede">개념 이름을 외우기보다 분석에서 쓰이는 순서와 판단 기준을 따라간다. 막힌 항목은 연결된 절로 돌아가 사례와 조건을 다시 확인한다.</p>
       <ul class="tags" aria-label="자료 정보"><li>약 45분</li><li>4과목</li><li>혼동쌍 16개</li></ul>
     </div>
   </header>
@@ -32,8 +32,9 @@
     <section id="use" class="panel objectives" aria-labelledby="use-title">
       <p class="eyebrow">사용법</p><h2 id="use-title">링크를 열기 전에 먼저 설명해 보세요</h2>
       <ol class="steps">
-        <li><strong>회상</strong><span>제목만 보고 관련 개념·조건·반례를 소리 내어 말한다.</span></li>
-        <li><strong>대조</strong><span>막히거나 뒤집어 기억한 부분만 혼동표에서 확인한다.</span></li>
+        <li><strong>기초 확인</strong><span>행·열, 변수, 확률 기호가 낯설면 <a href="../chapters/00-foundations.html#roles">분석의 기초 언어</a>와 <a href="../chapters/00-foundations.html#journey">전체 흐름</a>부터 읽는다.</span></li>
+        <li><strong>회상</strong><span>제목을 보고 개념의 뜻, 적용 조건, 반례를 먼저 말한다.</span></li>
+        <li><strong>대조</strong><span>혼동한 항목만 혼동표에서 둘의 구분 기준을 확인한다.</span></li>
         <li><strong>적용</strong><span><a href="mock-exam.html">80문항 모의고사</a>에서 개념이 선택지로 바뀌는 방식을 확인한다.</span></li>
       </ol>
       <p>처음부터 끝까지 다시 읽을 필요는 없다. 기억이 막힌 항목은 연결된 상세 절에서 확인하고, 이미 설명할 수 있는 내용은 건너뛴다.</p>
@@ -42,6 +43,7 @@
     <section id="map" class="panel" aria-labelledby="map-title">
       <p class="eyebrow">과목을 가로지르는 흐름</p><h2 id="map-title">문제 정의에서 운영 평가까지</h2>
       <ol class="steps">
+        <li><strong>기초</strong><span><a href="../chapters/00-foundations.html#roles">관측단위·변수·목표변수</a>와 <a href="../chapters/00-foundations.html#journey">분석 흐름</a>을 먼저 정리하면 이후의 수식과 표가 무엇을 가리키는지 알 수 있다.</span></li>
         <li><strong>전제</strong><span><a href="../chapters/01-analysis-planning.html#problem">업무 목표와 기준시점 정의</a>가 수집·전처리·모형 선택의 경계를 정한다.</span></li>
         <li><strong>적용</strong><span>수집 단계에서 <a href="../chapters/01-collection-storage.html#quality">품질·계보</a>를 확보하고, <a href="../chapters/02-preprocessing.html#transform">변환 기준</a>은 학습 데이터에서만 추정해 검증·시험 데이터에 적용한다.</span></li>
         <li><strong>비교</strong><span><a href="../chapters/03-model-design.html#map">목표변수와 정답 유무</a>로 회귀·분류·비지도학습 후보를 구분한다.</span></li>
@@ -61,7 +63,7 @@
           <li><a href="../chapters/01-bigdata-understanding.html#value">기술·진단·예측·처방 분석</a>은 “무슨 일 → 왜 → 앞으로 → 무엇을 할지”에 답한다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#organization-ai">AI·머신러닝·딥러닝의 관계</a>: AI ⊃ 머신러닝 ⊃ 딥러닝. 빅데이터 플랫폼은 AI 학습에 쓰일 수 있지만 같은 개념은 아니다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#organization-ai">분석조직 형태</a>: 집중형은 전문성·표준화, 분산형은 현업 실행, 연합형은 둘의 결합에 무게를 둔다.</li>
-          <li><a href="../chapters/01-bigdata-understanding.html#data-industry">데이터 산업 가치사슬</a>: 생성·수집 → 유통·중개 → 구축·가공 → 분석·서비스에서 어떤 가치를 더하는지 본다.</li>
+          <li><a href="../chapters/01-bigdata-understanding.html#value">데이터 산업 가치사슬</a>: 생성·수집 → 유통·중개 → 구축·가공 → 분석·서비스에서 어떤 가치를 더하는지 본다. 조직 형태나 플랫폼 제품군과 같은 분류로 섞지 않는다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#architecture">플랫폼 구성요소</a>: HDFS는 분산 저장, YARN은 자원 관리, MapReduce·Spark는 분산 처리, Hive는 질의, Kafka는 이벤트 전달에 초점을 둔다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#risk">빅데이터의 위험</a>: 데이터가 많아도 대표성·정확성·공정성은 자동 보장되지 않는다.</li>
         </ul>
@@ -98,7 +100,7 @@
       <article class="concept">
         <h3>전처리와 탐색</h3>
         <ul>
-          <li><a href="../chapters/02-preprocessing.html#quality">결측 원인과 대체 영향</a>: 완전 무작위(MCAR)·무작위(MAR)·비무작위 결측(MNAR) 가능성을 검토한다.</li>
+          <li><a href="../chapters/02-preprocessing.html#quality">결측 원인과 대체 영향</a>: 완전 무작위(MCAR)는 관측·비관측 값과 무관하고, 무작위(MAR)는 관측된 변수로 설명할 수 있으며, 비무작위(MNAR)는 빠진 값 자체와 관련될 수 있다. 원인에 따라 단순 대치가 왜곡을 키울 수 있다.</li>
           <li><a href="../chapters/02-preprocessing.html#quality">사분위 범위(IQR) 이상값 경계</a>: Q1 − 1.5×IQR, Q3 + 1.5×IQR. 이상값은 오류가 아니라 희귀한 참값일 수도 있다.</li>
           <li><a href="../chapters/02-preprocessing.html#transform">표준화와 최소-최대 정규화</a>: z=(x−평균)/표준편차, 정규화=(x−최솟값)/(최댓값−최솟값).</li>
           <li><a href="../chapters/02-preprocessing.html#transform">파생변수의 기준시점</a>: 날짜·비율·집계에는 예측 기준시점 이전 정보만 쓴다. 비율은 분모 0과 단위를 확인한다.</li>
@@ -140,7 +142,7 @@
         <h3>설계와 지도학습</h3>
         <ul>
           <li><a href="../chapters/03-model-design.html#map">목표변수와 학습 유형</a>: 연속 목표는 회귀, 범주 목표는 분류, 정답 없이 구조를 찾으면 군집·차원축소 등 비지도학습이다.</li>
-          <li><a href="../chapters/03-model-design.html#split">학습·검증·시험의 역할</a>은 다르다. 전처리·특징선택도 학습 자료에서 적합해 누수를 막는다.</li>
+          <li><a href="../chapters/03-model-design.html#split">학습·검증·시험의 역할</a>은 다르다. 전처리·특징선택의 기준은 학습 자료에서 추정하고, 검증 자료에는 적용하며, 시험 자료는 마지막 평가까지 봉인해 누수를 막는다.</li>
           <li><a href="../chapters/03-model-design.html#split">시계열 분할</a>은 미래가 과거 학습에 섞이지 않도록 시간 순서를 보존한다.</li>
           <li><a href="../chapters/03-regression.html#compare">선형회귀와 로지스틱 회귀</a>: 선형회귀는 E(Y|X)의 선형 구조를, 로지스틱 회귀는 로그오즈의 선형 구조를 가정한다.</li>
           <li><a href="../chapters/03-regression.html#compare">로지스틱 회귀계수</a>: exp(β)는 다른 변수가 같을 때 X 1 증가에 따른 오즈비다. 확률이 β만큼 증가한다는 뜻이 아니다.</li>
@@ -184,7 +186,7 @@
         <ul>
           <li><a href="../chapters/04-evaluation-improvement.html#classification">혼동행렬 지표</a>: 정확도=(TP+TN)/전체, 정밀도=TP/(TP+FP), 재현율=TP/(TP+FN), 특이도=TN/(TN+FP).</li>
           <li><a href="../chapters/04-evaluation-improvement.html#classification">F1과 클래스 불균형</a>: F1은 정밀도와 재현율의 조화평균이다. 클래스 불균형에서는 정확도 하나로 판단하지 않는다.</li>
-          <li><a href="../chapters/04-evaluation-improvement.html#classification">수신자 조작 특성-곡선하면적(ROC-AUC)과 정밀도-재현율(PR) 곡선</a>: 하나는 순위 분리 능력, 다른 하나는 희귀 양성의 예측 품질을 본다.</li>
+          <li><a href="../chapters/04-evaluation-improvement.html#classification">수신자 조작 특성-곡선하면적(ROC-AUC)과 정밀도-재현율(PR) 곡선</a>: ROC-AUC는 임계값 전반의 양성·음성 순위 분리 능력을, PR 곡선은 희귀 양성에서 정밀도와 재현율의 교환을 더 직접 보여 준다.</li>
           <li><a href="../chapters/04-evaluation-improvement.html#other-metrics">회귀 지표</a>: 평균절대오차(MAE)는 절대오차 평균, 평균제곱오차(MSE)·평균제곱근오차(RMSE)는 큰 오차를 더 강하게 벌한다.</li>
           <li><a href="../chapters/04-evaluation-improvement.html#validation">교차검증과 최종 시험</a>: 교차검증은 일반화 성능 추정·모형 선택에 쓰고 최종 시험 자료는 마지막에 한 번 사용한다.</li>
           <li><a href="../chapters/04-evaluation-improvement.html#validation">과소적합과 과대적합</a>: 학습·검증 모두 낮은 성능은 과소적합, 학습만 높고 검증이 낮으면 과적합 가능성이 크다.</li>
@@ -263,7 +265,7 @@
       <ol>
         <li>혼동표의 A와 B를 가리고 구분 질문에 답한다.</li>
         <li>공식은 이름보다 분모와 오류비용을 말한다.</li>
-        <li>법제는 “항상·오직·무제한” 같은 절대 표현을 먼저 의심한다.</li>
+        <li>법제는 처리 근거, 목적 제한, 보유 기간, 안전조치를 각각 확인한다.</li>
         <li>3과목은 목표변수 유형과 정답 유무로 후보 모형을 먼저 줄인다.</li>
         <li>틀린 문제는 부주의로 넘기지 말고, 정답 근거와 오답 반례를 한 문장씩 만든다.</li>
       </ol>

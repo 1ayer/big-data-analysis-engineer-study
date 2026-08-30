@@ -35,7 +35,7 @@ def demo():
     recalls = group_recalls(records)
     assert isclose(recalls["A"], 1.0)
     assert isclose(recalls["B"], 0.5)
-    print(f"총가치={confusion_value(counts, values)}, 집단 A/B 재현율={recalls['A']:.1f}/{recalls['B']:.1f}")
+    print(f"결과가치={confusion_value(counts, values)}, 집단 A/B 재현율={recalls['A']:.1f}/{recalls['B']:.1f}")
 
 
 if __name__ == "__main__":

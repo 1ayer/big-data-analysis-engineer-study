@@ -69,8 +69,24 @@
       <aside class="callout compact"><strong>해석 범위:</strong> EDA는 답을 확정하는 단계가 아니라 다음 질문을 만드는 단계다. 흥미로운 패턴은 독립된 자료나 추론 절차로 다시 확인해야 한다.</aside>
     </section>
 
+    <section class="panel" aria-labelledby="case-title">
+      <p class="eyebrow">공통 사례 · 전처리 다음의 확인</p>
+      <h2 id="case-title">수정된 주문금액은 어떤 모양인가</h2>
+      <p>앞 장의 C04를 99.9로 고치고 C06은 학습 자료의 중앙값 20으로 대체했다고 하자. 주문금액은 <strong>12, 15, 18, 20, 22, 31, 80, 99.9</strong>만원이다. 합계 297.9를 8로 나눈 평균은 약 37.2만원, 가운데 두 값 20과 22의 평균인 중앙값은 21만원이다. 큰 VIP 주문 두 건이 평균을 끌어올리므로 “평균 고객”만으로 전형적인 고객을 말하면 오해한다.</p>
+      <figure class="learning-figure visual-flow visual-grid concept-figure">
+        <svg viewBox="0 0 760 290" role="img" aria-labelledby="eda-figure-title eda-figure-desc">
+          <title id="eda-figure-title">분포와 관계를 읽는 세 가지 그림의 개념도</title><desc id="eda-figure-desc">수치 축에 비례하지 않는 개념도다. 히스토그램은 분포의 모양, 상자그림은 중앙과 가운데 절반의 폭 및 흔히 1.5 IQR 규칙 안의 최끝값까지의 수염, 산점도는 두 변수의 관계와 영향점을 확인하는 데 쓴다. 수염 규칙은 설정에 따라 달라질 수 있다.</desc>
+          <text x="25" y="22">개념도: 히스토그램은 분포 모양</text><line x1="25" y1="150" x2="235" y2="150" stroke="#345"/><rect x="38" y="94" width="28" height="56" fill="#6b9bd2"/><rect x="72" y="66" width="28" height="84" fill="#6b9bd2"/><rect x="106" y="122" width="28" height="28" fill="#6b9bd2"/><rect x="140" y="122" width="28" height="28" fill="#6b9bd2"/><rect x="174" y="122" width="28" height="28" fill="#6b9bd2"/><text x="35" y="170">낮은 값</text><text x="165" y="170">높은 값</text>
+          <text x="275" y="22">개념도: 상자그림은 위치와 폭</text><line x1="275" y1="115" x2="490" y2="115" stroke="#345"/><line x1="290" y1="95" x2="290" y2="135" stroke="#345"/><rect x="320" y="90" width="92" height="50" fill="#d8e9c9" stroke="#345"/><line x1="365" y1="90" x2="365" y2="140" stroke="#345" stroke-width="3"/><line x1="412" y1="115" x2="490" y2="115" stroke="#345"/><line x1="490" y1="95" x2="490" y2="135" stroke="#345"/><text x="320" y="164">상자: 가운데 절반</text><text x="414" y="164">수염: 규칙 안 최끝값</text>
+          <text x="525" y="22">개념도: 산점도는 관계와 영향점</text><line x1="540" y1="150" x2="735" y2="150" stroke="#345"/><line x1="540" y1="150" x2="540" y2="45" stroke="#345"/><circle cx="565" cy="132" r="5" fill="#6b9bd2"/><circle cx="590" cy="125" r="5" fill="#6b9bd2"/><circle cx="615" cy="119" r="5" fill="#6b9bd2"/><circle cx="640" cy="107" r="5" fill="#6b9bd2"/><circle cx="665" cy="76" r="5" fill="#d05a4e"/><circle cx="705" cy="54" r="5" fill="#d05a4e"/><text x="540" y="172">설명변수</text><text x="675" y="172">증가</text><text x="542" y="42">반응변수</text>
+        </svg>
+        <figcaption>수치 축에 비례하지 않는 <strong>개념도</strong>다. 히스토그램은 모양, 상자그림은 위치·가운데 절반의 폭, 산점도는 관계와 영향점을 확인하는 도구의 역할만 보여준다. 이 사례의 실제 값·평균·중앙값은 위 본문과 표에서 계산한다.</figcaption>
+      </figure>
+      <p>이 그림은 인과를 말하지 않는다. 방문횟수와 금액이 함께 큰 이유가 VIP 등급·할인·고객 성향일 수 있으므로, 다음 단계에서 확인할 가설을 만드는 데 쓴다.</p>
+    </section>
+
     <section id="univariate" aria-labelledby="univariate-title">
-      <p class="eyebrow">핵심 1 · 한 변수의 분포</p>
+      <p class="eyebrow">한 변수에서 출발하는 탐색</p>
       <h2 id="univariate-title">척도에 맞는 중심과 퍼짐을 고른다</h2>
 
       <article class="concept">
@@ -138,7 +154,7 @@
     </section>
 
     <section id="relations" aria-labelledby="relations-title">
-      <p class="eyebrow">핵심 2 · 변수 관계와 시각화</p>
+      <p class="eyebrow">관계의 모양을 먼저 보기</p>
       <h2 id="relations-title">변수 유형과 질문이 그래프를 결정한다</h2>
 
       <article class="concept">
@@ -193,7 +209,7 @@
         <p>제3의 변수인 교란, 반대 방향의 인과, 우연, 선택 편향이 상관을 만들 수 있다. 아이스크림 판매와 물놀이 사고가 함께 늘어도 기온이라는 공통 원인이 있을 수 있다. 인과 주장은 시간 순서, 개입 또는 적절한 연구 설계, 대안 설명의 통제가 더 필요하다.</p>
         <p>전체에서는 양의 관계인데 집단별로는 음의 관계처럼 방향이 뒤집히는 심슨의 역설도 가능하다. 전체 요약과 의미 있는 하위집단 요약을 함께 보고, 어떤 비율의 분모를 비교하는지 확인한다.</p>
         <aside class="warning">
-          <h3>시험과 실기의 혼동 지점</h3>
+          <h3>그래프 해석에서 멈춰야 할 결론</h3>
           <ul>
             <li><strong>상관 0 ≠ 독립:</strong> 일반적으로 비선형 의존이 남을 수 있다.</li>
             <li><strong>높은 상관 ≠ 인과:</strong> 교란·역인과·우연을 배제하지 못한다.</li>
@@ -206,7 +222,7 @@
     </section>
 
     <section id="advanced-eda" aria-labelledby="advanced-eda-title">
-      <p class="eyebrow">핵심 4 · 확장 탐색</p><h2 id="advanced-eda-title">자료의 구조가 달라지면 탐색 질문도 달라진다</h2>
+      <p class="eyebrow">공간·텍스트·고차원 자료의 탐색</p><h2 id="advanced-eda-title">자료의 구조가 달라지면 탐색 질문도 달라진다</h2>
       <article class="concept">
         <h3>1. 시공간 자료는 위치와 시간의 의존성을 함께 본다</h3>
         <p>지도에서는 건수만 칠하기보다 인구·면적·노출량 같은 분모를 둔 비율도 확인한다. 행정구역이 크거나 인구가 많아서 사건 수가 커 보이는 일을 막기 위해서다. 좌표계와 투영법이 거리·면적을 왜곡할 수 있고, 가까운 지역·시간의 관측은 서로 비슷할 수 있어 일반적인 독립 가정을 그대로 적용하기 어렵다.</p>
@@ -236,7 +252,7 @@
     </section>
 
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">7분 · 답을 보지 않고 떠올리기</p><h2 id="recall-title">먼저 답해 보고 펼쳐 보세요</h2>
+      <p class="eyebrow">7분 · 회상 점검</p><h2 id="recall-title">그래프가 답하지 못하는 질문까지 구분하기</h2>
       <div class="details-list">
         <details><summary>1. EDA의 대표 목적 네 가지는?</summary><p>데이터 통찰, 구조·변수 관계 파악, 이상 현상 발견, 모형 가정과 단순한 설명 후보 점검이다.</p></details>
         <details><summary>2. 명목·서열·등간·비율 척도의 핵심 차이는?</summary><p>분류만, 순서 추가, 동일 간격 추가, 의미 있는 절대 0까지 추가되는 관계다.</p></details>
@@ -260,20 +276,20 @@
       <p class="eyebrow">15분 · 자체 제작 문제</p><h2 id="quiz-title">15문제로 탐색 결과의 해석 범위 확인하기</h2>
       <ol class="quiz-list">
         <li><p>순서는 있지만 등급 사이 간격이 같다고 보장하지 않는 척도는?</p><ol class="choices" type="A"><li>명목</li><li>서열</li><li>등간</li><li>비율</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 서열척도는 순위만 보장한다. 명목은 순서가 없고 등간·비율은 동일 간격까지 갖는다.</p></details></li>
-        <li><p>섭씨 온도가 등간척도인 주된 이유는?</p><ol class="choices" type="A"><li>순서가 없다.</li><li>0도가 온도의 완전한 부재다.</li><li>간격은 같지만 절대 0이 아니다.</li><li>명목 범주이기 때문이다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 온도 차이는 해석할 수 있지만 섭씨 0은 열에너지의 부재가 아니어서 비율 해석이 안 된다.</p></details></li>
+        <li><p>섭씨 온도가 등간척도인 주된 이유는?</p><ol class="choices" type="A"><li>관측값 사이의 순서만 비교할 수 있다.</li><li>섭씨 0은 측정량이 전혀 없음을 뜻한다.</li><li>간격은 같지만 절대 0이 아니다.</li><li>두 온도의 비율이 열에너지의 비율을 뜻한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 섭씨 온도는 차이를 해석할 수 있는 동일 간격 척도지만 0은 절대적 부재가 아니다. A는 서열척도, B·D는 비율척도의 성질을 섭씨에 적용한 오류다.</p></details></li>
         <li><p>데이터 [2, 3, 3, 4, 100]의 극단값 영향을 가장 적게 받는 중심값은?</p><ol class="choices" type="A"><li>평균</li><li>중앙값</li><li>범위</li><li>분산</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 중앙값은 3으로 순위 중심이다. 평균·범위·분산은 100의 영향을 크게 받는다.</p></details></li>
-        <li><p>같은 거리를 시속 40km와 60km로 이동했을 때 평균 속도에 알맞은 평균은?</p><ol class="choices" type="A"><li>산술평균</li><li>기하평균</li><li>조화평균</li><li>최빈값</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 같은 거리에서 속도처럼 분모에 놓인 비율을 평균낼 때 조화평균이 자연스럽다. 값은 48km/h다.</p></details></li>
-        <li><p>분산과 표준편차의 관계로 옳은 것은?</p><ol class="choices" type="A"><li>표준편차는 분산의 제곱이다.</li><li>표준편차는 분산의 양의 제곱근이다.</li><li>항상 서로 다른 단위를 갖는다.</li><li>둘 다 극단값과 무관하다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 표준편차는 분산의 제곱근이며 원자료 단위로 돌아온다. 둘 다 제곱편차를 써 극단값 영향을 받는다.</p></details></li>
-        <li><p>오른쪽 꼬리가 긴 전형적 분포에 대한 설명은?</p><ol class="choices" type="A"><li>음의 왜도다.</li><li>평균이 큰 값 쪽으로 끌릴 수 있다.</li><li>항상 평균과 중앙값이 같다.</li><li>분산이 반드시 0이다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 큰 값이 평균을 오른쪽으로 끌 수 있다. 전형적으로 양의 왜도이며 C·D는 틀리다.</p></details></li>
-        <li><p>연속형 한 변수의 분포 모양과 이상값을 함께 볼 대표 조합은?</p><ol class="choices" type="A"><li>히스토그램과 상자그림</li><li>원그래프와 지도</li><li>막대그래프만</li><li>교차표만</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 히스토그램은 모양, 상자그림은 중앙·IQR·이상 후보를 압축해 보여준다.</p></details></li>
-        <li><p>수치형 두 변수의 비선형 패턴과 이상점을 먼저 확인할 그래프는?</p><ol class="choices" type="A"><li>산점도</li><li>원그래프</li><li>누적 막대</li><li>빈도표만</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 산점도가 점의 형태·집단·이상점을 직접 보여준다.</p></details></li>
-        <li><p>공분산의 단점으로 가장 알맞은 것은?</p><ol class="choices" type="A"><li>부호를 알 수 없다.</li><li>두 변수의 단위와 스케일에 따라 크기가 달라진다.</li><li>항상 −1과 1 사이이다.</li><li>같은 길이 자료에 쓸 수 없다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 공분산 부호는 방향을 주지만 크기는 단위 의존적이다. −1~1 범위는 상관계수다.</p></details></li>
-        <li><p>피어슨 상관계수 r=−0.9의 해석으로 가장 타당한 것은?</p><ol class="choices" type="A"><li>강한 음의 선형 관계가 관찰된다.</li><li>원인과 결과가 확정된다.</li><li>완전한 독립이다.</li><li>두 변수 평균이 음수다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> −1에 가까워 강한 음의 선형 관계다. 인과·독립·평균 부호는 알 수 없다.</p></details></li>
-        <li><p>x가 증가할수록 y도 계속 증가하지만 곡선 관계일 때 먼저 비교할 상관은?</p><ol class="choices" type="A"><li>스피어만 순위상관</li><li>분산</li><li>최빈값</li><li>범위</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 스피어만은 단조 관계를 순위로 포착한다. 피어슨과 산점도도 함께 보면 관계 모양을 더 잘 이해한다.</p></details></li>
-        <li><p>상관이 높은 두 변수에 대한 결론으로 옳은 것은?</p><ol class="choices" type="A"><li>한 변수가 반드시 다른 변수의 원인이다.</li><li>교란변수 가능성은 사라진다.</li><li>연관은 관찰되지만 인과에는 추가 설계가 필요하다.</li><li>시간 순서는 확인할 필요가 없다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 상관은 인과의 충분조건이 아니다. 시간 순서·교란 통제·개입 설계 등을 추가로 검토한다.</p></details></li>
-        <li><p>지역별 감염 위험을 비교하는 지도에서 건수와 함께 가장 먼저 볼 것은?</p><ol class="choices" type="A"><li>지역별 인구를 분모로 한 비율</li><li>지도 배경색만</li><li>지역 이름 길이</li><li>전체 건수의 제곱</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 노출되는 인구가 다르면 건수만으로 개인 수준 위험을 비교할 수 없다.</p></details></li>
-        <li><p>단위가 서로 크게 다른 변수로 PCA를 할 때 적절한 판단은?</p><ol class="choices" type="A"><li>큰 단위의 변수가 분산을 지배할 수 있어 스케일을 점검한다.</li><li>PCA가 자동으로 목표값을 예측한다.</li><li>상관은 모두 인과가 된다.</li><li>원자료 확인은 필요 없다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> PCA는 분산이 큰 방향을 찾으므로 측정 단위가 결과를 좌우할 수 있다.</p></details></li>
-        <li><p>문서 집합의 워드클라우드만 보고 직접 결론 내리기 어려운 것은?</p><ol class="choices" type="A"><li>표현된 단어의 상대적 빈도</li><li>단어가 쓰인 문맥과 부정 여부</li><li>글자 크기의 차이</li><li>자주 등장한 단어 후보</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 워드클라우드는 주로 빈도를 압축하며 문장 맥락과 단어 관계를 버린다.</p></details></li>
+        <li><p>같은 거리를 시속 40km와 60km로 이동했을 때 평균 속도에 알맞은 평균은?</p><ol class="choices" type="A"><li>산술평균</li><li>기하평균</li><li>조화평균</li><li>최빈값</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 두 구간의 거리가 같아 전체 시간은 거리/40+거리/60으로 합쳐지므로 속도의 역수를 평균내는 조화평균, 2/(1/40+1/60)=48km/h가 맞다. A의 50km/h는 시간이 같은 경우의 산술평균이고 B는 누적 성장률 같은 곱셈 비율에 쓰인다.</p></details></li>
+        <li><p>분산과 표준편차의 관계로 옳은 것은?</p><ol class="choices" type="A"><li>표준편차는 분산의 제곱이다.</li><li>표준편차는 분산의 양의 제곱근이다.</li><li>표준편차는 분산처럼 원자료 단위의 제곱으로 해석한다.</li><li>두 통계량은 제곱편차를 쓰지 않아 극단값에 둔감하다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 표준편차는 분산의 제곱근이라 원자료 단위로 돌아온다. A·C는 제곱과 단위를 바꿔 말했고, D는 두 통계량이 극단값 영향을 받을 수 있다는 점을 놓친다.</p></details></li>
+        <li><p>오른쪽 꼬리가 긴 전형적 분포에 대한 설명은?</p><ol class="choices" type="A"><li>큰 값 몇 개가 평균을 오른쪽으로 끌 수 있다.</li><li>큰 값 몇 개가 중앙값을 평균보다 더 크게 끌 수 있다.</li><li>왜도가 양수면 중앙값과 최빈값의 순서가 자료마다 역전된다.</li><li>오른쪽 꼬리는 분산이 작다는 증거다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 큰 값이 평균을 오른쪽으로 끌어 전형적으로 양의 왜도가 된다. B는 평균과 중앙값의 극단값 민감도를 바꿨고, C·D는 왜도로 확정할 수 없는 성질을 말한다.</p></details></li>
+        <li><p>연속형 한 변수의 분포 모양과 이상값 후보를 함께 볼 대표 조합은?</p><ol class="choices" type="A"><li>히스토그램과 상자그림</li><li>막대그래프와 교차표</li><li>산점도와 상관계수</li><li>원그래프와 누적비율표</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 히스토그램은 분포 모양, 상자그림은 중앙·IQR·규칙상 이상값 후보를 보여 준다. B·D는 범주 비율, C는 두 변수 관계를 보는 도구다.</p></details></li>
+        <li><p>수치형 두 변수의 비선형 패턴과 이상점을 먼저 확인할 그래프는?</p><ol class="choices" type="A"><li>산점도</li><li>두 변수의 평균을 나란히 둔 막대그래프</li><li>각 변수의 단변량 상자그림</li><li>상관계수만 적은 표</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 산점도는 점의 곡선 형태·집단·영향점을 직접 보여 준다. B·C는 각 변수 요약에 그치고 D는 비선형 모양과 개별 이상점을 숨긴다.</p></details></li>
+        <li><p>공분산의 단점으로 가장 알맞은 것은?</p><ol class="choices" type="A"><li>부호가 양·음 관계의 방향을 나타내지 못한다.</li><li>두 변수의 단위와 스케일에 따라 크기가 달라진다.</li><li>비선형 관계도 같은 크기로 표준화해 비교할 수 있다.</li><li>변수의 평균을 바꾸면 관계의 방향이 바뀐다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 공분산은 방향을 알려 주지만 단위가 바뀌면 크기도 바뀌어 비교하기 어렵다. A·C·D는 공분산의 성질을 잘못 옮긴 설명이다.</p></details></li>
+        <li><p>피어슨 상관계수 r=−0.9의 해석으로 가장 타당한 것은?</p><ol class="choices" type="A"><li>강한 음의 선형 관계가 관찰된다.</li><li>한 변수가 증가하면 다른 변수를 일정량만큼 감소시킨다는 인과효과가 확인된다.</li><li>순위 관계가 완벽하므로 스피어만 상관도 −0.9다.</li><li>두 변수의 평균이 모두 음수라는 뜻이다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> −1에 가까워 강한 음의 선형 관계가 관찰된다. B는 인과, C는 다른 상관계수의 값, D는 평균의 부호를 상관계수에서 추론한 오류다.</p></details></li>
+        <li><p>x가 증가할수록 y도 계속 증가하지만 곡선 관계일 때 먼저 비교할 상관은?</p><ol class="choices" type="A"><li>스피어만 순위상관</li><li>피어슨 상관계수만</li><li>각 변수의 변동계수</li><li>두 변수 평균의 차이</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 스피어만은 순위의 단조 관계를 포착한다. B는 선형성에 민감하고, C·D는 두 변수 사이의 순위 관계를 측정하지 않는다.</p></details></li>
+        <li><p>상관이 높은 두 변수에 대한 결론으로 옳은 것은?</p><ol class="choices" type="A"><li>한 변수가 다른 변수의 원인이라는 가설이 확인됐다.</li><li>교란변수가 있어도 상관계수의 크기에는 영향을 주지 않는다.</li><li>연관은 관찰되지만 인과에는 추가 설계가 필요하다.</li><li>시간 순서를 확인하면 교란 통제는 필요하지 않다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 상관은 인과의 충분조건이 아니다. 시간 순서·교란 통제·개입 설계 등을 추가로 검토한다. A·B·D는 각각 인과 확인, 교란 영향, 시간 순서의 역할을 과장한다.</p></details></li>
+        <li><p>지역별 감염 위험을 비교하는 지도에서 건수와 함께 가장 먼저 볼 것은?</p><ol class="choices" type="A"><li>지역별 인구를 분모로 한 비율</li><li>가장 큰 지역의 절대 건수</li><li>지도 색 구간을 같은 폭으로 나눈 값</li><li>전체 평균 건수와의 차이</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 노출되는 인구가 다르면 건수만으로 개인 수준 위험을 비교할 수 없다. B~D는 보조 표현일 수 있으나 분모를 대신하지 못한다.</p></details></li>
+        <li><p>단위가 서로 크게 다른 변수로 PCA를 할 때 적절한 판단은?</p><ol class="choices" type="A"><li>큰 단위의 변수가 분산을 지배할 수 있어 스케일을 점검한다.</li><li>첫 주성분은 목표변수와 상관이 가장 큰 축으로 정한다.</li><li>설명 분산비가 크면 원자료의 이상값 영향도 사라진다.</li><li>변수 단위가 다를수록 공분산 행렬을 그대로 쓰는 것이 해석하기 쉽다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> PCA는 분산이 큰 방향을 찾으므로 단위가 결과를 지배할 수 있다. B는 비지도 PCA에 목표변수를 넣고, C·D는 이상값과 스케일 영향을 무시한다.</p></details></li>
+        <li><p>문서 집합의 워드클라우드만 보고 직접 결론 내리기 어려운 것은?</p><ol class="choices" type="A"><li>상대적으로 자주 등장한 단어 후보</li><li>불용어 처리 뒤 크게 표시된 단어</li><li>단어별 빈도 순위의 대략적 차이</li><li>단어가 쓰인 문맥과 부정 여부</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 워드클라우드는 빈도를 압축하지만 문장 맥락·부정·단어 관계를 보존하지 않는다. A~C는 표시 크기와 빈도에서 직접 읽을 수 있는 정보다.</p></details></li>
       </ol>
     </section>
 
@@ -288,10 +304,10 @@ spread = variance(values), stdev(values), q3 - q1</code></pre>
       <p class="muted">분위수는 소프트웨어와 표본·모집단 가정에 따라 보간 규칙이 다를 수 있으므로 값이 다르면 먼저 계산법을 확인한다.</p>
     </section>
 
-    <section class="panel finish" aria-labelledby="finish-title"><p class="eyebrow">마무리</p><h2 id="finish-title">30초 EDA 설명</h2><p>“변수 척도 확인 → 단변량 중심·산포·형태 → 결측·이상 후보 → 변수·집단 관계 → 그래프로 반례 확인 → 다음 가설” 순서로 말한다.</p></section>
+    <section class="panel finish" aria-labelledby="finish-title"><p class="eyebrow">탐색을 마무리하며</p><h2 id="finish-title">그래프는 결론이 아니라 다음 검증의 출발점이다</h2><p>지역별 감염 건수가 달라 보여도 인구를 분모로 바꾸면 순위가 바뀔 수 있고, 산점도의 강한 관계도 시간 순서와 교란을 확인해야 해석할 수 있다. 탐색 결과는 처리 규칙이나 인과 결론을 확정하기보다 다음 분석에서 확인할 가설과 반례를 정한다.</p></section>
 
     <aside class="panel compact" aria-labelledby="related-title">
-      <p class="eyebrow">개념 연결</p><h2 id="related-title">함께 볼 개념</h2>
+      <p class="eyebrow">관찰을 추론으로</p><h2 id="related-title">탐색에서 찾은 차이가 우연인지 확인하는 방법</h2>
       <ul class="steps">
         <li><strong>전제</strong><span><a href="02-preprocessing.html#quality">결측·이상·중복의 처리 기준</a></span></li>
         <li><strong>평가</strong><span><a href="02-statistics.html#testing">탐색 패턴을 확인하는 가설검정</a></span></li>
@@ -301,7 +317,7 @@ spread = variance(values), stdev(values), q3 - q1</code></pre>
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">근거와 추가 학습</p><h2 id="sources-title">이 단원을 만든 자료</h2>
+      <p class="eyebrow">분포·그래프 해석을 확인할 문서</p><h2 id="sources-title">NIST EDA와 Python 통계 함수 참고</h2>
       <ul class="sources">
         <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm">NIST EDA 소개</a> — EDA의 목적과 접근</li>
@@ -309,6 +325,7 @@ spread = variance(values), stdev(values), q3 - q1</code></pre>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST 이상값 탐지</a> — 이상값 점검과 그래프</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm">NIST 정규분포</a> — 대칭 분포의 기준 예</li>
       </ul>
+      <p class="source-note">DATAQ 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 탐색 결과는 표본·측정·그래프 설정의 영향을 받으므로 후속 검증과 함께 해석한다.</p>
     </section>
 
     <nav class="bottom-nav" aria-label="단원 이동">
@@ -317,7 +334,7 @@ spread = variance(values), stdev(values), q3 - q1</code></pre>
     </nav>
   </main>
 
-  <footer><div class="page narrow"><p>설명과 문제는 공식·1차 자료를 대조해 새로 작성했다.</p></div></footer>
+  <footer><div class="page narrow"><p>2과목 · 데이터 탐색: 그래프는 가설을 만들고 반례를 찾는 도구다.</p></div></footer>
   <script src="../study.js" defer></script>
 </body>
 </html>

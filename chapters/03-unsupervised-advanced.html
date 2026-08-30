@@ -19,7 +19,7 @@
       <h1>연관성·군집·고급 분석기법</h1>
       <p class="lede">정답표가 없는 데이터에서는 연관·군집·차원 구조를 찾고, 데이터 형태와 분석 목적에 따라 기법을 선택한다.</p>
       <ul class="tags" aria-label="단원 정보">
-        <li>약 55분</li>
+        <li>약 85분</li>
         <li>회상 15개</li>
         <li>문제 15개</li>
         <li>Python 연결</li>
@@ -71,9 +71,9 @@
       </ol>
     </section>
 
-    <section id="association" aria-labelledby="association-title">
-      <p class="eyebrow">기법 1</p>
-      <h2 id="association-title">연관성분석(association analysis): 함께 등장하는 패턴을 규칙으로 만든다</h2>
+    <section id="block-a" aria-labelledby="association-title">
+      <p class="eyebrow">관측된 함께-발생을 찾기</p>
+      <h2 id="association-title"><span id="association">학습 블록 A · 연관·군집: 거래의 동시 발생과 표본의 가까움을 구분한다</span></h2>
       <article class="concept">
         <h3>1. 규칙은 선행항 X → 후행항 Y로 표현한다</h3>
         <p>
@@ -113,10 +113,20 @@
           <strong>해석 범위 · 신뢰도:</strong> Y 자체가 매우 흔하면 X가 없어도 Y가 자주 나타난다. 그래서 높은
           신뢰도만 보고 특별한 규칙이라고 결론 내리면 안 된다. Y의 기본 빈도를 나눈 향상도를 함께 보아야 한다.
         </aside>
+        <figure class="learning-figure visual-grid">
+          <svg viewBox="0 0 760 185" role="img" aria-labelledby="cluster-title cluster-desc">
+            <title id="cluster-title">군집과 PCA와 시계열의 서로 다른 입력 구조</title>
+            <desc id="cluster-desc">왼쪽은 가까운 점을 군집으로 묶는다. 가운데는 대각선으로 길쭉하게 분포한 점과 그 방향의 PC1, PC1에 직교하는 PC2를 보인다. 오른쪽은 과거에서 미래로 이어지는 시계열을 보인다.</desc>
+            <g transform="translate(15,20)"><text x="105" y="0" text-anchor="middle">군집</text><rect x="0" y="15" width="210" height="135" fill="#f8fbfd" stroke="currentColor"/><circle cx="55" cy="65" r="9" fill="#2e6f95"/><circle cx="83" cy="82" r="9" fill="#2e6f95"/><circle cx="155" cy="110" r="9" fill="#c24b3a"/><circle cx="180" cy="95" r="9" fill="#c24b3a"/></g>
+            <g transform="translate(275,20)"><text x="105" y="0" text-anchor="middle">PCA</text><rect x="0" y="15" width="210" height="135" fill="#f8fbfd" stroke="currentColor"/><circle cx="45" cy="115" r="5" fill="#5f8fb0"/><circle cx="68" cy="103" r="5" fill="#5f8fb0"/><circle cx="88" cy="92" r="5" fill="#5f8fb0"/><circle cx="110" cy="79" r="5" fill="#5f8fb0"/><circle cx="136" cy="64" r="5" fill="#5f8fb0"/><circle cx="163" cy="49" r="5" fill="#5f8fb0"/><path d="M30 123L178 38" stroke="#2e6f95" stroke-width="3"/><path d="M68 15L142 145" stroke="#c24b3a" stroke-width="2"/><text x="178" y="38">PC1</text><text x="144" y="146">PC2</text></g>
+            <g transform="translate(535,20)"><text x="105" y="0" text-anchor="middle">시계열</text><rect x="0" y="15" width="210" height="135" fill="#f8fbfd" stroke="currentColor"/><path d="M10 125L40 95 70 110 100 55 130 80 160 45 200 65" fill="none" stroke="#2e6f95" stroke-width="4"/><path d="M145 15V150" stroke="#c24b3a" stroke-dasharray="5 4"/><text x="148" y="170">이후는 미래 평가</text></g>
+          </svg>
+          <figcaption>세 방법은 모두 숫자를 다루지만 질문이 다르다. 군집은 가까움을, PCA는 분산이 큰 축을, 시계열은 순서와 시차를 보존한다.</figcaption>
+        </figure>
       </article>
 
       <article class="concept">
-        <h3>3. Apriori 알고리즘은 빈발 항목집합의 하향 폐쇄성을 이용한다</h3>
+        <h3>Apriori 알고리즘은 빈발 항목집합의 하향 폐쇄성을 이용한다</h3>
         <p>
           어떤 항목집합이 최소 지지도를 만족하지 못하면 그 집합을 포함하는 더 큰 집합도 만족할 수 없다.
           큰 집합의 출현 횟수는 부분집합보다 많아질 수 없기 때문이다. Apriori는 이 성질로 불필요한 후보를
@@ -132,10 +142,8 @@
           </ul>
         </aside>
       </article>
-    </section>
-
     <section id="clustering" aria-labelledby="clustering-title">
-      <p class="eyebrow">기법 2</p>
+      <p class="eyebrow">거리와 밀도로 군집 만들기</p>
       <h2 id="clustering-title">군집분석(cluster analysis): 정답 없이 유사 구조를 찾는다</h2>
       <div class="table-wrap" tabindex="0" aria-label="대표 군집 알고리즘 비교">
         <table>
@@ -212,6 +220,7 @@
         </aside>
       </article>
     </section>
+    </section>
 
     <section id="advanced" aria-labelledby="advanced-title">
       <p class="eyebrow">고급 분석기법</p>
@@ -244,8 +253,25 @@
           값을 계산한다. 가우시안·다항·베르누이·범주형 변형은 특징 분포 가정이 다르다. 분류는 빠르지만
           확률값 자체가 잘 보정되었다고 자동 가정하면 안 된다.
         </p>
+        <div class="table-wrap" tabindex="0" aria-label="나이브 베이즈의 목적 입력 가정 출력 한계">
+          <table><thead><tr><th scope="col">목적</th><th scope="col">입력</th><th scope="col">핵심 가정</th><th scope="col">출력·대표 한계</th></tr></thead><tbody><tr><td>문서 스팸 여부처럼 클래스를 빠르게 분류</td><td>클래스가 있는 수치·횟수·이진 특징</td><td>클래스가 주어지면 특징들이 조건부 독립이다.</td><td>클래스별 사후확률·레이블. 상관된 특징이 많으면 확률이 과신되거나 보정이 나빠질 수 있다.</td></tr></tbody></table>
+        </div>
       </article>
 
+      <article id="block-b" class="concept">
+        <h3>학습 블록 B · 차원·시간·확률: 축을 줄이고, 순서를 지키고, 믿음을 갱신한다</h3>
+        <p>아래 세 기법은 모두 숫자 계산이지만 입력의 성질이 다르다. PCA는 여러 연속변수의 공분산 구조, 시계열은 시간 순서, 베이지안 분석은 사전정보와 관측의 결합을 출발점으로 삼는다.</p>
+        <div class="table-wrap" tabindex="0" aria-label="학습 블록 B 기법의 목적 입력 가정 출력 한계">
+          <table>
+            <thead><tr><th scope="col">기법</th><th scope="col">목적·입력</th><th scope="col">핵심 가정</th><th scope="col">출력·한계</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">PCA</th><td>여러 연속변수 행렬을 적은 축으로 요약</td><td>분산이 중요한 구조를 담고, 선형 축소가 유용하다.</td><td>주성분 점수·설명분산. 큰 분산이 목표 예측에 중요하다는 보장은 없다.</td></tr>
+              <tr><th scope="row">시계열</th><td>시간 순서 관측값으로 다음 시점 예측</td><td>과거의 시차 구조가 미래에도 어느 정도 이어진다.</td><td>예측값·구간. 구조 변화, 누락된 계절성, 무작위 분할에 취약하다.</td></tr>
+              <tr><th scope="row">베이지안</th><td>관측 데이터와 사전정보로 불확실성 갱신</td><td>우도와 사전분포가 문제를 충분히 나타낸다.</td><td>사후분포·신용구간(credible interval). 사전분포 선택과 계산 방법이 결과에 영향을 준다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
       <article id="pca" class="concept">
         <h3>2. 다변량 분석과 주성분분석(PCA): 함께 변하는 축을 찾는다</h3>
         <p>
@@ -270,6 +296,13 @@
             </tbody>
           </table>
         </div>
+        <div class="table-wrap" tabindex="0" aria-label="요인분석 LDA MANOVA의 목적 입력 가정 출력 한계">
+          <table><thead><tr><th scope="col">기법</th><th scope="col">목적·입력</th><th scope="col">핵심 가정</th><th scope="col">출력·대표 한계</th></tr></thead><tbody>
+            <tr><th scope="row">요인분석</th><td>여러 연속변수의 상관에서 잠재요인을 탐색</td><td>공통요인 모형과 충분한 상관 구조가 있다.</td><td>요인적재량·요인점수. 회전·요인 수 선택에 따라 해석이 달라진다.</td></tr>
+            <tr><th scope="row">LDA</th><td>레이블 있는 집단을 잘 나누는 투영·분류</td><td>집단별 정규성, 집단 간 공분산 행렬의 유사성을 둔다.</td><td>판별축·예측 레이블. 비선형 경계나 공분산 차이가 크면 부적합할 수 있다.</td></tr>
+            <tr><th scope="row">MANOVA</th><td>집단별 여러 연속 결과의 평균벡터를 함께 비교</td><td>독립 관측, 다변량 정규성, 공분산 행렬의 유사성을 확인한다.</td><td>검정통계량·p값. 차이가 난 결과변수는 후속 분석으로 따로 확인한다.</td></tr>
+          </tbody></table>
+        </div>
       </article>
 
       <article id="time-series" class="concept">
@@ -285,6 +318,9 @@
           정상 시계열은 시간에 따라 평균·분산·자기공분산 구조가 안정적이라는 가정을 쓴다. 추세·계절성이
           강하면 변환·차분을 검토한다. 평가 분할은 반드시 과거에서 미래 방향을 보존한다.
         </p>
+        <div class="table-wrap" tabindex="0" aria-label="ARIMA의 목적 입력 가정 출력 한계">
+          <table><thead><tr><th scope="col">목적</th><th scope="col">입력</th><th scope="col">핵심 가정</th><th scope="col">출력·대표 한계</th></tr></thead><tbody><tr><td>단일 시계열의 자기상관으로 다음 값을 예측</td><td>일정 간격 시간순 수치와 AR·I·MA 차수</td><td>차분 뒤 시계열이 대체로 정상이고 시차 관계가 안정적이다.</td><td>예측값·예측구간·잔차 진단. 급격한 구조 변화, 외생 요인, 긴 계절성은 별도 모형이나 변수가 필요하다.</td></tr></tbody></table>
+        </div>
       </article>
 
       <article id="bayesian" class="concept">
@@ -298,8 +334,44 @@
           <strong>사후분포(posterior distribution)</strong>는 둘을 결합한 갱신 결과다. 데이터가 추가되면 이전 사후분포를 다음 분석의 사전분포로
           사용할 수 있다. 나이브 베이즈의 클래스 사후확률도 같은 베이즈 정리를 바탕으로 한다.
         </p>
+        <p><strong>신용구간과 신뢰구간은 해석이 다르다.</strong> 같은 95%라도 신용구간은 정한 사전분포와 데이터 아래에서 매개변수가 그 구간에 있을 사후확률을 말하고, 빈도주의 신뢰구간은 같은 절차를 반복했을 때 구간이 참값을 포함하는 장기 비율을 말한다.</p>
       </article>
 
+      <article id="block-c" class="concept">
+        <h3>학습 블록 C · 비정형·결합·검정: 표현을 만들고, 오차를 합치고, 가정을 확인한다</h3>
+        <p>텍스트·이미지는 바로 표가 되지 않으므로 표현을 먼저 만든다. 앙상블은 여러 예측을 결합하고, 비모수 검정은 자료 구조에 맞춰 순위를 비교한다. 각각의 출력과 한계를 섞어 외우지 않는다.</p>
+        <div class="table-wrap" tabindex="0" aria-label="학습 블록 C 기법의 목적 입력 가정 출력 한계">
+          <table>
+            <thead><tr><th scope="col">기법</th><th scope="col">목적·입력</th><th scope="col">핵심 가정</th><th scope="col">출력·한계</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">비정형 표현·딥러닝</th><td>텍스트·이미지·음성을 수치 특징 또는 학습 표현으로 바꿔 예측</td><td>표현과 학습 자료가 업무 신호를 담고 있으며, 충분한 데이터·계산이 있다.</td><td>벡터·예측값. 작은 자료에서는 과대적합하고, 표현·판단 근거를 설명하기 어렵다.</td></tr>
+              <tr><th scope="row">앙상블</th><td>같은 입력에 대한 여러 모형의 예측을 결합</td><td>구성 모형의 오차가 완전히 같지 않아 결합 이득이 있다.</td><td>투표·평균·메타모형 예측. 학습·배포가 복잡하고 스태킹은 검증 예측 없이 학습하면 누수된다.</td></tr>
+              <tr><th scope="row">비모수 검정</th><td>독립·대응 집단의 순위 또는 부호를 비교</td><td>관측치의 독립·대응 구조가 맞고, 선택한 검정의 분포 형태 조건을 충족한다.</td><td>검정통계량·p값. 유의해도 효과 크기나 어느 집단 차이인지는 별도 확인이 필요하다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="BoW TF-IDF CNN RNN LSTM 어텐션의 목적 입력 가정 출력 한계">
+          <table><thead><tr><th scope="col">기법</th><th scope="col">목적·입력</th><th scope="col">핵심 가정</th><th scope="col">출력·대표 한계</th></tr></thead><tbody>
+            <tr><th scope="row">BoW</th><td>문서를 토큰 출현·횟수 벡터로 변환</td><td>단어 순서보다 출현 정보가 중요하다.</td><td>희소 벡터. 어순·문맥을 거의 잃고 어휘가 커지면 차원이 커진다.</td></tr>
+            <tr><th scope="row">TF-IDF</th><td>문서 토큰 벡터에서 흔한 단어 가중치를 낮춤</td><td>드문 단어가 구별에 더 유용한 경우가 많다.</td><td>가중 희소 벡터. 동의어·문맥·어순은 직접 표현하지 못한다.</td></tr>
+            <tr><th scope="row">CNN</th><td>이미지 격자나 국소 패턴을 학습</td><td>가까운 위치의 패턴과 위치 이동에 대한 공통 특징이 유용하다.</td><td>특징맵·예측값. 큰 레이블 자료와 계산이 필요하고 전역 관계 설명은 약하다.</td></tr>
+            <tr><th scope="row">RNN·LSTM</th><td>문장·음성·시계열의 순서 의존성을 학습</td><td>이전 상태가 다음 상태에 유용하며 순서가 중요하다.</td><td>순서별 은닉상태·예측값. 긴 의존성 학습이 어렵고 병렬 처리 효율이 낮을 수 있다.</td></tr>
+            <tr><th scope="row">어텐션</th><td>현재 판단에 중요한 입력 위치를 가중해 결합</td><td>입력 요소 사이 관계를 가중치로 포착하는 것이 유용하다.</td><td>가중 표현·예측값. 가중치가 인과적 설명은 아니며 긴 입력은 계산량이 커질 수 있다.</td></tr>
+          </tbody></table>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="앙상블과 비모수 검정 세부 기법의 목적 입력 가정 출력 한계">
+          <table><thead><tr><th scope="col">기법</th><th scope="col">목적·입력</th><th scope="col">핵심 가정</th><th scope="col">출력·대표 한계</th></tr></thead><tbody>
+            <tr><th scope="row">배깅</th><td>복원추출 표본의 여러 예측기를 평균·투표</td><td>구성 모형 오차가 완전히 같지 않다.</td><td>결합 예측. 편향을 크게 줄이지 못하며 같은 모형만 쓰면 다양성이 부족할 수 있다.</td></tr>
+            <tr><th scope="row">랜덤 포레스트</th><td>부트스트랩 나무와 무작위 변수 후보를 결합</td><td>나무 사이 상관을 낮추면 평균의 분산이 준다.</td><td>투표·평균 예측·변수 중요도. 개별 규칙 해석이 한 나무보다 어렵다.</td></tr>
+            <tr><th scope="row">부스팅</th><td>이전 오차를 보완하는 약한 학습기를 순차 결합</td><td>연속된 보완으로 편향을 줄일 수 있다.</td><td>가중 결합 예측. 잡음·이상값과 과한 반복에 민감할 수 있다.</td></tr>
+            <tr><th scope="row">보팅</th><td>서로 다른 완성 모형의 레이블·확률을 결합</td><td>모형들이 서로 다른 유용한 오류를 낸다.</td><td>다수결·평균 확률. 약한 모형을 섞는다고 자동으로 좋아지지 않는다.</td></tr>
+            <tr><th scope="row">스태킹</th><td>기본 모형의 검증 예측을 메타모형 입력으로 사용</td><td>기본 모형 출력에 서로 보완적인 정보가 있다.</td><td>메타모형 예측. 학습 예측을 그대로 쓰면 누수·과대적합이 생긴다.</td></tr>
+            <tr><th scope="row">Mann–Whitney U</th><td>독립 두 집단의 순위를 비교</td><td>관측은 독립이고 두 분포 형태를 비교 가능하게 해석한다.</td><td>U 통계량·p값. 대응 자료에는 쓰지 않으며 위치 차이만으로 단정할 수 없다.</td></tr>
+            <tr><th scope="row">Wilcoxon 부호순위</th><td>같은 대상 전후처럼 대응 차이의 순위·부호를 비교</td><td>쌍이 맞고 차이 분포의 대칭성을 확인한다.</td><td>통계량·p값. 독립 두 집단에는 맞지 않고 0 차이가 많으면 정보가 줄어든다.</td></tr>
+            <tr><th scope="row">Kruskal–Wallis</th><td>독립 세 집단 이상 순위 분포를 비교</td><td>관측은 독립이고 집단 분포 형태를 비교 가능하게 본다.</td><td>H 통계량·p값. 유의해도 어느 쌍이 다른지는 사후 비교가 필요하다.</td></tr>
+          </tbody></table>
+        </div>
+      </article>
       <article id="text-features" class="concept">
         <h3>5. 비정형·딥러닝: 숫자 표현을 먼저 만든다</h3>
         <p>
@@ -366,7 +438,7 @@
 
     <section id="recall" aria-labelledby="recall-title">
       <p class="eyebrow">8분 · 답을 보지 않고 떠올리기</p>
-      <h2 id="recall-title">먼저 답해 보고 펼쳐 보세요</h2>
+      <h2 id="recall-title">방법의 전제와 결과를 연결해 보기</h2>
       <div class="details-list">
         <details><summary>1. 지지도·신뢰도·향상도의 식은?</summary><p>P(X∩Y), P(Y|X), P(Y|X)/P(Y)다.</p></details>
         <details><summary>2. 향상도 1.5는 무엇을 뜻하는가?</summary><p>X가 있을 때 Y가 평소 Y의 출현확률보다 1.5배 자주 나타난다는 뜻이다.</p></details>
@@ -392,8 +464,8 @@
       <ol class="quiz-list">
         <li>
           <p>100건 중 X 25건, Y 40건, 동시 발생 10건일 때 X→Y의 신뢰도는?</p>
-          <ol class="choices" type="A"><li>0.10</li><li>0.25</li><li>0.40</li><li>1.00</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 10/25=0.4다. A는 지지도, B는 X 지지도이며 D는 계산 결과가 아니다.</p></details>
+          <ol class="choices" type="A"><li>0.10</li><li>0.25</li><li>1.00</li><li>0.40</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 10/25=0.4다. A는 지지도, B는 X 지지도이며 C는 계산 결과가 아니다.</p></details>
         </li>
         <li>
           <p>베이지안 분석에서 관측 데이터로 사전분포를 갱신한 결과는?</p>
@@ -402,7 +474,7 @@
         </li>
         <li>
           <p>연관규칙에 대한 옳은 설명은?</p>
-          <ol class="choices" type="A"><li>X→Y와 Y→X의 신뢰도는 항상 같다.</li><li>높은 향상도는 인과를 증명한다.</li><li>지지도는 전체 거래에서 동시 발생한 비율이다.</li><li>향상도 1은 강한 양의 연관이다.</li></ol>
+          <ol class="choices" type="A"><li>X→Y의 신뢰도는 Y의 지지도로 나눈다.</li><li>높은 향상도는 X가 Y를 일으켰다는 근거다.</li><li>지지도는 전체 거래에서 동시 발생한 비율이다.</li><li>향상도 1은 우연한 동시 발생보다 강한 연관이다.</li></ol>
           <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> A는 분모가 달라 틀리고 B는 연관과 인과를 혼동하며 D의 1은 독립 수준이다.</p></details>
         </li>
         <li>
@@ -417,8 +489,8 @@
         </li>
         <li>
           <p>딥러닝 구조와 대표 용도의 연결로 옳은 것은?</p>
-          <ol class="choices" type="A"><li>CNN — 교차표 기대빈도 계산</li><li>LSTM — 범주형 독립성 검정</li><li>CNN — 이미지의 국소 패턴 학습</li><li>RNN — 표본분산의 불편추정</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> CNN은 합성곱으로 국소 패턴을 학습한다. RNN·LSTM은 순서 의존성을 다루며 A·B·D의 통계 계산과 직접 대응하지 않는다.</p></details>
+          <ol class="choices" type="A"><li>CNN — 문장 토큰의 장기 순서 의존성만 학습</li><li>LSTM — 독립된 이미지 픽셀의 공간 패턴만 학습</li><li>CNN — 이미지의 국소 패턴 학습</li><li>어텐션 — 입력 위치의 중요도를 구분하지 않고 같은 가중치로 평균</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> CNN은 합성곱으로 이미지의 가까운 픽셀 패턴을 학습한다. A는 RNN·LSTM 계열의 순서 의존성, B는 CNN의 공간 구조, D는 입력 위치별 가중치를 두는 어텐션의 특징을 뒤집은 설명이다.</p></details>
         </li>
         <li>
           <p>계층적 군집에서 두 군집의 가장 가까운 점 사이 거리를 쓰는 연결법은?</p>
@@ -427,13 +499,13 @@
         </li>
         <li>
           <p>DBSCAN에서 eps를 지나치게 크게 하면?</p>
-          <ol class="choices" type="A"><li>대부분 잡음이 된다.</li><li>가까운 군집이 하나로 합쳐질 수 있다.</li><li>군집 수 k를 입력해야 한다.</li><li>모든 점이 자동 핵심점에서 제외된다.</li></ol>
+          <ol class="choices" type="A"><li>이웃 반경 안의 점이 줄어 잡음이 늘 수 있다.</li><li>가까운 군집이 하나로 합쳐질 수 있다.</li><li>군집 중심을 k개로 초기화해야 한다.</li><li>밀도가 다른 지역을 더 잘 분리한다.</li></ol>
           <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 이웃 반경이 넓어져 군집이 연결된다. A·D는 eps가 너무 작은 방향이며 C는 k-means 특성이다.</p></details>
         </li>
         <li>
           <p>실루엣 계수가 1에 가까울 때의 해석은?</p>
-          <ol class="choices" type="A"><li>다른 군집이 더 가깝다.</li><li>군집이 심하게 겹친다.</li><li>자기 군집은 조밀하고 다른 군집과 잘 분리된다.</li><li>군집 수가 반드시 1이다.</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> a가 작고 b가 커서 1에 가까워진다. A는 음수 방향, B는 0 부근, D는 정의되지 않거나 무관하다.</p></details>
+          <ol class="choices" type="A"><li>군집 내 거리 a가 군집 간 거리 b보다 커 음수에 가깝다.</li><li>a와 b가 비슷해 0에 가깝다.</li><li>자기 군집은 조밀하고 다른 군집과 잘 분리된다.</li><li>b가 작아 다른 군집의 점이 더 가깝다.</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 실루엣은 대략 (b−a)/max(a,b)이므로 a가 작고 b가 커야 1에 가까워진다. B는 경계가 겹쳐 0에 가까운 경우이고, A·D는 다른 군집이 더 가까운 음수 방향이다.</p></details>
         </li>
         <li>
           <p>독립인 r×c 교차표에서 한 셀의 기대빈도는?</p>
@@ -442,7 +514,7 @@
         </li>
         <li>
           <p>PCA에 대한 옳은 설명은?</p>
-          <ol class="choices" type="A"><li>목표변수와 상관이 가장 큰 원변수만 선택한다.</li><li>서로 직교하는 선형결합 축을 만든다.</li><li>항상 원변수 단위를 자동 표준화한다.</li><li>분산이 작은 방향부터 선택한다.</li></ol>
+          <ol class="choices" type="A"><li>목표변수와 상관이 가장 큰 원변수만 선택한다.</li><li>서로 직교하는 선형결합 축을 만든다.</li><li>각 원변수의 분산을 1로 맞춘 축을 만든다.</li><li>분산이 작은 방향부터 선택한다.</li></ol>
           <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 분산이 큰 직교 성분을 만든다. A는 지도 변수선택, C는 구현마다 다르고 scikit-learn PCA는 자동 스케일링하지 않으며 D는 반대다.</p></details>
         </li>
         <li>
@@ -472,9 +544,10 @@
       <p class="eyebrow">3분+ · Python 연결</p>
       <h2 id="practice-title">연관지표의 분모와 최근접 중심 계산</h2>
       <p>
-        표준 라이브러리 예제는 지지도·신뢰도·향상도를 직접 계산하고, 두 중심 중 가까운 중심을 찾는다.
+        내려받는 예제는 표준 라이브러리로 지지도·신뢰도·향상도와 최근접 중심을 <strong>개념 확인용</strong>으로 계산한다.
         <a href="../examples/unsupervised_math_demo.py" download>실행 파일 내려받기</a>
       </p>
+      <p>실제 군집 적합은 표준 라이브러리가 아니라 <strong>scikit-learn</strong>을 사용한다.</p>
       <pre><code>from sklearn.cluster import KMeans
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -494,7 +567,7 @@ labels = model.fit_predict(X)</code></pre>
     </section>
 
     <aside class="panel compact" aria-labelledby="related-title">
-      <p class="eyebrow">개념 연결</p><h2 id="related-title">함께 볼 개념</h2>
+      <p class="eyebrow">탐색 결과를 다음 판단에 쓰기</p><h2 id="related-title">변환·분류·평가로 잇기</h2>
       <ul class="steps">
         <li><strong>전제</strong><span><a href="02-exploration.html#relations">상관과 변수 관계 탐색</a></span></li>
         <li><strong>적용</strong><span><a href="02-preprocessing.html#transform">척도 변환과 차원 축소</a></span></li>
@@ -504,10 +577,10 @@ labels = model.fit_predict(X)</code></pre>
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">근거와 추가 학습</p>
-      <h2 id="sources-title">이 단원을 만든 자료</h2>
+      <p class="eyebrow">패턴 탐색의 참고 자료</p>
+      <h2 id="sources-title">패턴 탐색과 고급기법의 근거</h2>
       <ul class="sources">
-        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
+        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제기준 적용기간 2024-01-01~2026-12-31, 확인일 2026-08-31</li>
         <li><a href="https://rdrr.io/cran/arules/f/inst/doc/arules.pdf">CRAN arules 소개</a> — 연관규칙 정의·지지도·신뢰도·향상도·Apriori</li>
         <li><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn 군집 안내</a> — k-means·계층적 군집·DBSCAN·실루엣</li>
         <li><a href="https://scikit-learn.org/stable/modules/decomposition.html">scikit-learn 행렬분해 안내</a> — PCA 정의와 스케일 주의</li>
@@ -529,7 +602,7 @@ labels = model.fit_predict(X)</code></pre>
   </main>
 
   <footer>
-    <div class="page narrow"><p>설명과 문제는 공식·1차 자료를 대조해 새로 작성했다.</p></div>
+    <div class="page narrow"><p>군집의 모양과 연관규칙의 수치는 업무 질문에 맞는 검증 기준으로 다시 확인한다.</p></div>
   </footer>
   <script src="../study.js" defer></script>
 </body>

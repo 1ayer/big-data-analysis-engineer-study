@@ -107,6 +107,17 @@
           </tbody>
         </table>
       </div>
+      <figure class="learning-figure visual-grid">
+        <svg viewBox="0 0 760 245" role="img" aria-labelledby="boundary-title boundary-desc">
+          <title id="boundary-title">같은 승인과 거절 데이터를 나무 신경망 SVM이 나누는 방식</title>
+          <desc id="boundary-desc">나무는 가로세로로 꺾인 경계를, 신경망은 굽은 경계를, SVM은 두 클래스 사이 마진이 있는 직선 경계를 보인다.</desc>
+          <g transform="translate(15,20)"><text x="105" y="0" text-anchor="middle">나무</text><rect x="0" y="15" width="210" height="180" fill="#f8fbfd" stroke="currentColor"/><path d="M105 15V195M0 105H210" stroke="#2e6f95" stroke-width="3"/><circle cx="45" cy="50" r="6" fill="#2e6f95"/><circle cx="65" cy="80" r="6" fill="#2e6f95"/><circle cx="160" cy="145" r="6" fill="#c24b3a"/><circle cx="175" cy="165" r="6" fill="#c24b3a"/></g>
+          <g transform="translate(275,20)"><text x="105" y="0" text-anchor="middle">신경망</text><rect x="0" y="15" width="210" height="180" fill="#f8fbfd" stroke="currentColor"/><path d="M0 150C55 80 130 55 210 75" fill="none" stroke="#2e6f95" stroke-width="3"/><circle cx="45" cy="50" r="6" fill="#2e6f95"/><circle cx="65" cy="80" r="6" fill="#2e6f95"/><circle cx="160" cy="145" r="6" fill="#c24b3a"/><circle cx="175" cy="165" r="6" fill="#c24b3a"/></g>
+          <g transform="translate(535,20)"><text x="105" y="0" text-anchor="middle">SVM</text><rect x="0" y="15" width="210" height="180" fill="#f8fbfd" stroke="currentColor"/><path d="M0 150L180 20M30 180L210 50" stroke="#2e6f95" stroke-width="2" stroke-dasharray="6 4"/><path d="M15 165L195 35" stroke="#182b3a" stroke-width="4"/><text x="142" y="27" fill="#2e6f95">위쪽 마진</text><text x="70" y="178" fill="#2e6f95">아래쪽 마진</text><text x="98" y="112">결정경계</text><circle cx="45" cy="50" r="6" fill="#2e6f95"/><circle cx="65" cy="80" r="6" fill="#2e6f95"/><circle cx="160" cy="145" r="6" fill="#c24b3a"/><circle cx="175" cy="165" r="6" fill="#c24b3a"/></g>
+          <text x="20" y="235">파랑=승인, 빨강=거절. 실제 경계는 데이터·설정에 따라 달라진다.</text>
+        </svg>
+        <figcaption>같은 점이라도 나무는 축 방향 질문을 쌓고, 신경망은 여러 변환으로 곡선을 만들며, SVM은 경계 근처 표본의 여백을 크게 한다. 그림은 원리를 단순화한 것이다.</figcaption>
+      </figure>
       <aside class="callout compact">
         <strong>구분 기준 · 결정경계:</strong> 세 모형을 이름만 외우기보다 “어떤 경계를 만들고, 그 복잡성을
         무엇으로 조절하는가?”로 묶으면 하이퍼파라미터도 자연스럽게 연결된다.
@@ -114,7 +125,7 @@
     </section>
 
     <section id="tree" aria-labelledby="tree-title">
-      <p class="eyebrow">기법 1</p>
+      <p class="eyebrow">규칙으로 나누는 분류</p>
       <h2 id="tree-title">의사결정나무(decision tree): 더 순수해지는 질문을 고른다</h2>
       <article class="concept">
         <h3>1. 뿌리에서 잎까지 if–then 규칙을 만든다</h3>
@@ -128,6 +139,7 @@
           분류와 회귀에 모두 쓸 수 있다. 분류나무는 불순도, 회귀나무는 보통 제곱오차·절대오차 같은
           손실 감소를 기준으로 분할한다. 결과는 입력 공간을 여러 영역으로 나눈 조각별 상수 근사다.
         </p>
+        <p>예를 들어 10명 중 승인 8명·거절 2명인 노드의 지니 불순도는 1−(0.8²+0.2²)=0.32다. “부채비율 40% 이하”로 나눈 뒤 왼쪽이 5:0, 오른쪽이 3:2가 되면 가중 불순도는 0×5/10+0.48×5/10=0.24로 줄어든다. 나무는 이런 감소가 큰 질문을 우선 찾는다.</p>
       </article>
 
       <article class="concept">
@@ -177,7 +189,7 @@
     </section>
 
     <section id="network" aria-labelledby="network-title">
-      <p class="eyebrow">기법 2</p>
+      <p class="eyebrow">가중치를 학습하는 분류</p>
       <h2 id="network-title">인공신경망(artificial neural network): 변환을 층으로 학습한다</h2>
       <article class="concept">
         <h3>1. 가중합 뒤 비선형 활성화를 통과한다</h3>
@@ -231,6 +243,7 @@
 
       <article class="concept">
         <h3>3. 표현력만큼 튜닝과 재현성 부담이 생긴다</h3>
+        <p>은닉층·노드 수를 늘리면 더 복잡한 경계를 만들 수 있지만, 작은 학습 자료의 우연한 패턴까지 외울 수 있다. 검증 손실이 더 이상 좋아지지 않을 때 멈추는 조기 종료와 규제는 이 위험을 줄이는 선택지다.</p>
         <p>
           <strong>다층 퍼셉트론(multilayer perceptron, MLP)</strong>은 완전히 연결된 층을 하나 이상 둔 신경망이다.
           비선형 함수를 학습할 수 있지만 손실이 비볼록이어서 초기값에 따라 다른 해에
@@ -247,7 +260,7 @@
     </section>
 
     <section id="svm" aria-labelledby="svm-title">
-      <p class="eyebrow">기법 3</p>
+      <p class="eyebrow">마진을 넓히는 분류</p>
       <h2 id="svm-title">서포트 벡터 머신(SVM): 가장 가까운 점과의 여백을 넓힌다</h2>
       <article class="concept">
         <h3>1. 결정경계 근처의 점이 경계를 결정한다</h3>
@@ -287,6 +300,7 @@
 
       <article class="concept">
         <h3>3. C는 위반 벌점, 감마(γ)는 한 점의 영향 범위다</h3>
+        <p>RBF SVM에서 감마가 크면 각 점의 영향 반경이 좁아져 경계가 점 주변을 세밀하게 휘기 쉽다. C가 크면 학습 표본의 마진 위반을 더 비싸게 여긴다. 둘을 동시에 크게 하면 학습 자료에는 잘 맞지만 새 자료에는 흔들릴 수 있으므로 검증으로 고른다.</p>
         <div class="two-columns">
           <div class="panel">
             <h3>C</h3>
@@ -319,7 +333,7 @@
 
     <section id="recall" aria-labelledby="recall-title">
       <p class="eyebrow">7분 · 답을 보지 않고 떠올리기</p>
-      <h2 id="recall-title">먼저 답해 보고 펼쳐 보세요</h2>
+      <h2 id="recall-title">결정경계의 차이를 말해 보기</h2>
       <div class="details-list">
         <details><summary>1. 분류나무가 분할에서 줄이려는 것은?</summary><p>자식 노드의 표본 수 가중 불순도다. 분할 전보다 불순도가 많이 감소하는 후보를 선호한다.</p></details>
         <details><summary>2. 순수한 노드의 지니 불순도와 엔트로피는?</summary><p>모두 0이다.</p></details>
@@ -352,8 +366,8 @@
         </li>
         <li>
           <p>의사결정나무에 대한 옳은 설명은?</p>
-          <ol class="choices" type="A"><li>분류에만 쓴다.</li><li>항상 안정적인 구조를 만든다.</li><li>얕은 나무는 규칙을 해석하기 쉽다.</li><li>모든 입력 변수를 반드시 표준화해야 분할한다.</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 경로를 if–then 규칙으로 읽을 수 있다. A는 회귀나무를 무시하고 B는 불안정성을, D는 임계값 분할의 특성을 잘못 설명한다.</p></details>
+          <ol class="choices" type="A"><li>연속형 목표에는 쓸 수 없다.</li><li>표본이 조금 달라도 같은 첫 분할을 고른다.</li><li>거리 계산을 위해 표준화한 뒤 분할한다.</li><li>얕은 나무는 규칙을 해석하기 쉽다.</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 경로를 if–then 규칙으로 읽을 수 있다. A는 회귀나무를 무시하고 B는 불안정성을, C는 임계값 분할의 특성을 잘못 설명한다.</p></details>
         </li>
         <li>
           <p>신경망에서 ReLU의 정의는?</p>
@@ -362,22 +376,22 @@
         </li>
         <li>
           <p>상호배타적인 다중 클래스 출력에서 대표적으로 쓰는 함수는?</p>
-          <ol class="choices" type="A"><li>항등함수</li><li>Softmax</li><li>분산</li><li>지니 불순도</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 클래스별 출력을 합이 1인 확률로 바꾼다. A는 회귀 출력, C·D는 출력 활성화 함수가 아니다.</p></details>
+          <ol class="choices" type="A"><li>Sigmoid</li><li>Softmax</li><li>ReLU</li><li>항등함수</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> Softmax는 상호배타적 클래스의 출력을 합이 1인 확률로 정규화한다. A는 각 출력을 독립 이진 확률로 볼 때 쓰고, C는 은닉층 활성화, D는 연속값 회귀 출력에 가깝다.</p></details>
         </li>
         <li>
           <p>역전파의 주된 역할은?</p>
-          <ol class="choices" type="A"><li>원자료를 무작위 분할한다.</li><li>손실의 기울기를 각 가중치에 전달한다.</li><li>클래스 수를 결정한다.</li><li>모든 가중치를 0으로 만든다.</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 연쇄법칙으로 기울기를 계산한다. A는 분할, C는 문제 정의, D는 학습을 막는 동작이다.</p></details>
+          <ol class="choices" type="A"><li>입력을 층마다 통과시켜 예측값을 계산한다.</li><li>손실의 기울기를 각 가중치에 전달한다.</li><li>기울기를 이용해 가중치를 갱신한다.</li><li>검증 점수로 은닉층 수를 확정한다.</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 역전파는 연쇄법칙으로 각 가중치의 기울기를 구해 전달한다. A는 순전파, C는 경사하강법 같은 최적화 단계이며 D는 모형 선택 절차다.</p></details>
         </li>
         <li>
           <p>학습률이 지나치게 큰 신경망에서 생길 수 있는 현상은?</p>
-          <ol class="choices" type="A"><li>최솟값 주변을 건너뛰며 불안정해진다.</li><li>항상 전역 최솟값에 도달한다.</li><li>입력 차원이 자동 감소한다.</li><li>과대적합이 불가능해진다.</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 갱신 폭이 너무 클 수 있다. B·C·D는 학습률이 보장하지 않는다.</p></details>
+          <ol class="choices" type="A"><li>최솟값 주변을 건너뛰며 불안정해진다.</li><li>기울기가 작아도 큰 학습률이면 갱신 폭은 항상 커진다.</li><li>기울기 크기와 무관하게 학습률 값만으로 갱신 폭이 정해진다.</li><li>큰 갱신 폭에서도 손실은 반복마다 안정적으로 감소한다.</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 갱신 폭은 학습률과 기울기의 곱이므로 학습률이 너무 크면 최솟값을 건너뛰어 손실이 흔들릴 수 있다. B는 작은 기울기가 갱신을 상쇄할 수 있음을 놓친 가장 가까운 오해이고, C는 기울기를 빼먹은 혼동, D는 큰 갱신에도 단조 감소한다고 가정한 오류다.</p></details>
         </li>
         <li>
           <p>SVM의 서포트 벡터를 가장 잘 설명한 것은?</p>
-          <ol class="choices" type="A"><li>모든 학습 표본</li><li>평균과 가장 가까운 표본</li><li>결정경계와 마진에 직접 영향을 주는 표본</li><li>항상 오분류된 시험 표본</li></ol>
+          <ol class="choices" type="A"><li>결정경계에서 멀리 떨어진 학습 표본</li><li>각 클래스 평균과 가장 가까운 표본</li><li>결정경계와 마진에 직접 영향을 주는 표본</li><li>검증 집합에서 오분류된 표본</li></ol>
           <details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 마진 경계와 그 안쪽의 핵심 학습점이다. A는 범위가 너무 넓고 B는 평균과 무관하며 D는 시험 표본이 아니다.</p></details>
         </li>
         <li>
@@ -387,18 +401,18 @@
         </li>
         <li>
           <p>방사 기저 함수(RBF) 커널 서포트 벡터 머신(SVM)에서 다른 조건이 같을 때 감마(γ)를 크게 하면?</p>
-          <ol class="choices" type="A"><li>한 표본의 영향 범위가 넓어진다.</li><li>한 표본의 영향 범위가 좁아진다.</li><li>항상 선형 경계가 된다.</li><li>규제가 완전히 사라진다.</li></ol>
+          <ol class="choices" type="A"><li>한 표본의 영향 범위가 넓어진다.</li><li>한 표본의 영향 범위가 좁아진다.</li><li>경계가 더 매끈해질 수 있다.</li><li>마진 위반의 벌점이 작아진다.</li></ol>
           <details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 거리 제곱에 큰 감마(γ)가 곱해져 유사도가 빨리 감소한다. A는 반대이며 C·D는 성립하지 않는다.</p></details>
         </li>
         <li>
           <p>SVM의 C를 작게 했을 때의 일반적인 방향은?</p>
-          <ol class="choices" type="A"><li>마진 위반을 더 허용한다.</li><li>모든 학습점을 반드시 맞힌다.</li><li>감마(γ)가 자동 증가한다.</li><li>서포트 벡터가 항상 0개가 된다.</li></ol>
+          <ol class="choices" type="A"><li>마진 위반을 더 허용한다.</li><li>마진 위반의 벌점을 더 크게 둔다.</li><li>RBF 커널의 감마(γ)를 낮춘다.</li><li>마진 폭을 좁히도록 유도한다.</li></ol>
           <details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 위반 벌점이 줄어 단순하고 매끈한 경계를 선호한다. B는 큰 C 방향이고 C·D는 자동 결과가 아니다.</p></details>
         </li>
         <li>
           <p>특성 스케일에 특히 민감해 표준화를 우선 검토할 두 모형은?</p>
-          <ol class="choices" type="A"><li>신경망과 SVM</li><li>나무와 규칙표</li><li>나무와 단순 다수결</li><li>모든 모형은 동일하게 무관</li></ol>
-          <details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 최적화와 거리·내적 기반 경계가 스케일 영향을 크게 받는다. 나무는 상대적으로 둔감하며 D는 틀리다.</p></details>
+          <ol class="choices" type="A"><li>신경망과 SVM</li><li>의사결정나무와 랜덤 포레스트</li><li>의사결정나무와 선형 SVM</li><li>나이브 베이즈와 의사결정나무</li></ol>
+          <details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 신경망의 경사 기반 최적화와 SVM의 거리·내적 기반 경계는 특성 단위의 영향을 크게 받는다. B는 임계값 분할을 쓰는 나무 계열이고, C·D는 한 방법만 스케일에 민감한 혼합이다.</p></details>
         </li>
       </ol>
     </section>
@@ -429,7 +443,7 @@ model.fit(X_train, y_train)</code></pre>
     </section>
 
     <aside class="panel compact" aria-labelledby="related-title">
-      <p class="eyebrow">개념 연결</p><h2 id="related-title">함께 볼 개념</h2>
+      <p class="eyebrow">분류 경계를 넓혀 보기</p><h2 id="related-title">규칙·전처리·평가의 접점</h2>
       <ul class="steps">
         <li><strong>전제</strong><span><a href="03-model-design.html#map">목표변수와 모형 후보 선정</a></span></li>
         <li><strong>적용</strong><span><a href="02-preprocessing.html#transform">분류 전 표준화·범주형 인코딩</a></span></li>
@@ -439,10 +453,10 @@ model.fit(X_train, y_train)</code></pre>
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">근거와 추가 학습</p>
-      <h2 id="sources-title">이 단원을 만든 자료</h2>
+      <p class="eyebrow">분류기 선택의 참고 자료</p>
+      <h2 id="sources-title">결정경계와 학습법의 근거</h2>
       <ul class="sources">
-        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
+        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제기준 적용기간 2024-01-01~2026-12-31, 확인일 2026-08-31</li>
         <li><a href="https://scikit-learn.org/stable/modules/tree.html">scikit-learn 의사결정나무 안내</a> — 불순도·분할·가지치기</li>
         <li><a href="https://scikit-learn.org/stable/modules/neural_networks_supervised.html">scikit-learn 지도학습 신경망 안내</a> — MLP·역전파·활성화·규제</li>
         <li><a href="https://scikit-learn.org/stable/modules/svm.html">scikit-learn SVM 안내</a> — 마진·커널·C·gamma</li>
@@ -457,7 +471,7 @@ model.fit(X_train, y_train)</code></pre>
   </main>
 
   <footer>
-    <div class="page narrow"><p>설명과 문제는 공식·1차 자료를 대조해 새로 작성했다.</p></div>
+    <div class="page narrow"><p>분류기는 경계의 모양뿐 아니라 오류 비용과 입력 단위에도 맞춰 선택한다.</p></div>
   </footer>
   <script src="../study.js" defer></script>
 </body>
