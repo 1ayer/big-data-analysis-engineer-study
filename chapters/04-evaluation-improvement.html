@@ -33,11 +33,11 @@
       <p class="eyebrow">공식 범위 · 분석모형 평가 및 개선</p>
       <h2 id="scope-title">평가지표·교차검증·모형 진단·개선</h2>
       <p>분류·회귀·군집 지표, 교차검증, 과소·과대적합 진단, <a href="03-model-design.html#hyperparameters">하이퍼파라미터(hyperparameter)</a>와 임계값 조정을 다룬다.</p>
-      <h3>이 단원을 마치면</h3>
+      <h3>학습 목표</h3>
       <ul class="check-list">
-        <li>혼동행렬에서 정확도·정밀도·재현율·특이도·F1을 계산한다.</li>
-        <li>ROC 곡선 아래 면적(ROC-AUC), 정밀도-재현율 곡선, 확률 보정과 임계값 선택의 역할을 구분한다.</li>
-        <li>평균절대오차(MAE)·평균제곱오차(MSE)·평균제곱근오차(RMSE)·결정계수(R²)를 목적에 맞게 고른다.</li>
+        <li>혼동행렬에서 정확도·정밀도·재현율·특이도와 정밀도·재현율의 조화평균인 F1 점수(F1 score)를 계산한다.</li>
+        <li>수신자 조작 특성(receiver operating characteristic, ROC) 곡선 아래 면적, 정밀도-재현율 곡선, 확률 보정과 임계값 선택의 역할을 구분한다.</li>
+        <li>평균절대오차·평균제곱오차·평균제곱근오차·결정계수를 목적에 맞게 고른다.</li>
         <li>교차검증과 최종 시험 데이터의 역할을 분리한다.</li>
         <li>모수 유의성·적합도 검정과 예측성능 평가를 구분하고 모형융합의 누수를 막는다.</li>
         <li>학습·검증 곡선으로 과소·과대적합의 개선 방향을 제안한다.</li>
@@ -45,12 +45,12 @@
     </section>
 
     <section aria-labelledby="precheck-title">
-      <p class="eyebrow">4분 · 사전 점검</p><h2 id="precheck-title">좋은 점수가 무엇인지 먼저 정하기</h2>
+      <p class="eyebrow">4분 · 사전 점검</p><h2 id="precheck-title">오류 비용에 맞는 지표</h2>
       <ol class="questions">
         <li>정확도 99%인 희귀질환 모형이 쓸모없을 수 있는 이유는?</li>
         <li>정밀도와 재현율의 분모는 각각 무엇인가?</li>
-        <li>분류 임계값을 낮추면 재현율과 거짓 양성은 보통 어떻게 변하는가?</li>
-        <li>RMSE와 MAE 중 큰 오차에 더 강한 벌점을 주는 것은?</li>
+        <li>분류 임계값을 낮추면 재현율과 거짓양성은 보통 어떻게 변하는가?</li>
+        <li>평균제곱근오차와 평균절대오차 중 큰 오차에 더 강한 벌점을 주는 것은?</li>
         <li>검증 점수로 후보를 고른 뒤 그 점수를 최종 일반화 성능이라 부르면 왜 낙관적인가?</li>
       </ol>
     </section>
@@ -59,20 +59,20 @@
       <p class="eyebrow">평가 기준 세우기</p><h2 id="design-title">업무 목표를 오류 비용과 지표로 번역한다</h2>
       <ol class="concept-map">
         <li><strong>1. 대상</strong><span>예측 단위·운영 모집단</span></li>
-        <li><strong>2. 오류</strong><span>FP·FN·큰 수치오차의 비용</span></li>
+        <li><strong>2. 오류</strong><span>거짓양성·거짓음성·큰 수치오차의 비용</span></li>
         <li><strong>3. 지표</strong><span>목적과 출력 형태에 정렬</span></li>
         <li><strong>4. 분할</strong><span>시간·그룹·층화 구조 보존</span></li>
         <li><strong>5. 기준</strong><span>단순모형·현행 절차와 비교</span></li>
         <li><strong>6. 불확실성</strong><span>폴드·집단·기간별 변동</span></li>
       </ol>
-      <p>평가 지표는 모형 속성이 아니라 의사결정의 대리변수다. 암 진단에서는 놓친 환자(FN), 스팸 필터에서는 정상 메일 차단(FP), 수요예측에서는 대형 오차의 재고비용이 다르다. 목표를 먼저 정하지 않으면 같은 모형도 지표마다 순위가 바뀐다.</p>
-      <aside class="callout compact"><strong>평가 전제 · 오류 비용:</strong> 경기의 승리 조건 없이 선수 순위를 매길 수 없듯이, 어떤 오류가 더 중요한지 정하기 전에는 “최고의 모형”도 정할 수 없다.</aside>
+      <p>평가 지표는 업무 목표를 수치로 대신 나타낸다. 암 진단에서는 환자를 놓치는 오류, 스팸 필터에서는 정상 메일을 막는 오류, 수요예측에서는 큰 오차가 만드는 재고비용이 중요하다. 같은 모형도 어떤 오류에 비용을 크게 두느냐에 따라 평가 순위가 달라질 수 있다.</p>
+      <aside class="callout compact"><strong>평가 지표를 정하는 순서:</strong> 운영 대상과 가능한 행동을 정하고, 각 오류의 비용과 처리 용량을 계산한 뒤 그 목적을 가장 직접적으로 반영하는 지표를 고른다.</aside>
       <div class="table-wrap" tabindex="0" aria-label="평가 설계 점검표">
         <table>
           <thead><tr><th scope="col">질문</th><th scope="col">잘못된 지름길</th><th scope="col">확인 방법</th></tr></thead>
           <tbody>
             <tr><th scope="row">누구에게 쓰나?</th><td>편한 표본만 시험</td><td>운영 모집단·기간·하위집단 정의</td></tr>
-            <tr><th scope="row">무엇을 내나?</th><td>레이블과 확률을 같은 지표로 평가</td><td>순위·확률·최종 행동을 구분</td></tr>
+            <tr><th scope="row">출력은 무엇인가?</th><td>레이블과 확률을 같은 지표로 평가</td><td>순위·확률·최종 행동을 구분</td></tr>
             <tr><th scope="row">무엇과 비교하나?</th><td>후보끼리만 비교</td><td>기준모형·현행 업무·사람 판단 포함</td></tr>
             <tr><th scope="row">얼마나 안정적인가?</th><td>평균 점수 하나만 보고</td><td>폴드·기간·집단별 점수와 분산 확인</td></tr>
           </tbody>
@@ -100,6 +100,12 @@
             </tbody>
           </table>
         </div>
+        <p>
+          <strong>정밀도(precision, P)</strong>는 양성으로 예측한 사례 가운데 실제 양성의 비율이고,
+          <strong>재현율(recall, R)</strong>은 실제 양성 가운데 찾아낸 비율이다. <strong>F1 점수(F1 score)</strong>는
+          두 값의 조화평균이다. 조화평균은 둘 중 작은 값의 영향을 크게 받으므로 정밀도와 재현율이 모두
+          높아야 F1도 높아진다.
+        </p>
         <div class="equation-grid" aria-label="분류 평가지표 공식">
           <div><span>정확도</span><strong>(TP+TN)/전체</strong></div>
           <div><span>정밀도</span><strong>TP/(TP+FP)</strong></div>
@@ -108,7 +114,7 @@
           <div><span>F1</span><strong>2PR/(P+R)</strong></div>
           <div><span>균형정확도</span><strong>(민감도+특이도)/2</strong></div>
         </div>
-        <p>월 이탈 고객 100명 중 20명이 실제 이탈했고, 모형이 25명에게 이탈 경보를 냈다고 하자. 그중 15명이 실제 이탈이면 TP=15, FP=10, FN=5, TN=70이다. <strong>정밀도(precision, P)</strong>는 경보 25명 중 맞힌 15명, 즉 15/(15+10)=60%다. <strong>재현율(recall, R)</strong>은 실제 이탈 20명 중 찾은 15명, 즉 15/(15+5)=75%다. 특이도는 이탈하지 않은 80명 중 조용히 넘긴 70명, 70/(70+10)=87.5%다. F1은 2×0.60×0.75/(0.60+0.75)=0.667이다. F1은 정밀도와 재현율을 한 수로 묶되 TN을 직접 세지 않으므로, 정상 고객을 잘 거르는 일이 중요한 경우 특이도도 따로 본다.</p>
+        <p>월 이탈 고객 100명 중 20명이 실제 이탈했고, 모형이 25명에게 이탈 경보를 냈다고 하자. 그중 15명이 실제 이탈이면 TP=15, FP=10, FN=5, TN=70이다. 정밀도는 경보 25명 중 맞힌 15명, 즉 15/(15+10)=60%다. 재현율은 실제 이탈 20명 중 찾은 15명, 즉 15/(15+5)=75%다. 특이도는 이탈하지 않은 80명 중 조용히 넘긴 70명, 70/(70+10)=87.5%다. F1은 2×0.60×0.75/(0.60+0.75)=0.667이다. F1은 TN을 직접 세지 않으므로 정상 고객을 잘 거르는 일이 중요하면 특이도도 따로 본다.</p>
         <figure class="learning-figure concept-figure">
           <svg viewBox="0 0 640 250" role="img" aria-labelledby="cm-title cm-desc"><title id="cm-title">이탈 예측 혼동행렬과 지표의 분모</title><desc id="cm-desc">실제 이탈 20명과 실제 유지 80명을 예측한 결과다. 참양성 15, 거짓음성 5, 거짓양성 10, 참음성 70이며 정밀도는 예측 양성 열, 재현율은 실제 양성 행을 분모로 쓴다.</desc><rect x="190" y="45" width="180" height="75" fill="#c9ead7"/><rect x="370" y="45" width="180" height="75" fill="#f8d1cf"/><rect x="190" y="120" width="180" height="75" fill="#f9e5b8"/><rect x="370" y="120" width="180" height="75" fill="#d7e7f7"/><text x="270" y="35">양성 예측 25명</text><text x="430" y="35">음성 예측 75명</text><text x="70" y="88">실제 이탈 20명</text><text x="70" y="163">실제 유지 80명</text><text x="255" y="85">TP 15</text><text x="435" y="85">FN 5</text><text x="255" y="160">FP 10</text><text x="430" y="160">TN 70</text><text x="190" y="225">정밀도: TP / 양성 예측</text><text x="390" y="225">재현율: TP / 실제 양성</text></svg>
           <figcaption>같은 TP=15라도 무엇을 분모로 삼는지에 따라 정밀도 60%와 재현율 75%가 갈린다.</figcaption>
@@ -119,6 +125,14 @@
       <article class="concept">
         <h3>2. 임계값은 확률을 행동으로 바꾸는 정책이다</h3>
         <p>예측확률이 임계값 이상이면 양성이라 정한다. 임계값을 낮추면 더 많이 양성으로 분류해 TP와 FP가 보통 함께 늘고, 재현율은 올라가지만 정밀도·특이도는 내려갈 수 있다. 0.5는 기본값일 뿐 모든 비용 구조의 최적값이 아니다.</p>
+        <p>
+          <strong>ROC 곡선</strong>은 임계값을 바꿀 때
+          거짓양성률(false positive rate, FPR)과 참양성률(true positive rate, TPR)이 함께 변하는 모습을 그린다.
+          TPR은 재현율과 같고 FPR은 <span class="nowrap">FP/(FP+TN)</span>이다.
+          <strong>ROC 곡선 아래 면적(area under the ROC curve, ROC-AUC)</strong>은 임계값 전반의 순위 분리 능력을
+          한 값으로 요약한다. <strong>정밀도-재현율(precision-recall, PR) 곡선</strong>은 재현율이 변할 때 정밀도가
+          어떻게 달라지는지 보여 주므로 양성이 드문 자료에서 경보의 품질을 읽는 데 유용하다.
+        </p>
         <div class="table-wrap" tabindex="0" aria-label="분류 곡선 비교">
           <table>
             <thead><tr><th scope="col">도구</th><th scope="col">축·요약</th><th scope="col">주요 용도</th></tr></thead>
@@ -131,7 +145,7 @@
           </table>
         </div>
         <p>임계값을 0.70에서 0.30으로 내리면 경보 대상이 늘어난다. 앞 사례에서 놓친 이탈자 4명을 더 찾지만 정상 고객 18명도 더 경보한다면, 재현율은 19/20=95%로 오르지만 상담 인력은 25명에서 47명을 처리해야 한다. 이탈 한 명을 놓치면 30만 원이고, <strong>추가 상담 1건당 1만 원</strong>이 든다고 하자. 새로 찾은 이탈자 4명(TP)과 새로 경보한 정상 고객 18명(FP) 모두 상담하므로 상담비는 22×1만 원이다. 추가 결과가치는 놓침 비용 절감 4×30만 원에서 상담비 22×1만 원을 뺀 98만 원이다. 이처럼 임계값은 모형의 고정 속성이 아니라 처리 용량과 오류비용을 반영한 업무 규칙이다.</p>
-        <p><strong>ROC 곡선</strong>은 처음 한 번만 풀어 쓰면 receiver operating characteristic이며, 가로축은 거짓양성률(FPR), 세로축은 재현율(TPR)이다. <strong>ROC 곡선 아래 면적(ROC-AUC)</strong>은 실제 이탈 고객의 점수 s<sub>+</sub>가 실제 유지 고객의 점수 s<sub>−</sub>보다 높을 확률에, 두 점수가 같을 확률의 절반을 더한 값이다: P(s<sub>+</sub> &gt; s<sub>−</sub>) + 0.5·P(s<sub>+</sub> = s<sub>−</sub>). 동점은 어느 쪽이 더 높은지 정할 수 없으므로 반만 맞힌 것으로 친다. 양성이 1%처럼 드물면 정밀도-재현율 곡선에서 경보의 믿을 만함을 함께 본다. ROC-AUC가 높아도 실제 업무에 쓸 확률값이 정확하다는 보장은 없다.</p>
+        <p>양성 사례와 음성 사례를 하나씩 무작위로 뽑았을 때 양성 사례의 예측점수가 더 높을 확률로 ROC-AUC를 해석할 수 있다. 두 점수가 같으면 절반만 반영한다. ROC-AUC가 높아도 업무에 쓸 확률값이 실제 빈도와 일치한다는 보장은 없다.</p>
         <figure class="learning-figure visual-flow">
           <svg viewBox="0 0 640 250" role="img" aria-labelledby="roc-title roc-desc"><title id="roc-title">임계값에 따른 ROC와 정밀도 재현율의 변화</title><desc id="roc-desc">낮은 임계값일수록 재현율과 거짓양성률이 함께 증가한다. ROC 곡선은 임계값별 참양성률과 거짓양성률을, 정밀도 재현율 곡선은 희귀 양성의 경보 품질을 보여 준다.</desc><line x1="70" y1="205" x2="300" y2="205" stroke="currentColor"/><line x1="70" y1="205" x2="70" y2="35" stroke="currentColor"/><line x1="70" y1="205" x2="300" y2="35" stroke="#999" stroke-dasharray="5 5"/><path d="M70 205 C110 85 175 55 300 35" fill="none" stroke="#176b87" stroke-width="5"/><circle cx="120" cy="100" r="7" fill="#176b87"/><circle cx="205" cy="57" r="7" fill="#176b87"/><text x="72" y="25">재현율</text><text x="220" y="230">거짓양성률</text><text x="105" y="92">0.70</text><text x="190" y="50">0.30</text><line x1="400" y1="205" x2="590" y2="205" stroke="currentColor"/><line x1="400" y1="205" x2="400" y2="35" stroke="currentColor"/><path d="M405 55 C450 70 505 110 585 175" fill="none" stroke="#b05a3c" stroke-width="5"/><text x="400" y="25">정밀도</text><text x="520" y="230">재현율</text></svg>
           <figcaption>임계값을 움직이면 한 지표만 좋아지지 않는다. ROC는 순위, PR은 희귀 양성 경보의 품질을 읽는 데 특히 유용하다.</figcaption>
@@ -140,7 +154,7 @@
 
       <article class="concept">
         <h3>3. 분리 능력과 확률 보정은 다르다</h3>
-        <p>확률 0.8로 예측한 사례 묶음에서 실제 양성이 약 80%라면 잘 보정된 확률이다. 보정곡선은 확률 구간별 평균 예측확률과 실제 양성 비율을 비교한다. AUC가 높아 순위는 잘 매겨도 확률을 지나치게 자신 있게 내면 비용·의사결정 계산이 틀릴 수 있다.</p>
+        <p>확률 0.8로 예측한 사례 묶음에서 실제 양성이 약 80%라면 잘 보정된 확률이다. 보정곡선은 확률 구간별 평균 예측확률과 실제 양성 비율을 비교한다. ROC-AUC가 높아 순위는 잘 매겨도 확률을 지나치게 자신 있게 내면 비용·의사결정 계산이 틀릴 수 있다.</p>
         <p>Brier 점수는 이진 실제값과 예측확률 차이의 제곱평균이고 낮을수록 좋다. 다만 하나의 점수에는 보정, 분리 능력, 자료 불확실성이 함께 들어가므로 보정곡선을 병행한다. 보정기를 학습할 데이터도 원 모형 학습 데이터와 독립시켜 낙관 편향을 막는다.</p>
       </article>
 
@@ -160,23 +174,24 @@
 
       <article class="concept">
         <h3>1. 회귀 지표</h3>
+        <p>
+          <var>y</var>는 관측값, <var>ŷ</var>는 예측값, 잔차 <var>e</var>는 <span class="nowrap">y−ŷ</span>다.
+          잔차제곱합(sum of squared errors, SSE)은 <span class="nowrap">Σ(y−ŷ)²</span>, 전체제곱합(total sum of squares, SST)은
+          <span class="nowrap">Σ(y−ȳ)²</span>이며 <var>ȳ</var>는 평가 자료의 목표값 평균이다.
+        </p>
         <div class="table-wrap" tabindex="0" aria-label="회귀 평가지표 비교">
           <table>
             <thead><tr><th scope="col">지표</th><th scope="col">공식 요약</th><th scope="col">특징</th></tr></thead>
             <tbody>
-              <tr><th scope="row">평균절대오차(MAE)</th><td>평균 |y−ŷ|</td><td>원래 단위, 큰 오차에 선형 벌점</td></tr>
-              <tr><th scope="row">평균제곱오차(MSE)</th><td>평균 (y−ŷ)²</td><td>큰 오차를 강하게 벌점, 단위 제곱</td></tr>
-              <tr><th scope="row">평균제곱근오차(RMSE)</th><td>√MSE</td><td>큰 오차 강조, 원래 단위</td></tr>
-              <tr><th scope="row">결정계수(R²)</th><td>1−SSE/SST</td><td>평균 기준 대비 설명; 시험에서 음수 가능</td></tr>
-              <tr><th scope="row">평균절대백분율오차(MAPE)</th><td>평균 |(y−ŷ)/y|</td><td>비율 해석; y=0·작은 값에 문제</td></tr>
+              <tr><th scope="row">평균절대오차(mean absolute error, MAE)</th><td>평균 |y−ŷ|</td><td>원래 단위, 큰 오차에 선형 벌점</td></tr>
+              <tr><th scope="row">평균제곱오차(mean squared error, MSE)</th><td>평균 (y−ŷ)²</td><td>큰 오차를 강하게 벌점, 단위 제곱</td></tr>
+              <tr><th scope="row">평균제곱근오차(root mean squared error, RMSE)</th><td>√MSE</td><td>큰 오차 강조, 원래 단위</td></tr>
+              <tr><th scope="row">결정계수(coefficient of determination, R²)</th><td>1−SSE/SST</td><td>평균 기준 대비 설명; 시험에서 음수 가능</td></tr>
+              <tr><th scope="row">평균절대백분율오차(mean absolute percentage error, MAPE)</th><td>평균 |(y−ŷ)/y|</td><td>비율 해석; y=0·작은 값에 문제</td></tr>
             </tbody>
           </table>
         </div>
-        <p>
-          영문은 mean absolute error(MAE), mean squared error(MSE), root mean squared error(RMSE),
-          coefficient of determination(R²), mean absolute percentage error(MAPE)다. y는 관측값, ŷ는 예측값이다.
-        </p>
-        <p>RMSE가 MAE보다 훨씬 크면 일부 큰 오차의 영향을 의심할 수 있다. R²=0은 평균만 예측하는 기준과 같은 수준이고, 독립 시험 자료에서는 0보다 작아 기준보다 나쁠 수 있다. 데이터셋 분산에 의존하므로 서로 다른 데이터셋의 R²를 단순 비교하지 않는다.</p>
+        <p>RMSE가 MAE보다 훨씬 크면 일부 큰 오차의 영향을 의심할 수 있다. R²는 평가 자료에서 목표값 평균만 예측하는 기준보다 제곱오차를 얼마나 줄였는지를 나타내며, 흔히 목표변수 변동의 설명 비율로 읽는다. R²=0은 평균 기준과 같은 수준이고, SSE가 SST보다 큰 독립 시험 자료에서는 0보다 작아질 수 있다. 목표값의 분산에 의존하므로 서로 다른 데이터셋의 R²를 그대로 비교하지 않는다.</p>
         <p>잔차 e=y−ŷ를 예측값·시간·집단별로 그려 평균 0 주위의 구조 없는 패턴인지 확인한다. 곡선, 깔때기 모양, 시간 자기상관, 특정 집단 편향은 누락된 비선형성·이분산·시간 구조·집단 차이를 시사한다.</p>
       </article>
 
@@ -187,13 +202,13 @@
             <thead><tr><th scope="col">유형</th><th scope="col">지표 예</th><th scope="col">해석과 한계</th></tr></thead>
             <tbody>
               <tr><th scope="row">내부</th><td>실루엣, Davies–Bouldin</td><td>응집·분리; 거리·군집 모양 가정 영향</td></tr>
-              <tr><th scope="row">외부</th><td>조정 랜드 지수(ARI), 정규화 상호정보량(NMI)</td><td>외부 정답 레이블과 일치 정도</td></tr>
-              <tr><th scope="row">안정성</th><td>재표집·seed 변화의 일관성</td><td>작은 변화에 군집이 무너지지 않는지</td></tr>
+              <tr><th scope="row">외부</th><td>조정 랜드 지수(adjusted Rand index, ARI), 정규화 상호정보량(normalized mutual information, NMI)</td><td>외부 정답 레이블과 일치 정도</td></tr>
+              <tr><th scope="row">안정성</th><td>재표집·난수 시드(seed) 변화의 일관성</td><td>작은 변화에 군집이 무너지지 않는지</td></tr>
               <tr><th scope="row">업무</th><td>집단 크기·구분 가능성·행동 가능성</td><td>통계적 분리와 실제 활용을 연결</td></tr>
             </tbody>
           </table>
         </div>
-        <p>조정 랜드 지수(adjusted Rand index, ARI)와 정규화 상호정보량(normalized mutual information, NMI)은 외부 레이블과 군집의 일치를 본다. <a href="03-unsupervised-advanced.html#clustering">실루엣 계수</a>는 각 점의 같은 군집 내 평균거리 a와 가장 가까운 다른 군집 평균거리 b를 이용해 (b−a)/max(a,b)로 계산하며 −1에서 1 사이이다.</p>
+        <p>ARI와 NMI는 외부 레이블과 군집의 일치를 본다. <a href="03-unsupervised-advanced.html#clustering">실루엣 계수</a>는 각 점의 같은 군집 내 평균거리 a와 가장 가까운 다른 군집 평균거리 b를 이용해 (b−a)/max(a,b)로 계산하며 −1에서 1 사이이다.</p>
       </article>
     </section>
 
@@ -209,7 +224,7 @@
           <li><strong>시계열 분할:</strong> 과거로 학습하고 미래로 검증해 시간 방향을 보존한다.</li>
           <li><strong>중첩 교차검증:</strong> 안쪽에서 튜닝하고 바깥쪽에서 그 선택 절차의 성능을 추정한다.</li>
         </ul>
-        <p>전처리·변수 선택·재표집도 각 학습 폴드 안에서 fit해야 한다. 전체 데이터에서 먼저 전처리하면 검증 폴드가 전처리 기준에 들어가 누수가 된다.</p>
+        <p>전처리·변수 선택·재표집도 각 학습 폴드 안에서 적합(<code>fit</code>)해야 한다. 전체 데이터에서 먼저 전처리하면 검증 폴드가 전처리 기준에 들어가 누수가 된다.</p>
       </article>
 
       <article class="concept">
@@ -242,15 +257,15 @@
           <li><strong>정책</strong><span>업무 비용에 맞춰 임계값·보정·사람 검토 구간을 정한다.</span></li>
           <li><strong>봉인 시험</strong><span>모든 선택 후 독립 시험 집합에서 한 번 최종 확인한다.</span></li>
         </ol>
-        <p>격자탐색은 지정 조합을 모두 평가하고, 무작위탐색은 분포에서 정한 횟수만 뽑아 넓은 공간을 효율적으로 탐색할 수 있다. 탐색 범위와 지표는 사전에 정하고, 많이 시도할수록 검증 집합에도 과적합할 수 있음을 기억한다.</p>
+        <p>격자탐색은 지정 조합을 모두 평가하고, 무작위탐색은 분포에서 정한 횟수만 뽑아 넓은 공간을 탐색한다. 탐색 범위와 지표는 사전에 정한다. 시도 횟수가 많을수록 검증 집합의 우연한 변동에 맞는 설정을 선택할 위험도 커진다.</p>
         <aside class="warning">
-          <h3>평가 점수를 읽을 때의 경계</h3>
+          <h3>평가 결과에 붙여야 할 조건</h3>
           <ul>
-            <li><strong>AUC ≠ 보정:</strong> 순위가 좋아도 확률값은 부정확할 수 있다.</li>
-            <li><strong>임계값 튜닝 ≠ 재학습:</strong> 같은 점수에서 행동 경계만 바꿀 수 있다.</li>
-            <li><strong>R²:</strong> 독립 시험 자료에서는 음수가 가능하다.</li>
-            <li><strong>CV 평균만:</strong> 폴드 변동과 분할 구조를 숨기지 않는다.</li>
-            <li><strong>시험 데이터 반복:</strong> 결과를 보고 선택을 바꾸면 시험 데이터에 과적합한다.</li>
+            <li><strong>ROC-AUC:</strong> 순위 분리 능력을 나타내며 확률 보정을 측정하지 않는다.</li>
+            <li><strong>임계값 조정:</strong> 같은 예측점수에서 행동 경계를 바꾸며 모형을 다시 학습하는 절차는 아니다.</li>
+            <li><strong>R²:</strong> 독립 시험 자료에서는 평균 기준보다 나쁘면 음수가 된다.</li>
+            <li><strong>교차검증:</strong> 평균과 함께 폴드별 변동과 분할 구조를 제시한다.</li>
+            <li><strong>시험 데이터:</strong> 결과를 보고 선택을 바꾸면 최종 평가 자료의 독립성이 사라진다.</li>
           </ul>
         </aside>
       </article>
@@ -266,8 +281,8 @@
 
       <article class="concept">
         <h3>2. 적합도와 일반화 성능을 같은 말로 쓰지 않는다</h3>
-        <p>적합도 검정은 관측 빈도와 특정 이론 분포의 기대 빈도가 맞는지처럼 <strong>자료가 가정한 모형과 양립하는지</strong>를 묻는다. 회귀에서는 잔차·가정 진단과 R² 같은 적합 요약을 볼 수 있지만, R² 자체는 모든 의미의 “적합도 검정”이 아니다. 반면 교차검증·시험 MAE나 AUC는 새 자료에서의 <strong>예측 일반화</strong>를 본다.</p>
-        <div class="callout"><h4>해석 범위 · 추론과 예측 평가는 답하는 질문이 다르다</h4><p>설명·추론이 목표면 계수 불확실성과 가정이 중요하고, 예측이 목표면 독립 자료의 성능이 우선이다. 학습 자료에 잘 맞는다는 사실만으로 어느 쪽도 자동 충족되지 않는다.</p></div>
+        <p>적합도 검정은 관측 빈도와 특정 이론 분포의 기대 빈도가 맞는지처럼 <strong>자료가 가정한 모형과 양립하는지</strong>를 묻는다. 회귀에서는 잔차·가정 진단과 R² 같은 적합 요약을 볼 수 있지만, R² 자체는 모든 의미의 “적합도 검정”이 아니다. 반면 교차검증·시험 MAE나 ROC-AUC는 새 자료에서의 <strong>예측 일반화</strong>를 본다.</p>
+        <div class="callout"><h4>추론과 예측 평가의 질문</h4><p>설명·추론이 목표면 계수 불확실성과 가정이 중요하고, 예측이 목표면 독립 자료의 성능이 우선이다. 학습 자료에 잘 맞는다는 사실만으로 어느 쪽도 자동 충족되지 않는다.</p></div>
       </article>
 
       <article class="concept">
@@ -278,7 +293,7 @@
             <tbody>
               <tr><th scope="row">하드 보팅</th><td>예측 클래스의 다수결</td><td>모형별 확신과 보정 정보를 버림</td></tr>
               <tr><th scope="row">소프트 보팅</th><td>예측확률을 평균·가중 평균</td><td>클래스 순서와 확률 보정을 확인</td></tr>
-              <tr><th scope="row">스태킹</th><td>기본모형 출력을 메타모형이 학습</td><td>학습행의 out-of-fold 예측을 써야 함</td></tr>
+              <tr><th scope="row">스태킹</th><td>기본모형 출력을 메타모형이 학습</td><td>각 행을 보지 않은 폴드 모형의 예측을 사용</td></tr>
             </tbody>
           </table>
         </div>
@@ -287,7 +302,7 @@
     </section>
 
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">9분 · 답을 보지 않고 떠올리기</p><h2 id="recall-title">지표 선택의 이유를 설명해 보기</h2>
+      <p class="eyebrow">9분 · 평가지표 핵심 관계</p><h2 id="recall-title">오류 비용·분모·검증 경계</h2>
       <div class="details-list">
         <details><summary>1. FP와 FN은?</summary><p>FP는 실제 음성을 양성으로 잘못 경보, FN은 실제 양성을 음성으로 놓친 경우다.</p></details>
         <details><summary>2. 정밀도와 재현율 공식은?</summary><p>정밀도=TP/(TP+FP), 재현율=TP/(TP+FN)이다.</p></details>
@@ -311,15 +326,15 @@
     </section>
 
     <section id="quiz" aria-labelledby="quiz-title">
-      <p class="eyebrow">18분 · 자체 제작 문제</p><h2 id="quiz-title">18문제로 평가 기준과 검증 경계 확인하기</h2>
+      <p class="eyebrow">18분 · 연습문제 · 기출 아님</p><h2 id="quiz-title">18문제로 평가 기준과 검증 경계 확인하기</h2>
       <ol class="quiz-list">
         <li><p>TP=40, TN=50, FP=10, FN=20일 때 정확도는?</p><ol class="choices" type="A"><li>0.50</li><li>0.67</li><li>0.75</li><li>0.90</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> (40+50)/120=0.75다.</p></details></li>
         <li><p>같은 혼동행렬에서 정밀도는?</p><ol class="choices" type="A"><li>0.50</li><li>0.67</li><li>0.80</li><li>0.90</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> TP/(TP+FP)=40/50=0.80이다.</p></details></li>
         <li><p>같은 혼동행렬에서 재현율은?</p><ol class="choices" type="A"><li>0.50</li><li>0.80</li><li>약 0.83</li><li>약 0.67</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 실제 양성 60명 중 40명을 찾았으므로 40/(40+20)=2/3이다.</p></details></li>
         <li><p>실제 환자를 놓치는 비용이 매우 큰 검진에서 우선할 지표는?</p><ol class="choices" type="A"><li>재현율</li><li>정밀도</li><li>특이도</li><li>F1 점수</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 재현율은 실제 양성 중 찾아낸 비율이라 FN을 줄이는 목표와 직접 연결된다. B는 양성 판정의 신뢰도, C는 음성을 올바르게 제외한 비율이며, D는 둘의 균형 지표라 놓침 비용을 따로 반영하지 않는다.</p></details></li>
         <li><p>양성 1% 자료에서 모두 음성으로 예측할 때 생기는 현상은?</p><ol class="choices" type="A"><li>정확도는 높지만 재현율은 0일 수 있다.</li><li>양성으로 예측한 사례가 없으므로 정밀도는 1이 된다.</li><li>양성 점수의 순위가 보존돼 AUC가 높아진다.</li><li>특이도와 재현율이 같은 값이 된다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 다수 음성만 맞혀 정확도 99%가 가능하지만 양성을 하나도 찾지 못한다. B는 분모가 0인 정밀도를 1로 해석한 오류이며, C·D는 이 예측 규칙에서 따라오지 않는다.</p></details></li>
-        <li><p>분류 임계값을 0.7에서 0.3으로 낮췄을 때 일반적으로?</p><ol class="choices" type="A"><li>양성 예측이 줄어든다.</li><li>재현율이 올라가고 FP도 늘 수 있다.</li><li>양성·음성 점수의 순위가 다시 학습된다.</li><li>같은 점수에서 특이도가 높아진다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 더 많은 사례가 양성이 되므로 재현율은 올라가고 거짓 양성도 늘 수 있다. A·D는 반대 방향이고 C는 임계값 조정이 아니라 재학습의 결과다.</p></details></li>
-        <li><p>ROC 곡선의 x축은?</p><ol class="choices" type="A"><li>정밀도</li><li>재현율</li><li>거짓 양성률</li><li>정확도</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> FPR=FP/(FP+TN)=1−특이도다. y축은 TPR이다.</p></details></li>
+        <li><p>분류 임계값을 0.7에서 0.3으로 낮췄을 때 일반적으로?</p><ol class="choices" type="A"><li>양성 예측이 줄어든다.</li><li>재현율이 올라가고 FP도 늘 수 있다.</li><li>양성·음성 점수의 순위가 다시 학습된다.</li><li>같은 점수에서 특이도가 높아진다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 더 많은 사례가 양성이 되므로 재현율은 올라가고 거짓양성도 늘 수 있다. A·D는 반대 방향이고 C는 임계값 조정이 아니라 재학습의 결과다.</p></details></li>
+        <li><p>ROC 곡선의 x축은?</p><ol class="choices" type="A"><li>정밀도</li><li>재현율</li><li>거짓양성률</li><li>정확도</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> FPR=FP/(FP+TN)=1−특이도다. y축은 TPR이다.</p></details></li>
         <li><p>AUC가 높지만 확률 0.9인 묶음의 실제 양성이 0.6이라면?</p><ol class="choices" type="A"><li>순위는 좋을 수 있지만 확률이 과신돼 있다.</li><li>AUC가 높으므로 확률도 잘 보정됐다고 볼 수 있다.</li><li>보정곡선의 해당 구간은 예측 0.9와 실제 0.9가 일치한다.</li><li>임계값을 0.5로 바꾸면 확률 보정 문제가 사라진다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> AUC는 양성과 음성의 순위 분리, 보정은 예측확률과 실제 빈도의 일치를 본다. B는 두 성질을 혼동하고 C는 주어진 실제 빈도 0.6과 맞지 않으며, D는 행동 경계만 바꿀 뿐 확률 자체를 고치지 않는다.</p></details></li>
         <li><p>희귀 클래스도 다수 클래스와 같은 비중으로 클래스별 재현율을 평균하려면?</p><ol class="choices" type="A"><li>macro</li><li>weighted</li><li>micro</li><li>accuracy만</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> macro는 각 클래스를 동일 가중한다. weighted는 표본 수 가중이다.</p></details></li>
         <li><p>오차가 [1,1,1,9]일 때 큰 오차를 더 강하게 반영하면서 원래 단위로 해석할 수 있는 지표는?</p><ol class="choices" type="A"><li>RMSE</li><li>MAE</li><li>중앙절대오차</li><li>MAPE</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> RMSE는 오차를 제곱해 큰 9의 영향을 키우고 마지막에 제곱근을 취해 원래 단위로 돌아온다. B·C는 절댓값 기반이라 큰 오차에 선형으로 반응하고, D는 비율 지표라 원래 단위 해석이 아니다.</p></details></li>
@@ -336,7 +351,7 @@
 
     <section id="practice" aria-labelledby="practice-title">
       <p class="eyebrow">7분+ · Python 연결</p><h2 id="practice-title">혼동행렬과 회귀 지표 계산</h2>
-      <p>표준 라이브러리 예제는 TP·TN·FP·FN, 정확도·정밀도·재현율·특이도·F1과 MAE·MSE·RMSE·R²를 검증한다. <a href="../examples/evaluation_metrics_demo.py" download>실행 파일 내려받기</a></p>
+      <p><a href="../examples/evaluation_metrics_demo.py" download>내려받는 예제</a>는 Python 표준 라이브러리로 TP·TN·FP·FN, 정확도·정밀도·재현율·특이도·F1과 MAE·MSE·RMSE·R²를 계산하고 예상값을 검증한다.</p>
       <pre><code>precision = tp / (tp + fp)
 recall = tp / (tp + fn)
 specificity = tn / (tn + fp)

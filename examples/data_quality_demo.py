@@ -1,4 +1,4 @@
-"""필수값·중복과 원천 바이트 지문을 확인하는 무의존성 예제."""
+"""외부 패키지 없이 필수값·중복과 원천 바이트 지문을 확인하는 예제."""
 
 from hashlib import sha256
 
@@ -29,7 +29,7 @@ def demo():
     assert result == {"missing_rows": [1], "duplicate_rows": [2]}
     assert source_fingerprint("원천-v1") == source_fingerprint("원천-v1")
     assert source_fingerprint("원천-v1") != source_fingerprint("원천-v2")
-    print("data quality demo: ok")
+    print("필수값·중복·원천 지문 검사 완료")
 
 
 if __name__ == "__main__":

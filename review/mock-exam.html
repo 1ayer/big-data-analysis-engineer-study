@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="빅데이터분석기사 네 과목을 각 20문항으로 점검하는 자체 제작 80문항 모의고사와 해설">
-  <title>빅데이터분석기사 자체 제작 80문항 모의고사</title>
+  <meta name="description" content="빅데이터분석기사 네 과목을 각 20문항으로 점검하는 80문항 모의고사와 해설">
+  <title>빅데이터분석기사 80문항 모의고사</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -13,16 +13,16 @@
   <header class="chapter-hero">
     <div class="page narrow">
       <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">학습 홈</a><span aria-hidden="true">/</span><span>종합복습</span></nav>
-      <p class="eyebrow">자체 제작 모의고사 · 4과목 × 20문항</p>
+      <p class="eyebrow">4과목 × 20문항 · 연습문제 · 기출 아님</p>
       <h1>80문항 실전 점검</h1>
-      <p class="lede">교재의 핵심 개념과 계산을 새로운 사례로 재구성했다. 정답뿐 아니라 선택 근거까지 설명할 수 있는지 점검한다.</p>
+      <p class="lede">네 과목의 개념·계산·적용 조건을 한 번에 점검한다. 정답을 고른 뒤에는 선택지 사이에서 답을 가른 근거까지 설명한다.</p>
       <ul class="tags" aria-label="시험 정보"><li>80문항</li><li>과목별 20문항</li><li>정답·해설</li></ul>
     </div>
   </header>
 
   <nav class="chapter-nav" aria-label="모의고사 차례">
     <div class="page narrow nav-links">
-      <a href="#guide">응시법</a><a href="#timer">120분 타이머</a><a href="#s1">1과목</a><a href="#s2">2과목</a>
+      <a href="#guide">응시법</a><a href="#terms">용어 확인</a><a href="#timer">120분 타이머</a><a href="#s1">1과목</a><a href="#s2">2과목</a>
       <a href="#s3">3과목</a><a href="#s4">4과목</a><a href="#answers">정답표</a>
     </div>
   </nav>
@@ -31,11 +31,48 @@
     <section id="guide" class="panel objectives" aria-labelledby="guide-title">
       <p class="eyebrow">응시법</p><h2 id="guide-title">처음 풀 때는 해설을 펼치지 않는다</h2>
       <ul class="check-list">
-        <li>종이에 1~80번 답과 확신도를 함께 적어 두세요.</li>
-        <li>계산은 직접 하고, 모르는 문제도 가장 그럴듯한 근거를 적어 보세요.</li>
-        <li>채점 뒤에는 틀린 문제뿐 아니라 맞았어도 근거가 틀린 문제를 함께 표시하세요.</li>
-        <li>이 자료는 자체 제작 연습문제이며 실제 시험 문항·난도·배점을 복원한 자료가 아닙니다.</li>
+        <li>종이에 1~80번 답과 확신도를 함께 적는다.</li>
+        <li>계산은 직접 하고, 모르는 문제도 가장 그럴듯한 근거를 적는다.</li>
+        <li>채점 뒤에는 오답뿐 아니라 정답 근거를 잘못 설명한 문항도 표시한다.</li>
       </ul>
+    </section>
+
+    <section id="terms" class="panel" aria-labelledby="terms-title">
+      <p class="eyebrow">문제에 쓰인 표기</p><h2 id="terms-title">용어와 기호 확인</h2>
+      <p>시험처럼 풀 때는 아래 표를 닫아 둔다. 뜻을 모르는 약어나 기호가 문제 해석을 막을 때만 펼친다.</p>
+      <details>
+        <summary>용어표 펼치기</summary>
+        <div class="table-wrap" tabindex="0" aria-label="모의고사 용어와 기호 설명">
+          <table>
+            <thead><tr><th scope="col">표기</th><th scope="col">뜻</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">HDFS, YARN, SQL</th><td>하둡 분산 파일 시스템(Hadoop Distributed File System, HDFS)은 분산 저장 구성요소다. NameNode는 파일·블록 메타데이터, DataNode는 실제 블록을 맡는다. YARN(Yet Another Resource Negotiator)은 하둡의 자원·작업 실행 관리 구성요소이며, 구조화 질의 언어(Structured Query Language, SQL)는 관계형 데이터를 질의한다.</td></tr>
+              <tr><th scope="row">Hive, Kafka, MapReduce</th><td>Hive는 분산 저장 데이터에 SQL과 비슷한 질의를 실행한다. Kafka는 이벤트를 파티션에 순서대로 보존하는 지속성 이벤트 로그를 제공한다. MapReduce는 맵(Map)·셔플과 정렬(Shuffle·Sort)·리듀스(Reduce) 단계로 큰 데이터를 여러 노드에서 나눠 처리한다.</td></tr>
+              <tr><th scope="row">JSON</th><td>JSON(JavaScript Object Notation)은 키와 값, 배열, 중첩 구조로 데이터를 표현하는 텍스트 형식이다.</td></tr>
+              <tr><th scope="row">CRISP-DM, KDD</th><td>산업 간 데이터 마이닝 표준 프로세스(Cross-Industry Standard Process for Data Mining, CRISP-DM)와 데이터베이스 지식발견(Knowledge Discovery in Databases, KDD)은 분석 과정을 설명하는 방법론이다.</td></tr>
+              <tr><th scope="row">WBS, RACI</th><td>작업분류체계(Work Breakdown Structure, WBS)는 범위를 작업 단위로 나눈다. RACI는 수행(Responsible)·최종책임(Accountable)·협의(Consulted)·공유(Informed) 역할표다.</td></tr>
+              <tr><th scope="row">ETL, ELT</th><td>추출·변환·적재(Extract, Transform, Load; ETL)와 추출·적재·변환(Extract, Load, Transform; ELT)은 변환과 적재의 순서가 다르다.</td></tr>
+              <tr><th scope="row">MCAR, MAR, MNAR</th><td>완전 무작위 결측(missing completely at random, MCAR), 무작위 결측(missing at random, MAR), 비무작위 결측(missing not at random, MNAR)은 결측 발생과 관측·비관측 값의 관계를 구분한다.</td></tr>
+              <tr><th scope="row">Q1, Q3, IQR</th><td>Q1은 제1사분위수, Q3는 제3사분위수다. 사분위수 범위(interquartile range, IQR)는 Q3−Q1이다.</td></tr>
+              <tr><th scope="row">r, z</th><td>r은 표본에서 계산한 상관계수, z는 평균에서 몇 표준편차 떨어졌는지 나타내는 표준점수다.</td></tr>
+              <tr><th scope="row">k-NN</th><td>k-최근접 이웃(k-nearest neighbors, k-NN)은 가까운 k개 관측값을 이용하는 방법이다.</td></tr>
+              <tr><th scope="row">P(A), P(A|B), P(A∩B)</th><td>A와 B는 사건이다. P(A)는 A의 확률, P(A|B)는 B가 주어진 조건에서 A의 확률, P(A∩B)는 두 사건이 함께 일어날 확률이다.</td></tr>
+              <tr><th scope="row">α, β, 1−β</th><td>α(알파)는 제1종 오류 확률의 상한인 유의수준, β(베타)는 제2종 오류 확률이며 1−β는 검정력이다.</td></tr>
+              <tr><th scope="row">X<sub>j</sub>, Y, β<sub>j</sub>, exp(β)</th><td>X<sub>j</sub>는 j번째 입력변수, Y는 목표변수, β<sub>j</sub>는 해당 입력의 회귀계수다. exp(β)는 로지스틱 회귀계수를 지수화한 오즈비다.</td></tr>
+              <tr><th scope="row">L1, L2</th><td>L1은 계수 절댓값, L2는 계수 제곱에 기초한 규제 벌점이다. Lasso는 L1, Ridge는 L2를 쓴다.</td></tr>
+              <tr><th scope="row">CNN, RNN, LSTM</th><td>합성곱 신경망(convolutional neural network, CNN)은 국소 패턴, 순환 신경망(recurrent neural network, RNN)과 장단기 기억(long short-term memory, LSTM)은 순서 의존성을 다루는 대표 구조다.</td></tr>
+              <tr><th scope="row">SVM</th><td>서포트 벡터 머신(support vector machine, SVM)은 클래스 사이 마진을 이용해 결정 경계를 찾는다.</td></tr>
+              <tr><th scope="row">DBSCAN, PCA, LDA</th><td>밀도기반 공간 군집(density-based spatial clustering of applications with noise, DBSCAN)은 이웃 밀도로 군집을 찾는다. 주성분분석(principal component analysis, PCA)은 비지도 투영, 선형판별분석(linear discriminant analysis, LDA)은 레이블을 이용한 지도 투영이다.</td></tr>
+              <tr><th scope="row">Mann–Whitney U, Wilcoxon</th><td>Mann–Whitney U 검정은 독립 두 집단의 순위를, Wilcoxon 부호순위 검정은 짝지은 두 조건의 차이를 비교한다.</td></tr>
+              <tr><th scope="row">TP, FP, FN, TN</th><td>각각 참 양성, 거짓 양성, 거짓 음성, 참 음성의 사례 수다.</td></tr>
+              <tr><th scope="row">ROC-AUC, PR, F1</th><td>수신자 조작 특성(receiver operating characteristic, ROC) 곡선 아래 면적(area under the curve, AUC), 즉 ROC-AUC는 점수의 양성·음성 순위 분리 능력을 요약한다. 정밀도-재현율(precision-recall, PR) 곡선은 두 지표의 교환을 나타내며, F1은 정밀도와 재현율의 조화평균이다.</td></tr>
+              <tr><th scope="row">MAE, MAPE, MSE</th><td>평균절대오차(mean absolute error, MAE)는 절대오차의 평균, 평균절대백분율오차(mean absolute percentage error, MAPE)는 실제값에 대한 절대오차 비율의 평균, 평균제곱오차(mean squared error, MSE)는 제곱오차의 평균이다. MAPE는 실제값이 0이거나 0에 가까울 때 불안정하고, MSE는 큰 오차의 영향을 더 크게 받는다.</td></tr>
+              <tr><th scope="row">PDP, ICE</th><td>부분의존그림(partial dependence plot, PDP)은 평균 반응, 개별조건부기대(individual conditional expectation, ICE)는 사례별 반응을 나타낸다.</td></tr>
+              <tr><th scope="row">P(X), P(Y|X), KPI</th><td>P(X)는 입력 X의 분포, P(Y|X)는 X가 주어졌을 때 결과 Y의 조건부 분포다. 핵심성과지표(key performance indicator, KPI)는 업무 성과를 추적하는 지표다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <section id="timer" class="panel" aria-labelledby="timer-title" data-mock-timer>
@@ -58,23 +95,23 @@
         <ol class="quiz-list">
           <li data-subject="1"><p>빅데이터를 가장 정확하게 설명한 것은?</p><ol type="A"><li>일정 용량 기준을 넘으면 빅데이터로 분류하는 데이터</li><li>고정 행·열 스키마를 갖지 않는 데이터만의 집합</li><li>특성상 확장 가능한 저장·처리·분석 구조가 필요한 데이터</li><li>클라우드 환경에서 처리하는 대용량 로그 데이터</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 용량이나 저장 위치만으로 정하지 않고, 규모·다양성·속도·변동성과 이를 감당할 처리 체계를 함께 본다. D는 흔한 활용 환경일 수 있지만 정의는 아니다.</p></details></li>
           <li data-subject="1"><p>빅데이터 플랫폼 구성요소와 역할의 연결로 옳은 것은?</p><ol type="A"><li>HDFS — 클러스터 자원 스케줄링</li><li>YARN — 클러스터 자원과 작업 실행 관리</li><li>Hive — 이벤트 스트림 전달</li><li>Kafka — 분산 파일 블록 저장</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> HDFS는 분산 저장, Hive는 SQL 유사 질의, Kafka는 이벤트 스트림 전달에 초점을 둔다.</p></details></li>
-          <li data-subject="1"><p>반정형 데이터로 가장 적절한 것은?</p><ol type="A"><li>고정 열의 거래 테이블</li><li>키와 중첩 구조를 가진 JSON</li><li>원시 음성</li><li>스캔 이미지</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> JSON은 자체 구조가 있으나 고정 행·열 스키마일 필요는 없다.</p></details></li>
-          <li data-subject="1"><p>데이터 산업의 가치사슬에 관한 설명으로 가장 적절한 것은?</p><ol type="A"><li>데이터 산업은 분석 알고리즘 판매만 뜻한다.</li><li>조직이 집중형이면 유통·중개 단계에 해당한다.</li><li>수집·유통·가공·분석 서비스처럼 데이터에 가치를 더하는 활동을 포괄한다.</li><li>HDFS는 데이터 산업의 한 조직 형태다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 산업 단계, 조직 운영 형태, 플랫폼 기술은 서로 다른 분류다.</p></details></li>
-          <li data-subject="1"><p>처방 분석의 질문은?</p><ol type="A"><li>지난달 무엇이 일어났나?</li><li>왜 매출이 줄었나?</li><li>다음 달 수요는 얼마인가?</li><li>예산과 재고 제약 아래 무엇을 주문할까?</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 예측과 비용·효용·제약을 결합해 행동을 선택한다.</p></details></li>
-          <li data-subject="1"><p>하향식 분석과제 발굴에 해당하는 것은?</p><ol type="A"><li>전략 목표를 핵심 업무 질문과 분석 과제로 분해한다.</li><li>보유 로그에서 흥미로운 군집을 먼저 찾는다.</li><li>새 알고리즘을 먼저 도입한다.</li><li>변수 간 상관을 모두 계산한다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 전략·업무 문제에서 분석 요구를 내려오는 접근이다.</p></details></li>
-          <li data-subject="1"><p>CRISP-DM에 관한 설명으로 옳은 것은?</p><ol type="A"><li>모델링으로 시작한다.</li><li>배포는 범위 밖이다.</li><li>여섯 단계는 필요에 따라 앞뒤로 반복된다.</li><li>데이터 준비 뒤 업무 목표를 처음 정한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 업무 이해부터 배포까지 여섯 단계이며 순서는 엄격하지 않다.</p></details></li>
-          <li data-subject="1"><p>KDD에서 데이터마이닝의 위치는?</p><ol type="A"><li>KDD 전체와 동일하다.</li><li>선택·전처리·변환 뒤 패턴을 찾는 한 단계다.</li><li>결과 배포만 뜻한다.</li><li>데이터 선택 전에 끝난다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> KDD가 더 넓은 지식 발견 과정이다.</p></details></li>
-          <li data-subject="1"><p>분석과제 우선순위 판단으로 가장 적절한 것은?</p><ol type="A"><li>기대 가치만 본다.</li><li>최신 기술 사용 여부만 본다.</li><li>가치·데이터 준비도·실행성·위험을 함께 본다.</li><li>점수가 높으면 법적 금지 위험도 상쇄한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 가중 점수는 토론 도구이며 필수 법적 조건은 별도 관문이다.</p></details></li>
+          <li data-subject="1"><p>반정형 데이터로 가장 적절한 것은?</p><ol type="A"><li>고정 열의 거래 테이블</li><li>키와 중첩 구조를 가진 JSON</li><li>원시 음성</li><li>스캔 이미지</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> JSON은 키·배열·중첩처럼 값 안에 구조를 표시하지만 모든 레코드가 같은 행·열 스키마를 따를 필요는 없어 반정형 데이터에 해당한다. A는 고정 스키마의 정형 데이터이고, C와 D는 내용을 해석해 특징을 따로 뽑아야 하는 비정형 데이터다.</p></details></li>
+          <li data-subject="1"><p>데이터 산업의 가치사슬에 관한 설명으로 가장 적절한 것은?</p><ol type="A"><li>데이터 산업은 분석 알고리즘 판매만 뜻한다.</li><li>조직이 집중형이면 유통·중개 단계에 해당한다.</li><li>수집·유통·가공·분석 서비스처럼 데이터에 가치를 더하는 활동을 포괄한다.</li><li>HDFS는 데이터 산업의 한 조직 형태다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 가치사슬은 데이터가 생성·수집되고 유통·가공된 뒤 분석 서비스에 쓰이기까지 가치가 더해지는 활동을 가리킨다. A는 그중 분석 상품만 본 설명이다. B의 집중형은 조직 운영 방식이고 D의 HDFS는 저장 기술이므로 산업 단계와 분류 기준이 다르다.</p></details></li>
+          <li data-subject="1"><p>처방 분석의 질문은?</p><ol type="A"><li>지난달 무엇이 일어났나?</li><li>왜 매출이 줄었나?</li><li>다음 달 수요는 얼마인가?</li><li>예산과 재고 제약 아래 무엇을 주문할까?</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 처방 분석은 예측값에 비용·효용·제약을 결합해 실행할 행동을 고른다. A는 과거를 요약하는 기술(記述) 분석, B는 원인을 찾는 진단 분석, C는 미래 값을 추정하는 예측 분석의 질문이다.</p></details></li>
+          <li data-subject="1"><p>하향식 분석과제 발굴에 해당하는 것은?</p><ol type="A"><li>전략 목표를 핵심 업무 질문과 분석 과제로 분해한다.</li><li>보유 로그에서 흥미로운 군집을 먼저 찾는다.</li><li>새 알고리즘을 먼저 도입한다.</li><li>변수 간 상관을 모두 계산한다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 하향식 발굴은 전략 목표와 업무 문제를 먼저 정한 뒤 이를 분석 질문과 필요한 데이터로 좁혀 간다. B처럼 데이터에서 패턴을 먼저 찾는 방식은 상향식에 가깝다. C와 D는 기술 도입이나 탐색 작업일 뿐, 업무 문제에서 과제를 도출한 절차가 아니다.</p></details></li>
+          <li data-subject="1"><p>CRISP-DM에 관한 설명으로 옳은 것은?</p><ol type="A"><li>모델링으로 시작한다.</li><li>배포는 범위 밖이다.</li><li>여섯 단계는 필요에 따라 앞뒤로 반복된다.</li><li>데이터 준비 뒤 업무 목표를 처음 정한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> CRISP-DM은 업무 이해 → 데이터 이해 → 데이터 준비 → 모델링 → 평가 → 배포의 여섯 단계를 둔다. 평가에서 업무 목표를 충족하지 못하면 준비나 모델링으로 돌아갈 수 있으므로 일방향 절차가 아니다. A·D는 업무 이해가 먼저라는 점을 놓쳤고 B는 배포 단계를 제외했다.</p></details></li>
+          <li data-subject="1"><p>KDD에서 데이터마이닝의 위치는?</p><ol type="A"><li>KDD 전체와 동일하다.</li><li>선택·전처리·변환 뒤 패턴을 찾는 한 단계다.</li><li>결과 배포만 뜻한다.</li><li>데이터 선택 전에 끝난다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> KDD는 데이터 선택·전처리·변환·데이터마이닝·해석과 평가를 아우르는 지식 발견 과정이다. 데이터마이닝은 준비된 데이터에서 패턴을 찾는 한 단계이므로 KDD 전체와 같지 않고, 데이터 선택 전이나 결과 배포만을 뜻하지도 않는다.</p></details></li>
+          <li data-subject="1"><p>분석과제 우선순위 판단으로 가장 적절한 것은?</p><ol type="A"><li>기대 가치만 본다.</li><li>최신 기술 사용 여부만 본다.</li><li>가치·데이터 준비도·실행성·위험을 함께 본다.</li><li>점수가 높으면 법적 금지 위험도 상쇄한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 기대 가치가 커도 데이터가 없거나 현업이 결과를 실행할 수 없으면 과제로 성립하기 어렵다. 따라서 가치와 함께 데이터 준비도, 기술·조직 실행성, 비용과 위험을 본다. 법적 금지나 필수 안전조건은 가중 점수로 상쇄할 항목이 아니라 별도 통과 조건이다.</p></details></li>
           <li data-subject="1"><p>WBS의 주된 목적은?</p><ol type="A"><li>작업의 시작·종료일과 선후관계를 일정표로 나타낸다.</li><li>전체 범위를 완료 여부가 보이는 작업·산출물 단위로 분해한다.</li><li>업무별 의사결정자·수행자·협의자·공유자를 RACI로 정한다.</li><li>여러 분석 과제와 공통 기반의 우선순위를 중장기로 배치한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> WBS는 범위를 관리 가능한 작업·산출물로 나눈다. A는 일정표, C는 책임 배정표, D는 마스터 플랜의 역할에 가깝다.</p></details></li>
           <li data-subject="1"><p>분석 마스터 플랜에 가장 가까운 것은?</p><ol type="A"><li>한 분석 과제의 작업·일정·예산·위험을 정리한 프로젝트 계획</li><li>한 모형의 변수, 알고리즘, 하이퍼파라미터를 정리한 명세</li><li>전사 과제 포트폴리오와 공통 데이터·플랫폼·거버넌스의 중장기 로드맵</li><li>데이터 표준과 접근권한을 관리하는 단일 거버넌스 운영 규정</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 마스터 플랜은 개별 과제 하나를 넘어 포트폴리오와 공통 기반을 함께 다룬다. A는 프로젝트 계획, D는 그 안에 포함될 수 있는 거버넌스 영역이다.</p></details></li>
           <li data-subject="1"><p>스트림 수집에서 특히 중요한 설계는?</p><ol type="A"><li>늦은 이벤트·순서·중복과 멱등성</li><li>일 단위 배치 마감 시각만을 기준으로 한 처리</li><li>원천 시스템의 수정 이력을 제외한 최신 상태 적재</li><li>수집 주기별 원본을 한 파일로 합쳐 두는 보관 방식</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 연속 이벤트에는 지연·재전송·순서 문제가 생긴다. B와 D는 배치 처리에서 쓸 수 있는 운영 방식이지만 스트림의 중복·순서 문제를 해결하지 못한다.</p></details></li>
-          <li data-subject="1"><p>형식상 날짜 규칙을 만족하지만 실제 발생일과 다른 값의 직접 품질 문제는?</p><ol type="A"><li>유효성</li><li>유일성</li><li>완전성</li><li>정확성</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 형식이 유효해도 현실의 참값과 다르면 정확성 문제다.</p></details></li>
+          <li data-subject="1"><p>형식상 날짜 규칙을 만족하지만 실제 발생일과 다른 값의 직접 품질 문제는?</p><ol type="A"><li>유효성</li><li>유일성</li><li>완전성</li><li>정확성</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 정확성은 기록값이 현실의 참값과 맞는지를 본다. 날짜 형식을 지켰으므로 유효성 규칙은 통과할 수 있지만 실제 발생일과 다르면 정확하지 않다. 유일성은 중복, 완전성은 필요한 값의 누락 여부를 다룬다.</p></details></li>
           <li data-subject="1"><p>robots.txt에 대한 설명으로 옳은 것은?</p><ol type="A"><li>크롤러 접근 경로와 콘텐츠 이용허락을 함께 정하는 문서다.</li><li>공개 페이지의 개인정보 처리 근거를 표시하는 문서다.</li><li>수집한 콘텐츠의 재이용 범위를 정하는 이용허락이다.</li><li>크롤러가 지켜야 할 경로 규칙을 제시하지만 약관·저작권 검토와는 별개다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> robots.txt는 크롤러에 경로 규칙을 알리지만, 이용허락이나 개인정보 처리의 근거를 대신하지 않는다. B와 C는 각각 개인정보 고지·이용허락의 역할을 혼동한 선택지다.</p></details></li>
-          <li data-subject="1"><p>개인정보에 관한 설명으로 옳은 것은?</p><ol type="A"><li>이름이 없으면 개인정보가 아니다.</li><li>가명정보는 개인정보가 아니다.</li><li>숫자는 개인정보가 될 수 없다.</li><li>다른 정보와 쉽게 결합해 개인을 알아볼 수 있는 정보도 포함될 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 결합 가능성은 시간·비용·기술 등을 합리적으로 고려한다.</p></details></li>
+          <li data-subject="1"><p>개인정보에 관한 설명으로 옳은 것은?</p><ol type="A"><li>이름이 없으면 개인정보가 아니다.</li><li>가명정보는 개인정보가 아니다.</li><li>숫자는 개인정보가 될 수 없다.</li><li>다른 정보와 쉽게 결합해 개인을 알아볼 수 있는 정보도 포함될 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 이름이 없어도 식별번호·위치·구매기록 등이 다른 정보와 쉽게 결합돼 개인을 알아볼 수 있으면 개인정보가 될 수 있다. 결합 가능성은 필요한 시간·비용·기술을 합리적으로 고려한다. 가명정보도 추가정보로 다시 연결될 수 있어 개인정보에 해당한다.</p></details></li>
           <li data-subject="1"><p>개인정보 수집·이용에 대한 설명으로 옳은 것은?</p><ol type="A"><li>처음 받은 동의가 있으면 별도 고지 없이 새 분석 목적에도 이용할 수 있다.</li><li>법정 근거와 수집 목적 범위에서 이용하며, 목적 밖 이용은 별도 동의나 해당 법정 요건을 확인한다.</li><li>공개된 개인정보는 별도 목적 검토 없이 분석에 쓸 수 있다.</li><li>보유 기간은 분석 편의에 따라 정하고 종료 뒤 재검토한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 동의 외 법정 근거도 있지만 목적 제한과 보유 기간 등 보호 원칙을 지켜야 한다. 목적 밖 이용은 처음 동의를 넓게 해석하지 않고 별도 동의 또는 적용되는 법정 요건을 확인한다.</p></details></li>
-          <li data-subject="1"><p>가명정보 처리에 관한 설명으로 옳지 않은 것은?</p><ol type="A"><li>특정 개인을 알아보기 위한 처리가 허용된다.</li><li>추가정보를 분리 보관한다.</li><li>가명정보도 개인정보다.</li><li>통계작성 등 법정 목적의 특례가 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 특정 개인을 알아보기 위한 처리는 금지된다.</p></details></li>
+          <li data-subject="1"><p>가명정보 처리에 관한 설명으로 옳지 않은 것은?</p><ol type="A"><li>특정 개인을 알아보기 위한 처리가 허용된다.</li><li>추가정보를 분리 보관한다.</li><li>가명정보도 개인정보다.</li><li>통계작성 등 법정 목적의 특례가 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 가명정보를 특정 개인과 다시 연결하려는 처리는 금지된다. 재식별 위험을 낮추기 위해 추가정보를 분리 보관하고 필요한 안전조치를 해야 한다. 가명정보는 여전히 개인정보이며, 통계작성·과학적 연구·공익적 기록보존 등 법이 정한 목적에는 특례가 적용될 수 있다.</p></details></li>
           <li data-subject="1"><p>ELT의 올바른 순서는?</p><ol type="A"><li>추출 → 변환 → 적재</li><li>추출 → 검증 → 변환</li><li>적재 → 추출 → 변환</li><li>추출 → 적재 → 변환</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> ELT는 대상 플랫폼에 먼저 적재한 뒤 그 계산 능력으로 변환한다. A는 변환을 적재 전에 수행하는 ETL의 흐름이다.</p></details></li>
-          <li data-subject="1"><p>HDFS에서 파일시스템 네임스페이스와 블록 메타데이터를 관리하는 것은?</p><ol type="A"><li>NameNode</li><li>DataNode</li><li>Mapper</li><li>Reducer</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 실제 블록은 DataNode가 저장한다.</p></details></li>
+          <li data-subject="1"><p>HDFS에서 파일시스템 네임스페이스와 블록 메타데이터를 관리하는 것은?</p><ol type="A"><li>NameNode</li><li>DataNode</li><li>Mapper</li><li>Reducer</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> NameNode는 디렉터리·파일 이름과 각 파일 블록의 위치 같은 메타데이터를 관리한다. 실제 데이터 블록은 DataNode가 저장한다. Mapper와 Reducer는 HDFS 저장 노드가 아니라 MapReduce 처리 단계의 역할이다.</p></details></li>
           <li data-subject="1"><p>MapReduce에서 같은 중간 키의 값을 모아 정렬하는 단계는?</p><ol type="A"><li>Map이 입력 레코드를 키·값 쌍으로 바꾸는 단계</li><li>Combiner가 한 Map 작업 안에서 일부 값을 미리 합치는 단계</li><li>Partitioner가 키별 결과를 담당 Reducer에 나누는 단계</li><li>Shuffle·Sort가 Map 출력을 키별로 모아 정렬하는 단계</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> Shuffle·Sort는 여러 Map 출력에서 같은 키의 값을 모아 Reducer 입력으로 정렬한다. C는 그 결과를 어느 Reducer로 보낼지 정하는 인접 단계다.</p></details></li>
         </ol>
       </div>
@@ -83,25 +120,25 @@
         <h3 id="s2">2과목 · 빅데이터 탐색</h3>
         <ol class="quiz-list" start="21">
           <li data-subject="2"><p>결측 여부가 관측·비관측 값과 무관한 결측 메커니즘은?</p><ol type="A"><li>MAR</li><li>MCAR</li><li>MNAR</li><li>결측값을 이전 관측값으로 대체하는 방식</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> MCAR은 완전 무작위 결측이다. MAR은 관측된 변수로 결측을 설명할 수 있고, MNAR은 비관측 값 자체와 관련될 수 있다. D는 결측 메커니즘이 아니라 대체 방법이다.</p></details></li>
-          <li data-subject="2"><p>Q1=10, Q3=18일 때 IQR 방식의 상한은?</p><ol type="A"><li>22</li><li>26</li><li>30</li><li>32</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> IQR=8, 상한=18+1.5×8=30이다.</p></details></li>
-          <li data-subject="2"><p>평균 10, 표준편차 2인 변수에서 x=14의 z점수는?</p><ol type="A"><li>1</li><li>2</li><li>4</li><li>7</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> (14−10)/2=2다.</p></details></li>
+          <li data-subject="2"><p>Q1=10, Q3=18일 때 IQR 방식의 상한은?</p><ol type="A"><li>22</li><li>26</li><li>30</li><li>32</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 사분위수 범위는 IQR=Q3−Q1=18−10=8이다. 위쪽 이상값 경계는 Q3+1.5×IQR이므로 18+1.5×8=30이다. 22와 26은 IQR 또는 1.5배를 잘못 더한 값이고, 32는 Q1에 잘못 더한 계산이다.</p></details></li>
+          <li data-subject="2"><p>평균 10, 표준편차 2인 변수에서 x=14의 z점수는?</p><ol type="A"><li>1</li><li>2</li><li>4</li><li>7</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> z점수는 관측값이 평균에서 몇 표준편차 떨어졌는지를 나타낸다. 평균과의 차이는 14−10=4이고 이를 표준편차 2로 나누면 z=4/2=2다. 원래 단위는 나눗셈에서 사라진다.</p></details></li>
           <li data-subject="2"><p>순서가 없는 색상 범주를 선형모형 입력으로 바꾸는 데 적절한 방법은?</p><ol type="A"><li>범주에 1·2·3을 부여해 순서형 변수처럼 사용한다.</li><li>가장 많이 나온 색상으로 결측값을 대체한 뒤 수치화한다.</li><li>범주별 빈도를 로그 변환해 하나의 수치로 넣는다.</li><li>원-핫 인코딩한다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 명목 범주에는 인위적인 순서나 거리 의미를 주지 않는 것이 기본이다. A는 순서형 척도로 잘못 다루는 흔한 오류다.</p></details></li>
           <li data-subject="2"><p>유클리드 거리로 이웃을 정하므로 척도에 특히 민감한 알고리즘은?</p><ol type="A"><li>k-NN</li><li>불순도 감소로 분할하는 의사결정나무</li><li>범주별 비율을 집계하는 교차표</li><li>규칙을 조건식으로 적용하는 결정표</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> k-NN은 거리로 이웃을 정하므로 단위가 큰 변수가 거리를 지배할 수 있다. B는 값의 순서와 분할 기준을 쓰는 나무 기반 방법이라 척도 변경에 훨씬 둔감하다.</p></details></li>
           <li data-subject="2"><p>고객 테이블과 주문 테이블을 결합한 뒤 고객 수가 예상보다 늘었다. 가장 먼저 확인할 것은?</p><ol type="A"><li>고객별 주문 금액의 평균이 결합 전후에 달라졌는지</li><li>내부 조인 대신 왼쪽 조인을 써야 하는 업무 요건인지</li><li>결합키의 유일성·일대다 관계와 중복으로 인한 행 증식</li><li>결측 행을 결합 전과 후 중 어느 시점에 제외할지</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 먼저 결합키가 한쪽 또는 양쪽에서 중복돼 행이 늘어난 것은 아닌지 확인한다. B와 D도 결과 행 수에 영향을 줄 수 있지만, 키 관계를 알아야 그 변화를 의도한 것인지 판단할 수 있다.</p></details></li>
           <li data-subject="2"><p>변수선택 방법의 연결로 옳은 것은?</p><ol type="A"><li>필터 — 모형 학습과 독립적인 통계 기준으로 후보를 거른다.</li><li>래퍼 — 개별 변수의 분산만으로 후보를 정한다.</li><li>임베디드 — 별도 선택 단계에서만 변수를 고른다.</li><li>필터 — 후보 조합마다 모형 성능을 비교한다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 필터는 상관·검정통계량처럼 모형과 독립적인 기준을 쓴다. 래퍼는 후보 조합의 모형 성능을 비교하고, 임베디드는 학습 과정 안에서 선택한다.</p></details></li>
-          <li data-subject="2"><p>상관계수 r=0.9에서 직접 결론 내릴 수 없는 것은?</p><ol type="A"><li>표본에서 강한 선형 연관이 관측됐다.</li><li>한 변수가 다른 변수의 원인이다.</li><li>두 변수가 같은 방향으로 움직이는 경향이 있다.</li><li>측정 범위가 바뀌면 값도 달라질 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 상관은 교란·역인과를 제거하지 않는다.</p></details></li>
-          <li data-subject="2"><p>P(A∩B)=0.2, P(B)=0.5일 때 P(A|B)는?</p><ol type="A"><li>0.1</li><li>0.2</li><li>0.4</li><li>0.7</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 0.2/0.5=0.4다.</p></details></li>
+          <li data-subject="2"><p>상관계수 r=0.9에서 직접 결론 내릴 수 없는 것은?</p><ol type="A"><li>표본에서 강한 선형 연관이 관측됐다.</li><li>한 변수가 다른 변수의 원인이다.</li><li>두 변수가 같은 방향으로 움직이는 경향이 있다.</li><li>측정 범위가 바뀌면 값도 달라질 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> r=0.9는 주어진 표본 범위에서 두 변수가 같은 방향으로 강하게 선형 연관됐다는 뜻이다. 제3의 변수가 둘을 함께 움직이거나 결과가 원인에 영향을 주는 역인과가 있을 수 있으므로 원인이라고 단정할 수 없다. 상관계수는 관측 범위와 이상값에도 영향을 받는다.</p></details></li>
+          <li data-subject="2"><p>P(A∩B)=0.2, P(B)=0.5일 때 P(A|B)는?</p><ol type="A"><li>0.1</li><li>0.2</li><li>0.4</li><li>0.7</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 조건부확률은 B가 일어난 경우를 분모로 삼으므로 P(A|B)=P(A∩B)/P(B)다. 값을 대입하면 0.2/0.5=0.4다. 0.2는 두 사건이 함께 일어날 확률일 뿐 조건부확률은 아니다.</p></details></li>
           <li data-subject="2"><p>이항분포의 전형적 조건이 아닌 것은?</p><ol type="A"><li>고정된 시행 수</li><li>각 시행의 두 결과</li><li>시행마다 같은 성공확률</li><li>시간 구간 안에서 발생한 사건 수를 세는 과정</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 이항모형은 고정된 독립 시행과 일정 성공확률을 가정한다. D는 보통 포아송분포가 다루는 사건 수 모형에 가깝다.</p></details></li>
-          <li data-subject="2"><p>인구 규모만 크게 다른 지역의 사고 위험을 먼저 비교할 때 가장 알맞은 값은?</p><ol type="A"><li>인구 10만 명당 사고 건수 같은 인구분모 조율</li><li>지역별 원건수를 큰 순서로 비교한 값</li><li>지역 면적당 사고 건수로 바꾼 밀도</li><li>연령구조까지 보정한 표준화율</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 인구 규모 차이만 먼저 보정하려면 인구분모 조율이 직접적이다. D는 연령 같은 구성 차이까지 비교할 때 쓰는 표준화율이고, C는 면적당 위험을 묻는 다른 질문이다.</p></details></li>
+          <li data-subject="2"><p>인구 규모만 크게 다른 지역의 사고 위험을 먼저 비교할 때 가장 알맞은 값은?</p><ol type="A"><li>인구 10만 명당 사고 건수</li><li>지역별 사고 원건수를 큰 순서로 비교한 값</li><li>지역 면적당 사고 건수로 바꾼 밀도</li><li>연령구조까지 보정한 표준화율</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 지역별 사고 건수를 인구로 나눈 뒤 100,000을 곱하면 인구 10만 명당 사고 건수가 되어 인구 규모를 맞춰 비교할 수 있다. D의 표준화율은 연령처럼 인구 구성의 차이까지 보정할 때, C의 밀도는 면적당 발생을 비교할 때 쓴다.</p></details></li>
           <li data-subject="2"><p>고객의 구매 시점에 이탈을 예측하는데, 구매 뒤 30일 매출을 파생변수로 썼다. 핵심 문제는?</p><ol type="A"><li>구매 시점 이전 30일 매출을 롤링창으로 집계하지 않았다.</li><li>예측 시점에 알 수 없는 미래 정보가 들어간 시간 누수다.</li><li>학습·시험 자료를 무작위로 나누어 시점별 성능 차이를 점검하지 못할 수 있다.</li><li>예측 기준시점보다 앞선 원천 자료의 지연 적재 여부를 확인하지 않았다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 구매 뒤 30일 매출은 실제 예측 시점에 알 수 없으므로 시간 누수다. A는 올바른 롤링창 방향이고, C와 D도 점검할 운영·검증 문제지만 이 변수의 직접 오류는 아니다.</p></details></li>
-          <li data-subject="2"><p>다른 조건이 같을 때 표본크기가 4배가 되면 평균의 표준오차는 대략?</p><ol type="A"><li>4배</li><li>2배</li><li>절반</li><li>변하지 않음</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 표준오차는 대체로 1/√n에 비례한다.</p></details></li>
-          <li data-subject="2"><p>95% 신뢰구간의 빈도주의 해석으로 옳은 것은?</p><ol type="A"><li>계산된 한 구간에 모수가 있을 확률이 95%다.</li><li>귀무가설이 참일 확률이 95%다.</li><li>자료의 95%가 구간 안에 있다.</li><li>같은 절차를 반복하면 약 95%의 구간이 참 모수를 포함한다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 신뢰수준은 구간 생성 절차의 장기적 포함률이다.</p></details></li>
-          <li data-subject="2"><p>p값의 올바른 설명은?</p><ol type="A"><li>귀무가설이 참일 확률</li><li>대립가설이 참일 확률</li><li>귀무가설 아래 관측값 이상 극단적인 자료가 나올 확률</li><li>효과크기 자체</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 가설의 사후확률이나 효과크기가 아니다.</p></details></li>
-          <li data-subject="2"><p>제1종 오류는?</p><ol type="A"><li>거짓 귀무가설을 기각함</li><li>참인 귀무가설을 기각함</li><li>거짓 귀무가설을 기각하지 못함</li><li>표본을 크게 뽑음</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 그 확률의 상한을 유의수준 α로 통제한다.</p></details></li>
-          <li data-subject="2"><p>검정력의 정의는?</p><ol type="A"><li>α</li><li>β</li><li>1−α</li><li>1−β</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 거짓 귀무가설을 올바르게 기각할 확률이다.</p></details></li>
+          <li data-subject="2"><p>다른 조건이 같을 때 표본크기가 4배가 되면 평균의 표준오차는 대략?</p><ol type="A"><li>4배</li><li>2배</li><li>절반</li><li>변하지 않음</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 평균의 표준오차는 SE=s/√n이므로 표본 수 n의 제곱근에 반비례한다. n을 4배로 늘리면 분모는 √4=2배가 되어 표준오차는 절반이 된다. 표준편차 s가 같다는 조건이 있어야 이 비교가 성립한다.</p></details></li>
+          <li data-subject="2"><p>95% 신뢰구간의 빈도주의 해석으로 옳은 것은?</p><ol type="A"><li>계산된 한 구간에 모수가 있을 확률이 95%다.</li><li>귀무가설이 참일 확률이 95%다.</li><li>자료의 95%가 구간 안에 있다.</li><li>같은 절차를 반복하면 약 95%의 구간이 참 모수를 포함한다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 같은 표본추출과 계산 절차를 반복하면 그렇게 만든 구간의 약 95%가 고정된 참 모수를 포함한다는 뜻이다. 한 번 계산한 구간에서는 모수가 들어 있거나 들어 있지 않다. A는 한 구간의 확률, B는 가설의 확률, C는 관측값의 분포와 혼동한 해석이다.</p></details></li>
+          <li data-subject="2"><p>p값의 올바른 설명은?</p><ol type="A"><li>귀무가설이 참일 확률</li><li>대립가설이 참일 확률</li><li>귀무가설 아래 관측값 이상 극단적인 자료가 나올 확률</li><li>효과크기 자체</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> p값은 귀무가설과 검정의 가정이 맞다고 놓았을 때, 관측한 통계량 이상으로 극단적인 값이 나올 확률이다. 귀무가설이나 대립가설이 참일 사후확률을 주지 않으며 효과의 크기도 나타내지 않는다. 표본이 크면 작은 효과도 작은 p값을 낼 수 있다.</p></details></li>
+          <li data-subject="2"><p>제1종 오류는?</p><ol type="A"><li>거짓 귀무가설을 기각함</li><li>참인 귀무가설을 기각함</li><li>거짓 귀무가설을 기각하지 못함</li><li>표본을 크게 뽑음</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 제1종 오류는 실제로 참인 귀무가설을 기각하는 거짓 양성 판단이다. 분석 전에 정하는 유의수준 α가 이 오류 확률의 상한을 통제한다. C는 거짓 귀무가설을 놓치는 제2종 오류이고 A는 올바른 기각이다.</p></details></li>
+          <li data-subject="2"><p>검정력의 정의는?</p><ol type="A"><li>α</li><li>β</li><li>1−α</li><li>1−β</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 검정력은 실제 효과가 있어 귀무가설이 거짓일 때 이를 올바르게 기각할 확률이다. 거짓 귀무가설을 기각하지 못하는 제2종 오류 확률이 β이므로 검정력은 1−β다. α와 1−α는 제1종 오류를 기준으로 한 값이다.</p></details></li>
           <li data-subject="2"><p>같은 환자의 치료 전후 혈압 평균을 비교할 때 대표 검정은?</p><ol type="A"><li>독립표본 t 검정</li><li>대응표본 t 검정</li><li>반복 측정값을 독립 표본으로 두는 일원분산분석</li><li>두 시점 혈압의 상관계수 검정</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 같은 대상의 전후 차이를 짝으로 분석해야 개인별 기본 혈압 차이를 통제할 수 있다. A는 서로 독립인 두 집단일 때의 선택이다.</p></details></li>
           <li data-subject="2"><p>지역과 구매 여부 두 범주형 변수의 연관을 검정하는 대표 방법은?</p><ol type="A"><li>카이제곱 독립성 검정</li><li>두 집단 평균 차이를 보는 독립표본 t 검정</li><li>구매 여부를 연속값으로 가정한 피어슨 상관검정</li><li>지역별 평균을 한 축으로 압축하는 주성분분석</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 분할표의 관측도수와 독립 가정 아래 기대도수를 비교한다. 기대도수가 너무 작으면 Fisher 정확검정 같은 대안을 검토한다.</p></details></li>
-          <li data-subject="2"><p>일원분산분석에서 귀무가설을 기각했다. 직접 결론은?</p><ol type="A"><li>모든 집단 평균이 서로 다르다.</li><li>분산이 모두 다르다.</li><li>첫 집단이 가장 크다.</li><li>적어도 한 집단 평균이 다르다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 어느 집단 쌍이 다른지는 사후 비교가 필요하다.</p></details></li>
+          <li data-subject="2"><p>일원분산분석에서 귀무가설을 기각했다. 직접 결론은?</p><ol type="A"><li>모든 집단 평균이 서로 다르다.</li><li>분산이 모두 다르다.</li><li>첫 집단이 가장 크다.</li><li>적어도 한 집단 평균이 다르다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 일원분산분석의 귀무가설은 모든 집단의 모집단 평균이 같다는 것이다. 이를 기각하면 적어도 한 평균이 다르다고 말할 수 있지만, 모든 쌍이 다르거나 어느 집단이 가장 큰지는 알 수 없다. 구체적인 차이는 다중비교를 조정한 사후 검정으로 확인한다.</p></details></li>
         </ol>
       </div>
 
@@ -109,24 +146,24 @@
         <h3 id="s3">3과목 · 빅데이터 모델링</h3>
         <ol class="quiz-list" start="41">
           <li data-subject="3"><p>주택 가격을 수치로 예측하는 문제 유형은?</p><ol type="A"><li>분류</li><li>군집</li><li>회귀</li><li>연관규칙</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 목표변수가 연속형 수치이므로 회귀 문제다. 가격대를 미리 범주로 나누었다면 분류가 될 수 있지만, 여기서는 가격 자체를 예측한다.</p></details></li>
-          <li data-subject="3"><p>시간 순서가 있는 수요 예측 자료의 적절한 분할은?</p><ol type="A"><li>미래 자료를 학습하고 과거를 시험한다.</li><li>시간 순서를 보존해 과거로 학습하고 미래로 검증한다.</li><li>전 기간을 섞은 뒤 같은 행을 학습·시험에 둔다.</li><li>시험 자료를 먼저 표준화 적합에 사용한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 실제 예측 방향과 정보 가용성을 보존한다.</p></details></li>
-          <li data-subject="3"><p>데이터 누수에 해당하는 것은?</p><ol type="A"><li>훈련 자료 평균으로 표준화기를 적합한다.</li><li>시험 자료는 마지막에 한 번 평가한다.</li><li>전체 자료로 결측 대치값을 계산한 뒤 분할한다.</li><li>시간 기준점을 정의한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 시험 자료의 분포 정보가 전처리를 통해 학습에 들어간다.</p></details></li>
+          <li data-subject="3"><p>시간 순서가 있는 수요 예측 자료의 적절한 분할은?</p><ol type="A"><li>미래 자료를 학습하고 과거를 시험한다.</li><li>시간 순서를 보존해 과거로 학습하고 미래로 검증한다.</li><li>전 기간을 섞은 뒤 같은 행을 학습·시험에 둔다.</li><li>시험 자료를 먼저 표준화 적합에 사용한다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 실제 운영에서는 과거에 알 수 있던 정보로 이후 수요를 예측하므로 평가도 같은 방향을 따라야 한다. A는 미래 정보로 과거를 맞히는 역방향이고, C는 같은 행을 양쪽에 두어 직접 누수를 만든다. D처럼 시험 자료에서 표준화 기준을 배우는 것도 미래 분포를 미리 본 누수다.</p></details></li>
+          <li data-subject="3"><p>데이터 누수에 해당하는 것은?</p><ol type="A"><li>훈련 자료 평균으로 표준화기를 적합한다.</li><li>시험 자료는 마지막에 한 번 평가한다.</li><li>전체 자료로 결측 대치값을 계산한 뒤 분할한다.</li><li>시간 기준점을 정의한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 전체 자료의 대치값에는 아직 보지 않아야 할 시험 자료의 분포 정보가 섞인다. 분할한 뒤 훈련 자료에서만 대치값을 추정하고 시험 자료에는 그 값을 적용해야 한다. A·B·D는 오히려 독립 평가와 정보 가용 시점을 지키는 절차다.</p></details></li>
           <li data-subject="3"><p>다중선형회귀에서 계수 βj의 일반적 해석은?</p><ol type="A"><li>다른 변수가 같을 때 Xj가 1 증가하면 예측 Y가 βj만큼 변한다.</li><li>Xj를 조작했을 때의 인과효과가 βj임을 보인다.</li><li>Xj와 Y의 단순 상관계수가 βj다.</li><li>βj는 Xj가 1 증가할 확률이다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 이는 모형 안에서의 조건부 연관 해석이다. B처럼 인과효과로 읽으려면 교란을 다루는 별도 설계가 필요하다.</p></details></li>
           <li data-subject="3"><p>로지스틱 회귀에서 exp(β)=2의 의미는?</p><ol type="A"><li>X가 1 증가할 때 예측확률이 2%p 증가한다.</li><li>다른 변수가 같을 때 X 1 증가 시 오즈가 2배다.</li><li>X가 1 증가할 때 로그오즈가 2만큼 증가한다.</li><li>분류 임계값을 2배로 높인다는 뜻이다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 계수 β는 로그오즈 변화이고 exp(β)는 오즈비다. C는 β와 exp(β)의 척도를 바꿔 읽은 선택지다.</p></details></li>
           <li data-subject="3"><p>일부 회귀계수를 정확히 0으로 만들 수 있는 규제는?</p><ol type="A"><li>L1 Lasso</li><li>L2 Ridge</li><li>신경망에서 일부 연결을 임시로 끄는 dropout</li><li>검증 성능이 나빠지면 학습을 멈추는 early stopping</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> L1 절댓값 벌점은 희소한 해를 만들어 일부 회귀계수를 0으로 둘 수 있다. Ridge는 계수를 줄이지만 보통 0으로 고정하지 않으며, C와 D는 과적합 완화 방법이지만 이 회귀계수 선택 기제는 아니다.</p></details></li>
-          <li data-subject="3"><p>분류나무의 노드가 한 클래스만 포함할 때 일반적으로 엔트로피는?</p><ol type="A"><li>0</li><li>0.5</li><li>1</li><li>무한대</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 불확실성이 없는 순수 노드다.</p></details></li>
+          <li data-subject="3"><p>분류나무의 노드가 한 클래스만 포함할 때 일반적으로 엔트로피는?</p><ol type="A"><li>0</li><li>0.5</li><li>1</li><li>무한대</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 엔트로피는 −Σp<sub>k</sub>log₂p<sub>k</sub>로 클래스가 섞인 불확실성을 나타낸다. 한 클래스의 비율이 1이고 나머지가 0인 순수 노드에서는 각 항의 합이 0이 된다. 이진 노드는 두 클래스 비율이 1/2씩일 때 엔트로피가 가장 크다.</p></details></li>
           <li data-subject="3"><p>의사결정나무 가지치기의 주된 목적은?</p><ol type="A"><li>훈련 오차를 더 낮추도록 말단 노드를 추가한다.</li><li>복잡도를 줄여 과적합을 완화한다.</li><li>분할에 쓰는 변수를 사전 기준으로 제외한다.</li><li>거리 기반 분류를 위해 변수 척도를 바꾼다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 가지치기는 작은 훈련 잡음까지 분할하는 것을 억제해 일반화 성능을 지키려는 절차다. A는 나무를 더 키우는 방향이라 과적합을 키울 수 있다.</p></details></li>
           <li data-subject="3"><p>딥러닝 구조와 대표 용도의 연결로 옳은 것은?</p><ol type="A"><li>CNN — 시계열의 장기 순서 의존성 학습</li><li>RNN — 이미지 전체의 위치 불변 국소 특징 추출</li><li>LSTM — 독립 표본의 평균 차이 검정</li><li>CNN — 이미지의 국소 패턴 학습</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> CNN은 합성곱으로 이미지의 국소 패턴을 다루는 데 대표적으로 쓰인다. A는 순서 의존성을 다루는 RNN·LSTM의 역할에 더 가깝다.</p></details></li>
           <li data-subject="3"><p>SVM의 핵심 학습 원리는?</p><ol type="A"><li>군집 내 제곱거리를 작게 하는 중심 찾기</li><li>클래스 사이 마진을 크게 하는 경계 찾기</li><li>각 클래스의 사후확률을 직접 보정하는 회귀식 적합</li><li>불순도 감소가 가장 큰 변수로 재귀 분할</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> SVM은 클래스에 가장 가까운 점들과의 여백, 즉 마진을 크게 하는 경계를 찾는다. A는 k-means, D는 의사결정나무의 원리에 가깝다.</p></details></li>
           <li data-subject="3"><p>커널 기법의 목적은?</p><ol type="A"><li>고차원 특징을 명시적으로 만든 뒤 선형 경계를 적합한다.</li><li>결측값을 비슷한 관측값으로 대체한다.</li><li>내적을 통해 비선형 경계를 효율적으로 표현한다.</li><li>범주 수준의 순서를 수치로 변환한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 커널 함수로 특징공간의 내적을 계산해 비선형 경계를 표현한다. A도 특징 확장을 이용하는 방법이지만, 커널 기법의 장점은 그 좌표를 직접 만들지 않아도 된다는 점이다.</p></details></li>
-          <li data-subject="3"><p>P(A)=0.2, P(B)=0.4, P(A∩B)=0.12일 때 A→B의 신뢰도와 향상도는?</p><ol type="A"><li>0.3, 0.75</li><li>0.4, 2</li><li>0.12, 1</li><li>0.6, 1.5</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 신뢰도=0.12/0.2=0.6, 향상도=0.6/0.4=1.5다.</p></details></li>
+          <li data-subject="3"><p>P(A)=0.2, P(B)=0.4, P(A∩B)=0.12일 때 A→B의 신뢰도와 향상도는?</p><ol type="A"><li>0.3, 0.75</li><li>0.4, 2</li><li>0.12, 1</li><li>0.6, 1.5</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 신뢰도는 A가 나온 거래 중 B도 나온 비율이므로 P(B|A)=0.12/0.2=0.6이다. 향상도는 이 조건부확률을 B의 기준확률과 비교해 0.6/0.4=1.5가 된다. 즉 A가 있을 때 B가 나타날 비율이 전체 기준의 1.5배다.</p></details></li>
           <li data-subject="3"><p>k-means 전 변수 척도를 점검하는 이유는?</p><ol type="A"><li>큰 단위 변수가 유클리드 거리와 군집 중심 갱신을 지배할 수 있다.</li><li>표준화는 모든 변수의 분산을 같게 만들어 군집 중심의 위치를 바꾸지 않는다.</li><li>군집 수 k를 늘리면 변수 단위 차이로 생긴 거리 지배도 함께 줄어든다.</li><li>군집 결과를 해석할 때만 원 단위를 확인하면 거리 계산에는 영향이 없다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> k-means는 유클리드 거리의 제곱합을 줄이므로 단위가 큰 변수가 중심과 군집을 좌우할 수 있다. C는 k 선택과 스케일 문제를 혼동한 것으로, k를 바꿔도 단위가 거리 계산을 지배하는 문제는 남는다.</p></details></li>
-          <li data-subject="3"><p>정규성 가정이 어려운 같은 대상의 처치 전후 값을 비교할 대표 비모수 검정은?</p><ol type="A"><li>Mann–Whitney U</li><li>Kruskal–Wallis</li><li>Wilcoxon 부호순위</li><li>카이제곱 독립성</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 대응된 두 표본의 차이를 순위로 검정한다. Mann–Whitney U는 독립 두 집단에 쓴다.</p></details></li>
+          <li data-subject="3"><p>정규성 가정이 어려운 같은 대상의 처치 전후 값을 비교할 대표 비모수 검정은?</p><ol type="A"><li>Mann–Whitney U</li><li>Kruskal–Wallis</li><li>Wilcoxon 부호순위</li><li>카이제곱 독립성</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 같은 대상의 전후 값은 독립 표본이 아니라 서로 짝지은 관측이다. Wilcoxon 부호순위 검정은 각 짝의 차이에 부호와 순위를 매겨 중심 위치의 변화를 본다. Mann–Whitney U와 Kruskal–Wallis는 독립 집단, 카이제곱 독립성 검정은 범주형 변수의 연관에 쓴다.</p></details></li>
           <li data-subject="3"><p>DBSCAN의 장점으로 가장 적절한 것은?</p><ol type="A"><li>군집 수 k를 먼저 정한 뒤 중심을 반복 갱신한다.</li><li>레이블이 있는 학습 자료로 범주 경계를 추정한다.</li><li>군집마다 서로 다른 밀도 기준을 자동으로 최적화한다.</li><li>임의 모양 군집과 잡음점을 찾을 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> DBSCAN은 밀도 기반이라 임의 모양 군집과 잡음을 다룰 수 있다. A는 k-means 방식이며, 밀도가 크게 다른 군집에는 DBSCAN도 어려울 수 있다.</p></details></li>
           <li data-subject="3"><p>PCA에 대한 설명으로 옳은 것은?</p><ol type="A"><li>목표 레이블을 이용해 집단 사이 분리를 가장 크게 하는 축을 찾는다.</li><li>분류 레이블이 있을 때만 원변수를 더 적은 축으로 바꿀 수 있다.</li><li>분산이 큰 직교 방향으로 선형 투영한다.</li><li>주성분 축은 범주형 목표의 예측확률을 직접 나타낸다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> PCA는 레이블 없이 자료의 분산이 큰 직교 방향을 찾는 비지도 차원축소다. A는 레이블을 이용해 집단 분리를 키우는 선형판별분석(LDA)의 목적에 가깝다.</p></details></li>
-          <li data-subject="3"><p>관측변수들의 상관을 소수의 잠재요인으로 설명하려는 기법은?</p><ol type="A"><li>다변량분산분석</li><li>선형판별분석</li><li>주성분분석만</li><li>요인분석</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 요인분석은 공통 잠재요인으로 관측변수의 상관 구조를 설명한다.</p></details></li>
+          <li data-subject="3"><p>관측변수들의 상관을 소수의 잠재요인으로 설명하려는 기법은?</p><ol type="A"><li>다변량분산분석</li><li>선형판별분석</li><li>주성분분석만</li><li>요인분석</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 요인분석은 관측변수의 공통된 변동이 소수의 잠재요인에서 나온다고 보고 상관 구조를 설명한다. 주성분분석은 전체 분산을 잘 보존하는 선형결합을 찾지만 잠재요인 모형을 전제로 하지 않는다. 선형판별분석은 레이블 분리, 다변량분산분석은 여러 결과변수의 집단 평균 차이가 목적이다.</p></details></li>
           <li data-subject="3"><p>배깅과 부스팅 비교로 옳은 것은?</p><ol type="A"><li>배깅은 앞선 학습기의 오류가 큰 사례에 다음 학습기의 가중치를 집중한다.</li><li>부스팅은 복원추출한 표본으로 독립 학습기를 병렬 학습해 평균낸다.</li><li>배깅은 병렬 평균·투표로 분산을 줄이고 부스팅은 순차적으로 오류를 보완한다.</li><li>배깅과 부스팅은 같은 표본 가중치와 학습 순서를 사용한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 배깅은 부트스트랩 표본의 학습기를 독립적으로 만들어 평균·투표하는 방식이고, 부스팅은 앞선 오류에 더 주목하며 순차 학습한다. A와 B는 두 방식의 표본·학습 순서를 뒤바꿨다.</p></details></li>
-          <li data-subject="3"><p>베이지안 분석에서 사후분포에 비례하는 것은?</p><ol type="A"><li>우도 × 사전분포</li><li>우도 + 유의수준</li><li>사전분포 ÷ 표본크기</li><li>p값 × 신뢰수준</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 사후분포는 우도와 사전분포의 곱을 증거확률로 정규화한 결과다.</p></details></li>
+          <li data-subject="3"><p>베이지안 분석에서 사후분포에 비례하는 것은?</p><ol type="A"><li>우도 × 사전분포</li><li>우도 + 유의수준</li><li>사전분포 ÷ 표본크기</li><li>p값 × 신뢰수준</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 베이즈 정리에 따르면 사후분포는 관측 자료의 우도와 자료를 보기 전의 사전분포를 곱한 값에 비례한다. 이 곱을 모든 가능한 모수값에 대해 합이나 적분이 1이 되도록 증거확률로 정규화한다. 유의수준·p값·신뢰수준은 이 곱에 더하거나 곱하는 항이 아니다.</p></details></li>
           <li data-subject="3"><p>추세 때문에 평균이 시간에 따라 변하는 시계열을 정상화하기 위해 먼저 고려할 수 있는 것은?</p><ol type="A"><li>이동평균으로 추세선을 매끈하게 그린 뒤 원자료를 그대로 쓴다.</li><li>값의 분산이 커질 때 쓰는 로그변환만 적용한다.</li><li>계절 주기만큼 떨어진 값을 빼는 계절차분을 적용한다.</li><li>인접 시점의 차이를 쓰는 일반 차분을 적용한다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 추세로 평균이 변하면 일반 차분이 수준 변화와 추세를 완화하는 첫 후보가 된다. 계절성이 원인이라면 C의 계절차분을 검토하고, 로그변환은 주로 분산 안정화에 쓴다.</p></details></li>
         </ol>
       </div>
@@ -135,24 +172,24 @@
         <h3 id="s4">4과목 · 빅데이터 결과해석</h3>
         <ol class="quiz-list" start="61">
           <li data-subject="4"><p>TP=30, FP=10일 때 정밀도는?</p><ol type="A"><li>0.75</li><li>0.25</li><li>0.50</li><li>1.00</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 정밀도는 양성으로 예측한 사례 중 실제 양성의 비율이므로 TP/(TP+FP)=30/40=0.75다. B는 양성 예측 중 오탐 비율을 계산한 값이다.</p></details></li>
-          <li data-subject="4"><p>TP=30, FN=20일 때 재현율은?</p><ol type="A"><li>0.40</li><li>0.60</li><li>0.67</li><li>0.75</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> TP/(TP+FN)=30/50=0.6이다.</p></details></li>
-          <li data-subject="4"><p>TN=80, FP=20일 때 특이도는?</p><ol type="A"><li>0.20</li><li>0.50</li><li>0.80</li><li>1.25</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> TN/(TN+FP)=80/100=0.8이다.</p></details></li>
+          <li data-subject="4"><p>TP=30, FN=20일 때 재현율은?</p><ol type="A"><li>0.40</li><li>0.60</li><li>0.67</li><li>0.75</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 재현율의 기준집단은 실제 양성이다. 실제 양성 TP+FN=30+20=50건 중 찾아낸 양성 TP가 30건이므로 재현율은 30/50=0.6이다. 0.4는 실제 양성 중 놓친 비율 FN/(TP+FN)이다.</p></details></li>
+          <li data-subject="4"><p>TN=80, FP=20일 때 특이도는?</p><ol type="A"><li>0.20</li><li>0.50</li><li>0.80</li><li>1.25</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 특이도의 기준집단은 실제 음성이다. 실제 음성 TN+FP=80+20=100건 중 음성으로 맞힌 TN이 80건이므로 특이도는 80/100=0.8이다. 0.2는 실제 음성을 양성으로 잘못 분류한 거짓 양성률이다.</p></details></li>
           <li data-subject="4"><p>최종 분석모형을 선택할 때 가장 타당한 판단은?</p><ol type="A"><li>훈련 정확도가 가장 높은 모형을 우선 채택한다.</li><li>검증 성능만 같으면 구현 복잡도는 고려하지 않는다.</li><li>최종 시험 자료에서 가장 좋은 설정을 반복 탐색한다.</li><li>검증 성능과 안정성·지연·해석·운영 제약을 함께 비교한다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 최종 모형은 일반화 성능뿐 아니라 활용 환경의 비용과 제약을 만족해야 한다. C처럼 시험 자료에 맞춰 반복 선택하면 최종 성능 추정이 낙관적으로 치우친다.</p></details></li>
           <li data-subject="4"><p>양성이 1%인 자료에서 모두 음성으로 예측한 모형의 문제는?</p><ol type="A"><li>정확도는 높아도 양성 재현율은 0이다.</li><li>음성 예측이 많으므로 양성 정밀도가 높다고 볼 수 있다.</li><li>양성 예측이 없으므로 ROC-AUC의 순위 정보도 충분하다고 볼 수 있다.</li><li>음성 분류 성능이 높으면 업무 목적도 충족한다고 판단할 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 양성을 한 건도 찾지 못하므로 재현율은 0이다. 불균형 자료에서는 높은 정확도만으로 양성 탐지 실패를 숨길 수 있다.</p></details></li>
-          <li data-subject="4"><p>ROC-AUC가 주로 나타내는 것은?</p><ol type="A"><li>한 임계값의 정확도만</li><li>임계값 전반의 양성·음성 순위 분리 능력</li><li>확률 보정만</li><li>업무 이익의 절댓값</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 실제 비용과 운영 임계값은 별도로 정한다.</p></details></li>
+          <li data-subject="4"><p>ROC-AUC가 주로 나타내는 것은?</p><ol type="A"><li>한 임계값의 정확도만</li><li>임계값 전반의 양성·음성 순위 분리 능력</li><li>확률 보정만</li><li>업무 이익의 절댓값</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> ROC 곡선은 임계값을 바꾸면서 거짓 양성률과 참 양성률을 비교하고, AUC는 그 곡선 아래 면적을 요약한다. 값은 양성 사례가 임의의 음성 사례보다 높은 점수를 받을 순위 능력으로도 해석할 수 있다. 한 임계값의 정확도, 확률 보정, 업무 비용은 별도로 평가한다.</p></details></li>
           <li data-subject="4"><p>양성이 매우 희소할 때 양성 예측 성능을 더 직접 살피기 좋은 곡선은?</p><ol type="A"><li>PR 곡선</li><li>ROC 곡선</li><li>학습·검증 손실 곡선</li><li>캘리브레이션 곡선</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> PR 곡선은 양성 예측의 정밀도와 재현율 사이의 교환을 보여준다. ROC도 순위 성능에는 유용하지만 희소 양성의 예측 품질은 PR에서 더 직접 보인다.</p></details></li>
           <li data-subject="4"><p>큰 오차를 더 강하게 벌하는 회귀 오차 지표는?</p><ol type="A"><li>평균절대오차(MAE)</li><li>평균절대백분율오차(MAPE)</li><li>중앙절대오차</li><li>평균제곱오차(MSE)</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> MSE는 오차를 제곱하므로 큰 오차의 영향이 더 커진다. MAE와 중앙절대오차는 절대값을 쓰며, MAPE는 실제값이 0에 가까울 때 특히 불안정할 수 있다.</p></details></li>
           <li data-subject="4"><p>시각화 목적과 표현의 연결로 옳은 것은?</p><ol type="A"><li>두 연속변수의 관계 — 상자그림, 시간에 따른 총량 변화 — 산점도</li><li>두 연속변수 관계 — 산점도, 지역별 연결 구조 — 네트워크</li><li>여러 집단의 분포 비교 — 누적 막대그래프, 시간 추세 — 상자그림</li><li>지역별 비율 비교 — 단계구분도, 개별 사례의 관계 — 원그래프</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 산점도는 두 연속변수 관계에, 네트워크는 연결 구조에 맞는다. A의 상자그림은 집단별 분포 비교에 더 적절하고, 시간 추세는 보통 순서를 잇는 꺾은선그래프로 읽는다.</p></details></li>
           <li data-subject="4"><p>교차검증과 최종 시험 자료의 사용으로 옳은 것은?</p><ol type="A"><li>교차검증과 독립 시험 자료의 점수를 합쳐 하이퍼파라미터를 선택한다.</li><li>교차검증에서 성능이 좋으면 독립 시험 자료는 생략해도 된다.</li><li>분할 전에 전체 자료로 결측 대치값과 표준화 평균을 적합한다.</li><li>교차검증으로 후보를 선택하고 독립 시험 자료는 마지막 평가에 쓴다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 교차검증은 모형·설정 선택에 쓰고, 독립 시험 자료는 마지막 일반화 평가에 남긴다. C는 시험 정보가 전처리를 통해 학습에 들어가는 누수다.</p></details></li>
           <li data-subject="4"><p>학습 성능은 매우 높고 검증 성능은 낮다. 우선 의심할 것은?</p><ol type="A"><li>과소적합</li><li>데이터가 적어 검증 성능의 불확실성만 커진 상태</li><li>과적합</li><li>훈련·검증 자료의 목표변수 정의가 다를 가능성</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 학습 자료의 잡음까지 맞춰 일반화하지 못했을 가능성이 크다. D도 점검할 원인이지만, 이 전형적인 성능 격차의 첫 가설은 과적합이다.</p></details></li>
           <li data-subject="4"><p>이진분류 임계값을 낮추면 일반적으로?</p><ol type="A"><li>양성 예측이 줄어 재현율이 낮아진다.</li><li>양성 예측이 늘어 재현율이 높아질 수 있고 FP도 늘 수 있다.</li><li>학습 때 추정한 모형 계수가 새 임계값에 맞춰 다시 적합된다.</li><li>같은 예측 점수의 ROC-AUC가 임계값 변경만으로 높아진다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> 임계값을 낮추면 양성 예측이 늘어 재현율이 높아질 수 있고 FP도 늘 수 있다. ROC-AUC는 임계값 하나가 아니라 점수의 순위 분리를 보므로 이 변경만으로 달라지지 않는다.</p></details></li>
-          <li data-subject="4"><p>인구가 크게 다른 지역의 사고 위험을 단계구분도로 비교할 때 가장 적절한 값은?</p><ol type="A"><li>인구당 사고율</li><li>지역별 사고 원건수</li><li>지역 면적당 사고 건수</li><li>연령구조를 보정한 표준화 사고율</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 인구 규모 차이만 주어진 경우에는 인구분모 사고율이 직접 비교 기준이다. D는 연령구조처럼 추가 구성 차이를 보정할 때, C는 면적당 밀도를 묻는 경우에 알맞다.</p></details></li>
+          <li data-subject="4"><p>인구가 크게 다른 지역의 사고 위험을 단계구분도로 비교할 때 가장 적절한 값은?</p><ol type="A"><li>인구 10만 명당 사고 건수</li><li>지역별 사고 원건수</li><li>지역 면적당 사고 건수</li><li>연령구조를 보정한 표준화 사고율</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 인구 규모 차이만 주어졌다면 지역별 사고 건수를 인구로 나눈 뒤 100,000을 곱한 인구 10만 명당 사고 건수로 비교한다. D는 연령구조처럼 추가 구성 차이를 보정할 때, C는 면적당 발생 밀도를 비교할 때 알맞다.</p></details></li>
           <li data-subject="4"><p>실루엣 계수가 큰 양수일 때 일반적 해석은?</p><ol type="A"><li>자기 군집보다 이웃 군집과의 평균 거리가 더 짧다.</li><li>군집 안의 거리가 군집 사이 거리보다 비슷해 경계가 겹친다.</li><li>음수 계수가 클수록 군집 안 응집과 군집 간 분리가 좋다.</li><li>군집 내 응집과 군집 간 분리가 비교적 좋다.</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 큰 양수는 같은 군집 안에서는 가깝고 이웃 군집과는 멀다는 뜻이다. A와 C는 음수에 가까운, 잘못 배정됐을 수 있는 사례의 해석을 뒤집었다.</p></details></li>
-          <li data-subject="4"><p>관측자료 회귀계수가 크다는 사실만으로 내릴 수 없는 결론은?</p><ol type="A"><li>모형 안에서 조건부 연관이 있다.</li><li>변수 단위가 해석에 영향을 준다.</li><li>그 변수를 개입하면 결과가 같은 만큼 변한다.</li><li>공선성이 계수에 영향을 줄 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 인과효과에는 교란 등을 통제하는 별도 설계가 필요하다.</p></details></li>
+          <li data-subject="4"><p>관측자료 회귀계수가 크다는 사실만으로 내릴 수 없는 결론은?</p><ol type="A"><li>모형 안에서 조건부 연관이 있다.</li><li>변수 단위가 해석에 영향을 준다.</li><li>그 변수를 개입하면 결과가 같은 만큼 변한다.</li><li>공선성이 계수에 영향을 줄 수 있다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 관측자료의 회귀계수는 모형에 포함된 다른 변수를 고정했을 때의 조건부 연관을 나타낸다. 변수 단위와 공선성에 따라 크기가 달라질 수 있고, 측정하지 않은 교란이나 역인과도 남을 수 있다. 변수를 실제로 바꿨을 때의 인과효과를 말하려면 개입·준실험 등 별도 식별 설계가 필요하다.</p></details></li>
           <li data-subject="4"><p>분석모형 전개를 위한 활용 시나리오의 핵심 항목으로 가장 가까운 것은?</p><ol type="A"><li>대상·입력 시점·임계값·후속 행동·예외와 롤백 절차</li><li>선정한 평가 지표와 목표 점수의 기록</li><li>사용한 알고리즘·특징 목록의 문서화</li><li>성능 하락 시 재학습을 검토하는 운영 규칙</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 활용 시나리오는 예측을 누가 언제 어떤 행동에 쓸지와 실패 시 대체 절차까지 정한다. B~D도 운영 문서에 필요하지만 행동 연결과 예외 처리를 대신하지 못한다.</p></details></li>
           <li data-subject="4"><p>PDP와 ICE의 차이로 옳은 것은?</p><ol type="A"><li>PDP는 사례별 반응선을 그리고 ICE는 그 선을 평균낸다.</li><li>PDP는 개별 반응을 평균내고 ICE는 사례별 반응을 보인다.</li><li>PDP의 평균 반응선은 해당 변수를 개입해 바꿨을 때의 인과효과다.</li><li>ICE의 사례별 선은 다른 변수와의 상관이나 비현실적인 조합 영향을 받지 않는다.</li></ol><details><summary>정답과 해설</summary><p><strong>B.</strong> PDP는 개별 예측 반응을 평균낸 전역 그림이고 ICE는 사례별 반응선을 보인다. A는 둘의 평균·개별 역할을 뒤집었으며, C와 D는 관찰 자료의 모형 해석을 인과효과로 과장한 선택지다.</p></details></li>
           <li data-subject="4"><p>운영 성능 저하 원인이 업무 정의와 입력 가용성 변화로 확인됐다. 적절한 리모델링은?</p><ol type="A"><li>문제 정의·변수·모형·임계값·활용 정책을 함께 재검토한다.</li><li>같은 특징으로 최신 자료만 추가해 재학습한다.</li><li>기존 시험 자료의 점수와 현재 점수만 비교한다.</li><li>입력 분포 경보의 임계값만 높인다.</li></ol><details><summary>정답과 해설</summary><p><strong>A.</strong> 원인이 업무 정의와 입력 가용성의 변화라면 단순 재학습만으로는 부족할 수 있다. 문제 정의·변수·모형·임계값·활용 정책을 함께 다시 검증한다.</p></details></li>
-          <li data-subject="4"><p>입력 변수 분포 P(X)는 비슷하지만 같은 X에서 결과 Y의 관계가 바뀌었다. 이는?</p><ol type="A"><li>데이터 드리프트만</li><li>정규화</li><li>결측 완전 무작위</li><li>개념 드리프트</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> P(Y|X)의 변화다.</p></details></li>
+          <li data-subject="4"><p>입력 변수 분포 P(X)는 비슷하지만 같은 X에서 결과 Y의 관계가 바뀌었다. 이는?</p><ol type="A"><li>데이터 드리프트만</li><li>정규화</li><li>결측 완전 무작위</li><li>개념 드리프트</li></ol><details><summary>정답과 해설</summary><p><strong>D.</strong> 개념 드리프트는 같은 입력 X에 대한 결과 Y의 조건부 분포 P(Y|X)가 달라지는 현상이다. 입력 분포 P(X) 자체가 변하는 데이터 드리프트와 구분해야 한다. 정규화는 값의 척도를 바꾸는 전처리이고, 완전 무작위 결측은 결측 발생 메커니즘이다.</p></details></li>
           <li data-subject="4"><p>운영 모형의 최종 가치 평가로 가장 적절한 것은?</p><ol type="A"><li>독립 시험 자료의 정확도와 AUC만 기준선과 비교한다.</li><li>업무 KPI가 개선됐으면 적용 비용과 오류가 특정 집단에 미친 영향은 따로 보지 않는다.</li><li>기준선 대비 순편익·적용률·집단별 성능·드리프트와 업무 KPI를 함께 본다.</li><li>공정성·드리프트 경보가 안정적이면 실제 행동 변화와 순편익은 나중에 확인한다.</li></ol><details><summary>정답과 해설</summary><p><strong>C.</strong> 최종 가치는 오프라인 지표를 실제 행동·비용·안전 제약과 연결해 본다. A는 일반화 성능만, B와 D는 각각 공정성·드리프트 또는 업무 효과의 일부만 보는 불완전한 판단이다.</p></details></li>
         </ol>
       </div>
@@ -169,22 +206,17 @@
       </details>
       <h3>오답 분류</h3>
       <ul>
-        <li><strong>정의 혼동:</strong> A와 B를 가르는 조건을 한 문장으로 쓴다.</li>
+        <li><strong>정의 혼동:</strong> 내가 고른 개념과 정답 개념을 적고, 적용 조건이 달라지는 사례를 하나씩 붙인다.</li>
         <li><strong>계산 오류:</strong> 공식 이름이 아니라 분모와 각 기호의 의미부터 다시 쓴다.</li>
         <li><strong>조건 누락:</strong> 정답을 가르는 전제와 적용 범위를 한 문장으로 다시 쓴다.</li>
         <li><strong>근거 없는 정답:</strong> 맞았어도 설명하지 못하면 관련 단원 회상 질문으로 돌아간다.</li>
       </ul>
     </section>
 
-    <aside class="callout" aria-label="문항 제작 원칙">
-      <h2>문항 제작 원칙</h2>
-      <p>이 80문항은 교재의 개념을 새로운 사례로 바꿔 만든 자체 연습문제다. 유료 교재·강의·비공개 자료나 복원 기출문항을 옮기지 않았으며, 실제 시험 문항·난도·배점을 재현한 자료가 아니다.</p>
-    </aside>
-
     <nav class="bottom-nav" aria-label="교재 이동"><a href="quick-review.html">← 직전요약</a><a href="../index.html">학습 홈 →</a></nav>
   </main>
 
-  <footer><div class="page narrow"><p>빅데이터분석기사 · 자체 제작 80문항 모의고사</p></div></footer>
+  <footer><div class="page narrow"><p>빅데이터분석기사 · 80문항 모의고사</p></div></footer>
   <script src="../study.js" defer></script>
 </body>
 </html>

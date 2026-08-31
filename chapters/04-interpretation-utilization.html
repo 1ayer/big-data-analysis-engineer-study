@@ -33,10 +33,10 @@
       <p class="eyebrow">공식 범위 · 분석결과 해석 및 활용</p>
       <h2 id="scope-title">해석·시각화·업무 가치·운영 적용</h2>
       <p>모형과 변수의 해석, 결과 시각화, 비즈니스 기여도, 적용 계획, 운영 모니터링과 위험 관리를 다룬다.</p>
-      <h3>이 단원을 마치면</h3>
+      <h3>학습 목표</h3>
       <ul class="check-list">
         <li>전역·지역 해석과 모형 고유·모형 불문 해석을 구분한다.</li>
-        <li>계수·변수 중요도·부분의존그림(PDP)·개별조건부기대(ICE)를 한계와 함께 읽는다.</li>
+        <li>계수·변수 중요도·부분의존그림·개별조건부기대 곡선을 한계와 함께 읽는다.</li>
         <li>수용자와 질문에 맞는 그래프·보고 구조를 고른다.</li>
         <li>비교·관계·공간 시각화와 인포그래픽의 목적과 왜곡 위험을 구분한다.</li>
         <li>예측 점수를 업무 효용·비용·<a href="01-analysis-planning.html#problem">핵심성과지표(key performance indicator, KPI)</a>와 연결한다.</li>
@@ -45,13 +45,13 @@
     </section>
 
     <section aria-labelledby="precheck-title">
-      <p class="eyebrow">4분 · 사전 점검</p><h2 id="precheck-title">설명과 증명을 구분하기</h2>
+      <p class="eyebrow">4분 · 사전 점검</p><h2 id="precheck-title">예측 설명·인과·업무 가치의 경계</h2>
       <ol class="questions">
         <li>변수 중요도가 높으면 그 변수가 결과의 원인인가?</li>
-        <li>로지스틱 회귀계수 β를 지수화한 값은 무엇을 뜻하는가?</li>
-        <li>부분의존그림(PDP)과 ICE의 차이는?</li>
+        <li>로지스틱 회귀계수를 지수화한 값은 무엇을 뜻하는가?</li>
+        <li>부분의존그림과 개별조건부기대 곡선의 차이는?</li>
         <li>오프라인 정확도가 좋아도 실제 이익이 나지 않을 수 있는 이유는?</li>
-        <li>입력 분포가 그대로여도 P(Y|X)가 바뀌면 어떤 변화인가?</li>
+        <li>입력 분포가 그대로여도 입력과 결과의 조건부 관계가 바뀌면 어떤 변화인가?</li>
       </ol>
     </section>
 
@@ -60,21 +60,22 @@
       <ol class="concept-map">
         <li><strong>전역</strong><span>모형 전체의 평균적 행동</span></li>
         <li><strong>지역</strong><span>특정 예측 한 건의 근거</span></li>
-        <li><strong>고유</strong><span>계수·나무 분할 등 내부 구조</span></li>
-        <li><strong>불문</strong><span>예측 입출력으로 설명</span></li>
-        <li><strong>기술</strong><span>모형이 의존한 연관·패턴</span></li>
+        <li><strong>모형 고유</strong><span>계수·나무 분할 등 내부 구조</span></li>
+        <li><strong>모형 불문</strong><span>예측 입출력으로 설명</span></li>
+        <li><strong>기술(記述)</strong><span>모형이 의존한 연관·패턴</span></li>
         <li><strong>인과</strong><span>개입 시 결과 변화, 별도 설계</span></li>
       </ol>
       <p>해석 가능성은 한 가지 숫자가 아니다. 분석가는 전체 경향을, 심사자는 한 건의 판단 근거를, 운영자는 실패 조건과 대응법을 원할 수 있다. 설명 대상과 의사결정에 맞춰 전역·지역 수준을 정한다.</p>
 
       <article class="concept">
         <h3>1. 회귀계수는 척도와 기준범주를 확인한다</h3>
+        <p>표에서 X는 입력 특징, Y는 목표변수, β는 회귀계수다. <span class="nowrap">exp(β)=e<sup>β</sup></span>는 자연상수 e를 밑으로 β를 지수화한 값이다.</p>
         <div class="table-wrap" tabindex="0" aria-label="회귀 계수 해석 비교">
           <table>
             <thead><tr><th scope="col">모형</th><th scope="col">계수 β의 조건부 해석</th><th scope="col">주의</th></tr></thead>
             <tbody>
               <tr><th scope="row">선형회귀</th><td>다른 변수가 같을 때 X가 1 증가하면 예측 Y가 β만큼 변함</td><td>단위·상호작용·비선형성 확인</td></tr>
-              <tr><th scope="row">로지스틱</th><td>X가 1 증가하면 로그오즈가 β, 오즈가 exp(β)배</td><td>확률이 β만큼 증가한다는 뜻 아님</td></tr>
+              <tr><th scope="row">로지스틱</th><td>X가 1 증가하면 로그 오즈가 β, 오즈가 exp(β)배</td><td>확률이 β만큼 증가한다는 뜻 아님</td></tr>
               <tr><th scope="row">더미변수</th><td>기준범주 대비 해당 범주의 예측 차이</td><td>기준범주와 다른 변수 조건 명시</td></tr>
               <tr><th scope="row">표준화 계수</th><td>표준편차 단위 변화의 상대 크기</td><td>인과·중요도 순위를 자동 보장하지 않음</td></tr>
             </tbody>
@@ -85,6 +86,11 @@
 
       <article class="concept">
         <h3>2. 변수 중요도는 “무엇에 대한 중요도인지” 묻는다</h3>
+        <p>
+          <strong>부분의존그림(partial dependence plot, PDP)</strong>은 한 특징값별 예측을 다른 특징과 사례에
+          대해 평균해 전역 반응을 보인다. <strong>개별조건부기대(individual conditional expectation, ICE)</strong> 곡선은
+          같은 특징을 바꿨을 때 각 사례의 예측이 어떻게 움직이는지 개별 선으로 나타낸다.
+        </p>
         <div class="table-wrap" tabindex="0" aria-label="변수 중요도와 해석 도구">
           <table>
             <thead><tr><th scope="col">도구</th><th scope="col">묻는 질문</th><th scope="col">대표 한계</th></tr></thead>
@@ -98,18 +104,18 @@
           </table>
         </div>
         <p>순열 중요도는 기준 점수를 계산한 뒤 한 열을 섞어 점수 하락을 본다. 검증·시험 성능이 충분한 모형에서 독립 평가 자료로 계산해야 “새 자료에서 모형이 의존하는 정도”에 가깝다. 강하게 상관된 두 변수는 하나를 섞어도 다른 하나가 정보를 대신해 둘 다 낮아 보일 수 있다.</p>
-        <p><strong>부분의존그림(partial dependence plot, PDP)</strong>은 한 특징값별 예측을 다른 특징들에 대해 평균해 전역 평균 반응을 보인다. <strong>개별조건부기대(individual conditional expectation, ICE)</strong>는 같은 조작을 개별 사례 선으로 보여 이질성과 상호작용을 드러낸다. 평균선만 보면 서로 반대인 하위집단 효과가 상쇄될 수 있다.</p>
+        <p>PDP 평균선만 보면 서로 반대 방향으로 움직이는 하위집단의 반응이 상쇄될 수 있다. ICE 곡선은 이런 이질성을 보여 주지만, 두 방법 모두 실제 자료에 거의 없는 특징 조합을 만들 수 있으므로 관측 범위와 상관 구조를 함께 확인한다.</p>
         <figure class="learning-figure concept-figure">
           <svg viewBox="0 0 640 250" role="img" aria-labelledby="pdp-title pdp-desc"><title id="pdp-title">PDP 평균선과 ICE 개별선의 차이</title><desc id="pdp-desc">왼쪽은 월 이용량에 따라 평균 이탈확률이 낮아지는 PDP다. 오른쪽 ICE에서는 두 고객 집단의 선이 서로 다른 방향으로 움직여 평균선이 개인별 반응을 숨길 수 있음을 보인다.</desc><text x="120" y="25">PDP: 평균 예측 반응</text><line x1="55" y1="200" x2="290" y2="200" stroke="currentColor"/><line x1="55" y1="200" x2="55" y2="45" stroke="currentColor"/><path d="M65 70 C140 100 205 145 280 175" fill="none" stroke="#176b87" stroke-width="5"/><text x="95" y="225">월 이용량</text><text x="405" y="25">ICE: 고객별 반응</text><line x1="365" y1="200" x2="600" y2="200" stroke="currentColor"/><line x1="365" y1="200" x2="365" y2="45" stroke="currentColor"/><path d="M375 70 L590 175" fill="none" stroke="#b05a3c" stroke-width="4"/><path d="M375 165 L590 75" fill="none" stroke="#6c7a30" stroke-width="4"/><path d="M375 117 L590 125" fill="none" stroke="#176b87" stroke-width="5" stroke-dasharray="7 5"/><text x="445" y="225">월 이용량</text></svg>
           <figcaption>평균 PDP가 평평하거나 완만해도 고객별 ICE 선은 다를 수 있다. 상관된 변수 조합을 인위적으로 만들 수 있으므로 관측 범위와 분포를 함께 확인한다.</figcaption>
         </figure>
-        <aside class="callout compact"><strong>해석 범위 · 중요도는 인과가 아니다:</strong> 변수 중요도는 원인을 밝혀 주는 지문이 아니라 모형이 자주 참고한 메모에 가깝다. 그 변수를 없앴을 때 성능이 떨어져도 현실의 원인이라고 말하려면 별도 증거가 필요하다.</aside>
+        <aside class="callout compact"><strong>변수 중요도의 해석 범위:</strong> 중요도는 선택한 자료와 계산 방식에서 모형이 그 변수에 얼마나 의존하는지를 나타낸다. 변수를 현실에서 바꿨을 때 결과가 얼마나 달라지는지는 측정하지 않으므로 원인효과를 주장하려면 별도의 인과 증거가 필요하다.</aside>
       </article>
 
       <article class="concept">
         <h3>3. 설명의 신뢰성도 검증한다</h3>
         <ul>
-          <li>seed·표본·폴드를 바꿔도 중요도 순위와 방향이 안정적인가?</li>
+          <li>난수 시드(seed)·표본·폴드를 바꿔도 중요도 순위와 방향이 안정적인가?</li>
           <li>전역 설명과 대표 개별 사례 설명이 모순되지 않는가?</li>
           <li>관측 범위를 벗어난 값에서 설명을 외삽하지 않았는가?</li>
           <li>상관 특징, 대리변수, 데이터 누수에 의해 생긴 설명은 아닌가?</li>
@@ -120,7 +126,7 @@
     </section>
 
     <section id="communicate" aria-labelledby="communicate-title">
-      <p class="eyebrow">근거를 보이게 전달하기</p><h2 id="communicate-title">한 그래프에 한 질문을 담는다</h2>
+      <p class="eyebrow">근거를 보이게 전달하기</p><h2 id="communicate-title">분석 질문에 맞는 그래프를 고른다</h2>
       <div class="table-wrap" tabindex="0" aria-label="분석 질문별 표현 방법">
         <table>
           <thead><tr><th scope="col">질문</th><th scope="col">대표 표현</th><th scope="col">함께 적을 것</th></tr></thead>
@@ -151,9 +157,9 @@
       </article>
 
       <article class="concept">
-        <h3>2. 인포그래픽은 장식이 아니라 근거를 압축한 이야기다</h3>
+        <h3>2. 인포그래픽에는 결론과 검증 정보를 함께 담는다</h3>
         <p>인포그래픽은 핵심 메시지, 수치·그래프, 짧은 설명을 한 흐름으로 묶는다. 독자가 먼저 알아야 할 결론을 시각적 위계로 안내하되, 출처·기준일·단위·분모와 중요한 한계를 남겨야 한다. 픽토그램의 면적을 값처럼 키우거나 3차원 장식으로 차이를 부풀리면 기억에는 남아도 정확한 비교는 어려워진다.</p>
-        <ul><li><strong>한 문장:</strong> 독자가 무엇을 알아야 하는가?</li><li><strong>한 근거:</strong> 어떤 수치·비교가 그 문장을 지지하는가?</li><li><strong>한 행동:</strong> 그래서 무엇을 확인하거나 해야 하는가?</li><li><strong>검증 단서:</strong> 출처·기간·단위·분모·한계가 있는가?</li></ul>
+        <ul><li><strong>결론:</strong> 분석 질문에 대한 답과 비교 기준</li><li><strong>근거:</strong> 결론을 지지하는 수치·그림과 불확실성</li><li><strong>권고:</strong> 담당자·대상·시점·중단 조건이 있는 다음 행동</li><li><strong>검증 정보:</strong> 출처·기간·단위·분모와 해석 한계</li></ul>
       </article>
       <p>보고는 결론부터 쓰되 근거와 한계를 숨기지 않는다. <strong>질문 → 핵심 결론 → 근거 지표·그림 → 권고 행동 → 가정·한계 → 재현 정보</strong> 순서가 실무 의사결정에 유용하다. 기술 부록에는 데이터 기준시점, 표본, 변수 정의, 전처리, 분할, 모형·버전, 지표와 불확실성을 남긴다.</p>
       <aside class="warning">
@@ -170,7 +176,7 @@
         <svg viewBox="0 0 640 230" role="img" aria-labelledby="chart-title chart-desc"><title id="chart-title">좋은 막대그래프와 오해를 부르는 축 절단 비교</title><desc id="chart-desc">왼쪽은 0에서 시작해 A 100과 B 101의 작은 차이를 정직하게 보여 준다. 오른쪽은 99에서 시작해 같은 차이를 지나치게 크게 보이게 한다.</desc><text x="105" y="25">좋은 비교: 0 기준</text><line x1="55" y1="195" x2="280" y2="195" stroke="currentColor"/><rect x="100" y="95" width="45" height="100" fill="#176b87"/><rect x="180" y="94" width="45" height="101" fill="#b05a3c"/><text x="102" y="215">A 100</text><text x="182" y="215">B 101</text><text x="390" y="25">오해 위험: 99부터</text><line x1="365" y1="195" x2="595" y2="195" stroke="currentColor"/><rect x="410" y="145" width="45" height="50" fill="#176b87"/><rect x="490" y="95" width="45" height="100" fill="#b05a3c"/><text x="408" y="215">A 100</text><text x="488" y="215">B 101</text><text x="365" y="145">99</text></svg>
         <figcaption>막대 길이는 양을 뜻하므로 0 기준이 원칙이다. 축을 자를 수 있는 선그래프도 범위와 이유를 밝혀야 하며, 단위·기간·분모·표본 수를 함께 적는다.</figcaption>
       </figure>
-      <p>색 외에 모양·레이블·패턴을 함께 쓰고, 대체 텍스트나 표로 핵심 값을 제공한다. 모바일에서는 긴 표를 가로 스크롤 영역에 두고 제목·축·단위를 화면 확대 없이 읽을 수 있게 한다.</p>
+      <p>색 외에 모양·레이블·패턴을 함께 쓰고, 대체 텍스트나 표로 핵심 값을 제공한다. 작은 화면에서도 제목·축·단위·핵심 값을 확대 없이 읽을 수 있어야 하며, 화면 밖으로 이어지는 표에는 모든 열에 접근할 수 있는 탐색 방법과 행·열 제목을 제공한다.</p>
     </section>
 
     <section id="value" aria-labelledby="value-title">
@@ -178,9 +184,19 @@
 
       <article class="concept">
         <h3>1. <a href="04-evaluation-improvement.html#classification">혼동행렬(confusion matrix)</a>에 비용·편익을 곱한다</h3>
-        <div class="formula">순가치 = 결과가치(TP·v<sub>TP</sub> + TN·v<sub>TN</sub> + FP·v<sub>FP</sub> + FN·v<sub>FN</sub>) − 운영비</div>
-        <p>같은 <a href="04-evaluation-improvement.html#classification">ROC-AUC</a>라도 캠페인 비용, 고객당 이익, 후속처리 용량에 따라 최적 임계값이 달라진다. 예를 들어 TP=20, FP=10, FN=5이고 유지 성공 편익은 10만 원, 불필요한 연락비는 2만 원, 놓친 이탈 비용은 8만 원이면 결과가치는 20×10−10×2−5×8=140만 원이다. 캠페인 운영비가 20만 원이면 순가치는 140−20=120만 원이다. 현행 방식의 순가치가 80만 원이면 순증 편익은 120−80=40만 원, 투자수익률(ROI)은 40/20=200%다. 이 계산은 편익 추정, 연락 가능한 고객 수, 실제 행동이 가정대로 이어진다는 전제를 밝혀야 한다.</p>
-        <p>예측모형은 결과가 생길 가능성을, 처치효과·업리프트 분석은 행동했을 때 결과가 얼마나 달라지는지를 묻는다. 구매 가능성이 가장 높은 고객이 할인 때문에 추가 구매하는 고객과 같지는 않다.</p>
+        <p>
+          혼동행렬은 실제값과 예측값의 양성·음성 조합을 네 칸으로 나눈다. 참양성(true positive, TP)은 실제
+          양성을 맞힌 경우, 참음성(true negative, TN)은 실제 음성을 맞힌 경우다. 거짓양성(false positive, FP)은
+          실제 음성을 양성으로 잘못 경보하고, 거짓음성(false negative, FN)은 실제 양성을 놓친다.
+          <strong>수신자 조작 특성(receiver operating characteristic, ROC) 곡선 아래 면적(ROC-AUC)</strong>은 양성 사례가 음성 사례보다
+          높은 점수를 받을 순위 능력을 임계값 전반에서 요약한다. 혼동행렬은 선택한 임계값의 결과이고 ROC-AUC는
+          임계값을 정하기 전 점수 순위를 평가한다.
+        </p>
+        <p>참양성률(true positive rate, TPR)은 실제 양성 중 찾아낸 비율 <span class="nowrap">TP/(TP+FN)</span>이고, 거짓양성률(false positive rate, FPR)은 실제 음성 중 잘못 경보한 비율 <span class="nowrap">FP/(FP+TN)</span>이다.</p>
+        <p><var>v<sub>TP</sub></var>, <var>v<sub>TN</sub></var>, <var>v<sub>FP</sub></var>, <var>v<sub>FN</sub></var>은 각 결과 한 건의 가치이며 비용은 음수로 넣는다.</p>
+        <div class="formula">순가치 = TP·v<sub>TP</sub> + TN·v<sub>TN</sub> + FP·v<sub>FP</sub> + FN·v<sub>FN</sub> − 운영비</div>
+        <p>같은 ROC-AUC라도 캠페인 비용, 고객당 이익, 후속처리 용량에 따라 최적 임계값이 달라진다. 예를 들어 TP=20, FP=10, FN=5이고 참음성의 건당 가치 <var>v<sub>TN</sub></var>=0으로 둔다. 유지 성공 편익은 10만 원, 불필요한 연락비는 2만 원, 놓친 이탈 비용은 8만 원이므로 결과가치는 20×10−10×2−5×8=140만 원이다. TN 항은 건당 가치가 0이어서 계산에서 빠졌다. 캠페인 추가 비용이 20만 원이면 순가치는 120만 원이다. 현행 방식의 순가치가 80만 원이므로 순증 편익은 40만 원이다. <strong>투자수익률(return on investment, ROI)</strong>을 순증 편익/추가 투자비로 정의하면 40/20=200%다. 비용과 편익의 범위, 연락 가능한 고객 수, 실제 행동이 가정대로 이어진다는 전제를 함께 밝혀야 한다.</p>
+        <p>예측모형은 결과가 생길 가능성을 묻는다. 처치를 했을 때와 하지 않았을 때의 결과 차이인 증분효과를 추정하는 <strong>업리프트(uplift) 분석</strong>은 행동 때문에 결과가 얼마나 달라지는지를 묻는다. 할인 없이도 구매할 고객은 구매확률이 높더라도 좋은 할인 대상이 아닐 수 있다.</p>
       </article>
 
       <article class="concept">
@@ -190,10 +206,10 @@
           <li><strong>타당성</strong><span>대표 시험 자료에서 지표·하위집단·한계를 검증한다.</span></li>
           <li><strong>그림자</strong><span>업무에는 영향 없이 실제 입력에서 예측·지연·오류를 기록한다.</span></li>
           <li><strong>파일럿</strong><span>제한된 대상·기간에 사람 검토와 중단 조건을 두고 적용한다.</span></li>
-          <li><strong>효과 확인</strong><span>가능하면 A/B 등 적절한 비교로 실제 KPI 증분을 측정한다.</span></li>
+          <li><strong>효과 확인</strong><span>가능하면 대상을 처치군과 대조군에 무작위 배정하는 A/B 실험(A/B test)으로 실제 KPI 증분을 측정한다.</span></li>
           <li><strong>확대</strong><span>책임자·버전·롤백·모니터링·재학습 기준을 확정한다.</span></li>
         </ol>
-        <p>온라인 효과가 오프라인 지표보다 낮으면 구현 오류, 대상 모집단 차이, 지연시간, 사용자의 행동 변화, 모형 점수를 실제 행동으로 바꾸는 정책을 점검한다. 전개는 파일을 옮기는 일이 아니라 의사결정 시스템을 바꾸는 일이며, 시나리오에는 입력 가용성·임계값·담당자·대체 절차·중단·롤백·감시 기준이 들어가야 한다.</p>
+        <p>온라인 효과가 오프라인 지표보다 낮으면 구현 오류, 대상 모집단 차이, 지연시간, 사용자의 행동 변화, 모형 점수를 실제 행동으로 바꾸는 정책을 점검한다. 전개 시나리오에는 입력 가용성·임계값·담당자·대체 절차·중단·롤백·감시 기준을 적어야 한다.</p>
       </article>
 
       <article class="concept">
@@ -213,7 +229,8 @@
       <p class="eyebrow">운영 변화 감시하기</p><h2 id="monitor-title">환경이 바뀌면 검증도 계속된다</h2>
 
       <article class="concept">
-        <h3>1. 변화를 세 층으로 나눈다</h3>
+        <h3>1. 변화를 네 유형으로 나눈다</h3>
+        <p>아래 식에서 X는 모형 입력, Y는 예측하려는 결과다. P(X)는 입력 분포, P(Y)는 결과 비율, P(Y|X)는 같은 입력 조건에서 결과가 나타날 확률을 뜻한다.</p>
         <div class="table-wrap" tabindex="0" aria-label="데이터와 개념 변화 비교">
           <table>
             <thead><tr><th scope="col">변화</th><th scope="col">무엇이 바뀌나?</th><th scope="col">예</th></tr></thead>
@@ -236,9 +253,9 @@
             <tbody>
               <tr><th scope="row">데이터</th><td>스키마, 범위, 결측, 범주, 분포 변화</td><td>입력 차단·수정·원천 확인</td></tr>
               <tr><th scope="row">예측</th><td>점수·양성률·확신도·하위집단 차이</td><td>임계값·정책 점검</td></tr>
-              <tr><th scope="row">성능</th><td>정확도·재현율·<a href="04-evaluation-improvement.html#other-metrics">평균절대오차(MAE)</a>·보정</td><td>재검증·재학습·롤백</td></tr>
+              <tr><th scope="row">성능</th><td>정확도·재현율·<a href="04-evaluation-improvement.html#other-metrics">평균절대오차(mean absolute error, MAE)</a>·보정</td><td>재검증·재학습·롤백</td></tr>
               <tr><th scope="row">시스템</th><td>지연·처리량·오류·가용성·비용</td><td>용량·코드·의존성 수정</td></tr>
-              <tr><th scope="row">업무·위험</th><td>KPI, 이의제기, 사고, 사람 override</td><td>정책·교육·사용 범위 조정</td></tr>
+              <tr><th scope="row">업무·위험</th><td>KPI, 이의제기, 사고, 사람이 모형 결정을 변경한 비율(override)</td><td>정책·교육·사용 범위 조정</td></tr>
             </tbody>
           </table>
         </div>
@@ -255,20 +272,20 @@
         <p>전체 성능이 안정돼도 특정 성별·연령·지역·장비 유형에서 오류가 커질 수 있다. 법적 판단을 단정하지 않고, 정당한 업무 목적과 위험 맥락에서 집단별 표본 수·<a href="04-evaluation-improvement.html#classification">참양성률(TPR)·거짓양성률(FPR)</a>·정밀도·보정과 영향받는 사람의 피드백을 확인한다. 서로 다른 공정성 기준은 동시에 만족하지 못할 수 있어 목표와 절충관계(trade-off)를 기록한다.</p>
         <p>모형 결정이 다음 학습 데이터를 바꾸는 피드백 루프도 생긴다. 단속 대상만 더 조사하면 그 집단의 사건이 더 많이 관측돼 다음 모형도 같은 집단을 더 선택할 수 있다. 관측 과정과 정책 개입이 레이블에 미친 영향을 기록하고 탐색 표본·사람 검토를 둔다.</p>
         <aside class="warning">
-          <h3>운영 해석에서 넘지 말아야 할 선</h3>
+          <h3>운영 결과를 해석할 때의 조건</h3>
           <ul>
-            <li><strong>중요도 ≠ 인과:</strong> 예측 의존성과 개입 효과는 다르다.</li>
+            <li><strong>변수 중요도:</strong> 예측 의존성을 나타내며 개입 효과를 입증하지 않는다.</li>
             <li><strong>PDP 평균:</strong> 사례별 상반된 반응을 숨길 수 있어 ICE를 병행한다.</li>
-            <li><strong>드리프트 감지 ≠ 성능 하락 확정:</strong> 레이블 도착 뒤 실제 지표를 확인한다.</li>
-            <li><strong>재학습 ≠ 자동 개선:</strong> 새 데이터·레이블·평가·승인을 다시 검증한다.</li>
-            <li><strong>전체 평균 ≠ 모든 집단:</strong> 하위집단 성능과 표본 수를 함께 본다.</li>
+            <li><strong>드리프트 경보:</strong> 성능 하락을 확정하지 말고 레이블 도착 뒤 실제 지표를 확인한다.</li>
+            <li><strong>재학습 결과:</strong> 새 데이터·레이블·평가·승인을 다시 검증해야 개선 여부를 알 수 있다.</li>
+            <li><strong>전체 평균:</strong> 하위집단의 오류를 숨길 수 있으므로 집단별 성능과 표본 수를 함께 본다.</li>
           </ul>
         </aside>
       </article>
     </section>
 
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">9분 · 답을 보지 않고 떠올리기</p><h2 id="recall-title">해석과 운영의 경계를 말해 보기</h2>
+      <p class="eyebrow">9분 · 해석·운영 핵심 관계</p><h2 id="recall-title">설명 범위·업무 가치·감시 조건</h2>
       <div class="details-list">
         <details><summary>1. 전역 해석과 지역 해석의 차이는?</summary><p>전역은 모형 전체의 평균적 행동, 지역은 특정 사례의 한 예측 근거를 설명한다.</p></details>
         <details><summary>2. 선형회귀계수 β의 조건부 해석은?</summary><p>다른 변수가 같을 때 X가 1 증가하면 예측 Y가 β만큼 변한다.</p></details>
@@ -292,10 +309,10 @@
     </section>
 
     <section id="quiz" aria-labelledby="quiz-title">
-      <p class="eyebrow">18분 · 자체 제작 문제</p><h2 id="quiz-title">18문제로 해석 범위와 운영 판단 확인하기</h2>
+      <p class="eyebrow">18분 · 연습문제 · 기출 아님</p><h2 id="quiz-title">18문제로 해석 범위와 운영 판단 확인하기</h2>
       <ol class="quiz-list">
         <li><p>개별 고객 A의 대출 거절 예측에 어떤 변수가 기여했는지 묻는 해석은?</p><ol class="choices" type="A"><li>전체 표본에서 변수의 평균 효과를 보는 전역 해석</li><li>모형의 전체 정확도를 요약하는 성능 평가</li><li>동일한 특성을 가진 고객군의 평균을 보는 세그먼트 분석</li><li>한 사례의 예측 근거를 설명하는 지역 해석</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 고객 A 한 사례의 판단 근거를 묻기 때문에 지역 해석이다. A는 모형 전체의 평균 반응, B는 성능 측정, C는 집단 요약으로 대상 범위가 더 넓다.</p></details></li>
-        <li><p>로지스틱 회귀에서 β=ln(2)라면 X가 1 증가할 때?</p><ol class="choices" type="A"><li>확률이 2%p 증가한다.</li><li>오즈가 2배다.</li><li>오즈가 1/2배다.</li><li>로그오즈가 ln(2)만큼 감소한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> exp(ln2)=2이므로 다른 변수가 같을 때 오즈가 두 배다. A는 확률과 오즈를 혼동했고 C·D는 계수 부호의 반대 방향이다.</p></details></li>
+        <li><p>로지스틱 회귀에서 β=ln(2)라면 X가 1 증가할 때?</p><ol class="choices" type="A"><li>확률이 2%p 증가한다.</li><li>오즈가 2배다.</li><li>오즈가 1/2배다.</li><li>로그 오즈가 ln(2)만큼 감소한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> exp(ln2)=2이므로 다른 변수가 같을 때 오즈가 두 배다. A는 확률과 오즈를 혼동했고 C·D는 계수 부호의 반대 방향이다.</p></details></li>
         <li><p>순열 중요도의 정의로 가장 알맞은 것은?</p><ol class="choices" type="A"><li>변수의 단위를 표준화한 크기</li><li>계수의 부호</li><li>p값의 역수</li><li>검증 자료에서 한 열을 섞었을 때의 평가점수 하락</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 변수와 목표·다른 변수의 연결을 깨뜨려 모형 점수 의존도를 본다.</p></details></li>
         <li><p>상관된 두 변수의 순열 중요도가 모두 낮을 수 있는 이유는?</p><ol class="choices" type="A"><li>한 변수가 섞여도 다른 변수가 정보를 대신한다.</li><li>두 변수의 계수 부호가 서로 달라진다.</li><li>검증 집합의 양성 비율이 바뀐다.</li><li>한 열을 섞으면 두 열이 함께 섞인다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 대체 가능한 정보 때문에 개별 열을 섞은 손실이 작을 수 있다. B는 계수 해석의 문제이고 C·D는 순열 중요도를 낮게 만드는 직접 원인이 아니다.</p></details></li>
         <li><p>PDP에 대한 설명으로 옳은 것은?</p><ol class="choices" type="A"><li>특징값별 예측 반응을 다른 특징·사례에 평균한다.</li><li>한 사람의 예측값을 그 사람의 변수만 바꿔 그린다.</li><li>변수를 섞은 전후의 점수 차이로 계산한다.</li><li>상관된 조합이 자료에 없으면 PDP 계산에서 제외한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> PDP는 다른 특징과 사례에 평균낸 전역 반응이다. B는 ICE에 가깝고 C는 순열 중요도이며, D처럼 비현실적인 조합을 자동 제외하지 않아 상관 특징에서는 해석에 주의해야 한다.</p></details></li>
@@ -317,7 +334,7 @@
 
     <section id="practice" aria-labelledby="practice-title">
       <p class="eyebrow">7분+ · Python 연결</p><h2 id="practice-title">오류 비용과 집단별 재현율 계산</h2>
-      <p>표준 라이브러리 예제는 혼동행렬의 가치표를 적용하고 전체 평균이 숨길 수 있는 집단별 재현율을 확인한다. <a href="../examples/decision_value_demo.py" download>실행 파일 내려받기</a></p>
+      <p><a href="../examples/decision_value_demo.py" download>내려받는 예제</a>는 Python 표준 라이브러리로 혼동행렬의 가치표를 적용하고, 전체 평균이 숨길 수 있는 집단별 재현율을 계산한다.</p>
       <pre><code>value = sum(counts[key] * values[key] for key in counts)
 
 for group in groups:

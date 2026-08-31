@@ -52,23 +52,25 @@
           <a class="button" href="chapters/00-foundations.html">기초 안내부터 시작</a>
         </article>
         <article>
-          <p class="eyebrow">진단을 마친 경우</p>
+          <p class="eyebrow">개인 진단 예시</p>
           <h3>취약 과목부터 보강</h3>
-          <p>현재 진단에서는 3과목이 과락 기준선이므로 3 → 2 → 4 → 1과목 순서가 효율적이다. 이 순서는 입문 순서가 아니라 개인 보강 순서다.</p>
+          <p>아래 예시에서는 3과목이 과락 기준선에 걸쳐 있어 3 → 2 → 4 → 1과목 순서로 보강한다. 자신의 진단 결과가 다르면 과락 위험이 큰 과목부터 순서를 바꾼다.</p>
           <a class="button secondary" href="chapters/03-model-design.html?unit=day-01">3과목 보강 시작</a>
         </article>
       </div>
 
-      <div class="score-grid" aria-label="진단 점수와 목표">
-        <article><strong>46/80</strong><span>현재 진단</span></article>
+      <p class="source-note"><strong>개인 진단 예시:</strong> 다음 점수는 모든 학습자의 현재 상태가 아니라 취약 과목 보강 경로를 보여 주기 위한 한 학습자의 기록이다.</p>
+      <div class="score-grid" aria-label="개인 진단 예시 점수와 목표">
+        <article><strong>46/80</strong><span>예시 진단 점수</span></article>
         <article><strong>48/80</strong><span>공식 최저점 환산</span></article>
         <article><strong>60/80</strong><span>개인 안전 목표</span></article>
-        <article class="risk"><strong>3과목 8/20</strong><span>과락 기준선</span></article>
+        <article class="risk"><strong>3과목 8/20</strong><span>예시 진단의 과락 기준선</span></article>
       </div>
       <p class="source-note">48/80과 과목별 8/20은 문항당 1.25점이라는 공식 배점에서 계산한 환산값이다. 실제 기준은 총점 60점 이상이면서 각 과목 40점 이상이다.</p>
 
+      <p class="eyebrow">23일 보강 계획 기록</p>
       <div class="dashboard-summary" data-study-summary aria-live="polite">
-        <article><strong>0/23</strong><span>학습 기록 있음</span></article>
+        <article><strong>0/23</strong><span>학습 기록이 있는 계획일</span></article>
         <article><strong>0</strong><span>복습할 항목</span></article>
         <article><strong>0</strong><span>미학습 지연</span></article>
       </div>
@@ -107,7 +109,7 @@
             <ul>
               <li data-chapter-unit="day-01"><a href="chapters/03-model-design.html?unit=day-01">모형 설계·분할</a><span data-chapter-status>미시작</span></li>
               <li data-chapter-unit="day-02"><a href="chapters/03-regression.html?unit=day-02">회귀·로지스틱</a><span data-chapter-status>미시작</span></li>
-              <li data-chapter-unit="day-03"><a href="chapters/03-classification.html?unit=day-03">나무·신경망·SVM</a><span data-chapter-status>미시작</span></li>
+              <li data-chapter-unit="day-03"><a href="chapters/03-classification.html?unit=day-03">나무·신경망·서포트 벡터 머신</a><span data-chapter-status>미시작</span></li>
               <li data-chapter-unit="day-04"><a href="chapters/03-unsupervised-advanced.html?unit=day-04">비지도·고급기법</a><span data-chapter-status>미시작</span></li>
             </ul>
           </article>
@@ -127,17 +129,17 @@
         <p>이 계획은 진단 결과가 있는 학습자를 위한 보강 순서다. 처음 공부한다면 위 기초 안내와 공식 과목 순서를 먼저 따른다. 계획일은 여기서 바꿀 수 있다.</p>
         <ol class="study-plan" data-study-plan></ol>
       </details>
-      <p class="source-note">학습 기록과 변경한 날짜는 현재 브라우저에 저장된다. 기기를 바꾸기 전에는 화면 아래 <strong>저장한 카드</strong>에서 전체 JSON 백업을 내려받는다.</p>
+      <p class="source-note">학습 기록과 변경한 날짜는 현재 브라우저에 저장된다. 기기를 바꾸기 전에는 화면 아래 <strong>저장한 카드</strong>에서 키와 값으로 기록을 보관하는 JSON(JavaScript Object Notation) 백업 파일을 내려받는다.</p>
     </section>
 
     <section class="panel diagnosis" aria-labelledby="diagnosis-title">
       <div>
         <p class="eyebrow">진단 해석</p>
-        <h2 id="diagnosis-title">두 문항보다 과목별 여유가 먼저다</h2>
+        <h2 id="diagnosis-title">예시 진단은 3과목의 과락 여유가 없다</h2>
       </div>
       <p>
-        총점은 합격 최저 환산점보다 2문항 부족하지만, 3과목은 8/20으로 과락 기준선에 정확히 걸쳐 있다.
-        표시 없이 틀린 7문제도 부주의가 아니므로, 모형 선택 기준과 오개념을 먼저 교정한 뒤 다른 과목으로 넓힌다.
+        예시 진단의 총점은 합격 최저 환산점보다 2문항 부족하고, 3과목은 8/20으로 과락 기준선에 걸쳐 있다.
+        별도 원인 표시가 없는 오답 7개는 부주의로 단정하지 않는다. 문제별 판단 근거를 확인해 개념 혼동·계산 오류·조건 누락으로 나눈 뒤 보강 순서를 정한다.
       </p>
     </section>
 
@@ -150,7 +152,7 @@
           <div>
             <p class="chapter-number">01-01</p>
             <h3>빅데이터의 이해</h3>
-            <p>빅데이터의 특성·가치·분석 유형과 NIST 참조 아키텍처의 역할을 구분한다.</p>
+            <p>빅데이터의 특성·가치·분석 유형과 미국 국립표준기술연구소의 빅데이터 참조 아키텍처를 구분한다.</p>
             <ul class="tags" aria-label="단원 특징">
               <li>약 65분</li><li>회상 16개</li><li>문제 16개</li>
             </ul>
@@ -174,7 +176,7 @@
           <div>
             <p class="chapter-number">01-03</p>
             <h3>데이터 수집 및 저장 계획</h3>
-            <p>수집·품질·법적 근거와 ETL/ELT, 저장소, HDFS·MapReduce의 선택 기준을 다룬다.</p>
+            <p>수집·품질·법적 근거와 추출·변환·적재, 추출·적재·변환, 하둡 분산 파일 시스템, 맵·셔플·리듀스 단계로 큰 데이터를 여러 노드에서 나눠 처리하는 MapReduce의 선택 기준을 다룬다.</p>
             <ul class="tags" aria-label="단원 특징">
               <li>약 90분</li><li>회상 17개</li><li>문제 17개</li><li>Python</li>
             </ul>
@@ -270,7 +272,7 @@
           <div>
             <p class="chapter-number">03-04</p>
             <h3>연관성·군집·고급 분석기법</h3>
-            <p>연관지표·군집법과 PCA·시계열·베이지안·앙상블·비모수 기법의 적용 경계를 다룬다.</p>
+            <p>연관지표·군집법과 주성분분석·시계열·베이지안·앙상블·비모수 기법의 적용 범위를 다룬다.</p>
             <ul class="tags" aria-label="단원 특징">
               <li>약 85분</li><li>회상 15개</li><li>문제 15개</li><li>Python</li>
             </ul>
@@ -300,7 +302,7 @@
           <div>
             <p class="chapter-number">04-02</p>
             <h3>분석결과 해석과 활용</h3>
-            <p>계수·중요도·PDP·ICE의 해석 한계와 업무 적용·드리프트 감시를 연결한다.</p>
+            <p>계수·중요도·부분의존그림·개별조건부기대의 해석 한계와 업무 적용·드리프트 감시를 연결한다.</p>
             <ul class="tags" aria-label="단원 특징">
               <li>약 80분</li><li>회상 18개</li><li>문제 18개</li><li>Python</li>
             </ul>
@@ -323,11 +325,11 @@
           <a class="button" href="review/formula-drills.html">계산 훈련</a>
         </article>
         <article class="chapter-card">
-          <div><p class="chapter-number">LAB-01</p><h3>틀린 7문제 오개념 교정실</h3><p>실제 오답의 잘못된 규칙을 찾아 적용 경계를 고치고 Anki 후보로 남긴다.</p><ul class="tags" aria-label="자료 특징"><li>7개 기록</li><li>자동 저장</li><li>Anki</li></ul></div>
+          <div><p class="chapter-number">LAB-01</p><h3>틀린 7문제 오개념 교정실</h3><p>오답을 고른 근거와 빠뜨린 조건을 기록하고, 간격 반복 암기카드 앱 Anki에서 쓸 후보로 남긴다.</p><ul class="tags" aria-label="자료 특징"><li>7개 기록</li><li>자동 저장</li><li>암기카드</li></ul></div>
           <a class="button" href="review/misconception-lab.html">오개념 기록</a>
         </article>
         <article class="chapter-card">
-          <div><p class="chapter-number">PRACTICE-01</p><h3>필기에서 실기로 잇는 파이프라인</h3><p>CSV 읽기부터 파생변수·모형 비교·독립 평가·예측 저장까지 한 파일로 실행한다.</p><ul class="tags" aria-label="자료 특징"><li>pandas</li><li>scikit-learn</li><li>실행 파일</li></ul></div>
+          <div><p class="chapter-number">PRACTICE-01</p><h3>필기에서 실기로 잇는 파이프라인</h3><p>쉼표로 값을 구분한 CSV(comma-separated values) 파일을 Python 데이터 처리 도구 pandas로 읽고, 기계학습 도구 scikit-learn으로 파생변수·모형 비교·독립 평가·예측 저장을 실행한다.</p><ul class="tags" aria-label="자료 특징"><li>pandas</li><li>scikit-learn</li><li>실행 파일</li></ul></div>
           <a class="button" href="practice/practical-pipeline.html">실기 연결</a>
         </article>
       </div>
@@ -341,7 +343,7 @@
           <div>
             <p class="chapter-number">REVIEW-01</p>
             <h3>개념 연결 지도와 직전요약</h3>
-            <p>네 과목의 핵심 관계를 상세 설명에 연결하고 자주 혼동하는 16쌍을 비교한다.</p>
+            <p>네 과목의 개념 관계를 상세 설명에 연결하고 자주 혼동하는 16쌍을 비교한다.</p>
             <ul class="tags" aria-label="자료 특징"><li>약 45분</li><li>4과목 압축</li><li>혼동표</li></ul>
           </div>
           <a class="button" href="review/quick-review.html">개념 연결 지도</a>
@@ -349,8 +351,8 @@
         <article class="chapter-card">
           <div>
             <p class="chapter-number">REVIEW-02</p>
-            <h3>자체 제작 80문항 모의고사</h3>
-            <p>과목별 20문항으로 개념·계산·적용 판단과 선택 근거를 점검한다.</p>
+            <h3>80문항 모의고사</h3>
+            <p>실제 기출문제가 아닌 과목별 20문항으로 개념·계산·적용 판단과 선택 근거를 점검한다.</p>
             <ul class="tags" aria-label="자료 특징"><li>80문항</li><li>120분 타이머</li><li>문항별 해설</li></ul>
           </div>
           <a class="button" href="review/mock-exam.html">모의고사</a>
@@ -382,7 +384,7 @@
           <h3>1과목 · 수집과 저장</h3>
           <ul>
             <li>원천·품질·개인정보보호</li>
-            <li>ETL·ELT·저장·분산 처리</li>
+            <li>추출·변환·적재와 추출·적재·변환, 저장·분산 처리</li>
           </ul>
         </article>
         <article class="panel">
@@ -411,7 +413,7 @@
           <h3>3과목 · 분석기법 적용</h3>
           <ul>
             <li>회귀·로지스틱 회귀</li>
-            <li>의사결정나무·신경망·SVM</li>
+            <li>의사결정나무·신경망·서포트 벡터 머신</li>
             <li>연관성·군집·고급 분석기법</li>
           </ul>
         </article>
@@ -437,7 +439,7 @@
 
     <section id="method" aria-labelledby="method-title">
       <p class="eyebrow">한 단원 사용법</p>
-      <h2 id="method-title">한 번에 한 학습 블록씩</h2>
+      <h2 id="method-title">질문·설명·회상·문제·검증 순으로 학습한다</h2>
       <ol class="steps">
         <li><strong>질문</strong><span>사전 질문으로 이미 아는 내용과 모르는 내용을 가른다.</span></li>
         <li><strong>설명</strong><span>사례와 그림을 따라가며 용어·수식이 필요한 이유를 이해한다.</span></li>
@@ -445,13 +447,13 @@
         <li><strong>문제</strong><span>비슷한 선택지 사이에서 적용 조건과 근거를 고른다.</span></li>
         <li><strong>검증</strong><span>필요한 단원은 계산이나 Python 예제로 결과를 재현한다.</span></li>
       </ol>
-      <p class="source-note">학습 완료는 페이지 열람이 아니라 회상과 문제 풀이 뒤에 판단한다. 각 페이지 아래에서 실제 학습일과 현재 상태를 기록한다. 회상과 간격 복습의 근거는 <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger &amp; Karpicke(2006)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/19076480/">Cepeda 등(2008)</a>을 참고했다. 1·3·7·14일 간격은 이 사이트의 단순 시작 규칙이며 공식 권고가 아니다.</p>
+      <p class="source-note">학습 완료는 페이지 열람이 아니라 회상과 문제 풀이 뒤에 판단한다. 각 페이지 아래에서 실제 학습일과 현재 상태를 기록한다. 회상과 간격 복습의 근거는 <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">Roediger &amp; Karpicke(2006)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/19076480/">Cepeda 등(2008)</a>을 참고했다. 복습 예정일은 학습 후 1·3·7·14일로 계산하며, 이 간격은 공식 권고가 아니다.</p>
     </section>
 
     <section id="cards" class="panel" aria-labelledby="cards-title">
       <p class="eyebrow">카드와 학습 데이터</p>
       <h2 id="cards-title">필요한 것만 저장하고 전체 기록을 백업한다</h2>
-      <p>개념·회상·문제의 <strong>☆ 카드 후보</strong>를 누르면 현재 브라우저에 모인다. 화면 아래 <strong>저장한 카드</strong>에서 Anki용 TSV를 만들거나 카드·오개념·학습 기록을 하나의 JSON 파일로 백업할 수 있다.</p>
+      <p>개념·회상·문제의 <strong>☆ 카드 후보</strong>를 누르면 현재 브라우저에 모인다. 화면 아래 <strong>저장한 카드</strong>에서 Anki용 탭 구분값(tab-separated values, TSV) 파일을 만들거나 카드·오개념·학습 기록을 JSON 백업 파일로 저장할 수 있다.</p>
       <p class="source-note">계정 동기화 기능은 없다. 브라우저 데이터를 지우거나 기기를 바꾸기 전에 JSON 백업을 내려받는다. 복원은 파일 전체로 교체하며, 형식이 잘못된 파일은 적용하지 않는다.</p>
     </section>
 
@@ -461,9 +463,9 @@
       <article class="panel"><h3>브라우저에서 바로 사용</h3><p>12개 단원, 개념 연결 지도, 종합문제 115개와 오개념 교정실을 별도 앱 없이 사용할 수 있다. 넓은 표는 가로로 스크롤하고, 회상 답과 문제 해설은 필요할 때 펼친다.</p></article>
     </section>
 
-    <aside class="callout" aria-label="자료 구분 원칙">
-      <h2>공식 사실·재구성 설명·자체 연습의 구분</h2>
-      <p><strong>시험 일정과 기준</strong>은 DATAQ 공식 안내에 연결한다. <strong>개념 설명</strong>은 공식 범위와 1차 자료를 대조한 뒤 학습 목적에 맞게 재구성했다. <strong>문제와 훈련</strong>은 이 교재를 위해 새로 만든 자료이며 실제 기출문제가 아니다.</p>
+    <aside class="callout" aria-label="출처와 연습문제 안내">
+      <h2>출처와 연습문제</h2>
+      <p><strong>시험 일정·출제기준:</strong> 한국데이터산업진흥원 데이터자격시험의 공식 안내에 연결한다. <strong>연습문제:</strong> 실제 기출문제가 아니며 시험 문항·난도·배점을 재현하지 않는다.</p>
     </aside>
   </main>
 

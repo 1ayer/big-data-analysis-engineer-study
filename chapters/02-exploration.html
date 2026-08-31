@@ -15,7 +15,7 @@
       <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">학습 홈</a><span aria-hidden="true">/</span><span>2과목</span></nav>
       <p class="eyebrow">02-02 · 데이터 탐색</p>
       <h1>탐색적 데이터 분석과 변수 관계</h1>
-      <p class="lede">요약값만으로는 분포의 형태를 알 수 없다. 그래프·집단별 분포·변수 관계를 함께 보며 확인할 가설과 반례를 찾는다.</p>
+      <p class="lede">요약값과 그래프를 함께 사용해 분포의 형태, 집단 차이, 변수 관계를 살피고 다음 단계에서 검증할 가설과 반례를 찾는다.</p>
       <ul class="tags" aria-label="단원 정보"><li>약 60분</li><li>회상 15개</li><li>문제 15개</li><li>Python 연결</li></ul>
     </div>
   </header>
@@ -23,7 +23,7 @@
   <nav class="chapter-nav" aria-label="단원 차례">
     <div class="page narrow nav-links">
       <a href="#scope">범위·목표</a><a href="#precheck">사전 점검</a><a href="#map">개념 지도</a>
-      <a href="#univariate">단변량</a><a href="#relations">관계·시각화</a><a href="#advanced-eda">확장 EDA</a><a href="#recall">회상</a>
+      <a href="#univariate">단변량</a><a href="#relations">관계·시각화</a><a href="#advanced-eda">확장 탐색</a><a href="#recall">회상</a>
       <a href="#quiz">문제</a><a href="#practice">Python</a><a href="#sources">출처</a>
     </div>
   </nav>
@@ -31,12 +31,12 @@
   <main id="main" class="page narrow stack">
     <section id="scope" class="panel objectives" aria-labelledby="scope-title">
       <p class="eyebrow">공식 범위 · 데이터 탐색</p>
-      <h2 id="scope-title">탐색적 데이터 분석(EDA)·기초통계·시각화·변수 관계</h2>
+      <h2 id="scope-title">탐색적 데이터 분석(exploratory data analysis, EDA)·기초통계·시각화·변수 관계</h2>
       <p>탐색적 데이터 분석의 목적과 절차, 변수 유형, 분포 요약, 그래프 선택, 상관관계와 집단 비교를 다룬다.</p>
-      <h3>이 단원을 마치면</h3>
+      <h3>학습 목표</h3>
       <ul class="check-list">
         <li>측정척도와 변수 수에 맞는 요약값·그래프를 선택한다.</li>
-        <li>평균·중앙값, 분산·표준편차·사분위 범위(IQR)의 차이를 계산하고 해석한다.</li>
+        <li>평균·중앙값, 분산·표준편차·사분위수 범위(interquartile range, IQR)의 차이를 계산하고 해석한다.</li>
         <li>공분산과 상관계수, 피어슨과 스피어만을 구분한다.</li>
         <li>시공간·다변량·비정형 데이터의 탐색 관점을 구분한다.</li>
         <li>상관관계만으로 인과관계를 주장할 수 없는 이유를 말한다.</li>
@@ -45,7 +45,7 @@
 
     <section id="precheck" aria-labelledby="precheck-title">
       <p class="eyebrow">3분 · 사전 점검</p>
-      <h2 id="precheck-title">숫자보다 먼저 그림을 떠올리기</h2>
+      <h2 id="precheck-title">같은 평균이 같은 분포를 뜻하는가</h2>
       <ol class="questions">
         <li>평균이 같은 두 데이터는 분포도 같은가?</li>
         <li>오른쪽으로 긴 꼬리를 가진 분포에서 평균과 중앙값은 보통 어느 쪽이 더 큰가?</li>
@@ -65,14 +65,15 @@
         <li><strong>5. 시각화</strong><span>패턴·이상·가정 확인</span></li>
         <li><strong>6. 다음 단계</strong><span>전처리·가설·모형 후보</span></li>
       </ol>
-      <p><strong>탐색적 데이터 분석(exploratory data analysis, EDA)</strong>은 계산표 하나가 아니라 데이터의 구조를 드러내고, 이상 현상을 찾고, 모형 가정을 점검하고, 단순한 설명 후보를 만드는 접근이다. 그래프를 중심에 두되 숫자 요약과 업무 맥락을 함께 사용한다.</p>
-      <aside class="callout compact"><strong>해석 범위:</strong> EDA는 답을 확정하는 단계가 아니라 다음 질문을 만드는 단계다. 흥미로운 패턴은 독립된 자료나 추론 절차로 다시 확인해야 한다.</aside>
+      <p>EDA는 그래프와 요약 통계량으로 데이터 구조를 드러내고, 이상 현상과 모형 가정을 점검하며, 설명 후보를 만드는 접근이다. 변수의 업무 의미와 수집 과정도 함께 살펴야 그래프의 패턴을 올바르게 해석할 수 있다.</p>
+      <aside class="callout compact"><strong>탐색 결과의 역할:</strong> EDA에서 발견한 패턴은 다음 분석에서 확인할 가설이다. 같은 자료에서 패턴을 찾고 곧바로 확정하면 우연한 특징을 과대평가할 수 있으므로 독립된 자료나 추론 절차로 다시 확인한다.</aside>
     </section>
 
     <section class="panel" aria-labelledby="case-title">
-      <p class="eyebrow">공통 사례 · 전처리 다음의 확인</p>
-      <h2 id="case-title">수정된 주문금액은 어떤 모양인가</h2>
-      <p>앞 장의 C04를 99.9로 고치고 C06은 학습 자료의 중앙값 20으로 대체했다고 하자. 주문금액은 <strong>12, 15, 18, 20, 22, 31, 80, 99.9</strong>만원이다. 합계 297.9를 8로 나눈 평균은 약 37.2만원, 가운데 두 값 20과 22의 평균인 중앙값은 21만원이다. 큰 VIP 주문 두 건이 평균을 끌어올리므로 “평균 고객”만으로 전형적인 고객을 말하면 오해한다.</p>
+      <p class="eyebrow">주문 데이터 사례</p>
+      <h2 id="case-title">고액 주문 두 건이 평균을 어떻게 바꾸는가</h2>
+      <p>온라인 상점이 6월 고객 8명의 최근 30일 주문금액을 분석한다. 전처리 기록을 보면 C04의 입력 오류 999만원은 원천 영수증과 대조해 99.9만원으로 고쳤고, C06의 결측값은 이 8명과 분리된 학습 자료의 중앙값 20만원으로 대체했다. C08의 80만원은 실제 거래이며, C08은 매출 기여도가 큰 VIP(very important person) 고객이다. 정제된 값은 <strong>12, 15, 18, 20, 22, 31, 80, 99.9</strong>만원이다.</p>
+      <p>합계 297.9만원을 8명으로 나눈 평균은 약 37.2만원이다. 정렬했을 때 가운데 두 값 20과 22의 평균인 중앙값은 21만원이다. 검증된 고액 주문 두 건이 평균을 끌어올렸으므로 이 자료의 전형적인 주문 규모를 설명할 때는 평균과 중앙값을 함께 제시한다.</p>
       <figure class="learning-figure visual-flow visual-grid concept-figure">
         <svg viewBox="0 0 760 290" role="img" aria-labelledby="eda-figure-title eda-figure-desc">
           <title id="eda-figure-title">분포와 관계를 읽는 세 가지 그림의 개념도</title><desc id="eda-figure-desc">수치 축에 비례하지 않는 개념도다. 히스토그램은 분포의 모양, 상자그림은 중앙과 가운데 절반의 폭 및 흔히 1.5 IQR 규칙 안의 최끝값까지의 수염, 산점도는 두 변수의 관계와 영향점을 확인하는 데 쓴다. 수염 규칙은 설정에 따라 달라질 수 있다.</desc>
@@ -107,12 +108,12 @@
 
       <article class="concept">
         <h3>2. 중심은 평균·중앙값·최빈값이 서로 다른 질문에 답한다</h3>
+        <p><var>x<sub>i</sub></var>는 i번째 값, <var>n</var>은 값의 수, <var>x̄</var>는 산술평균이다. 합 기호 <var>Σ</var>는 지정된 항을 모두 더한다는 뜻이며, 아래 평균 식에서는 <span class="nowrap">i=1</span>부터 <var>n</var>까지의 <var>x<sub>i</sub></var>를 더한다.</p>
         <div class="equation-grid" aria-label="대표 중심 통계량">
           <div><span>산술평균</span><strong>x̄ = Σxᵢ / n</strong></div>
           <div><span>중앙값</span><strong>정렬한 가운데 값</strong></div>
           <div><span>최빈값</span><strong>가장 자주 나온 값</strong></div>
         </div>
-        <p><var>x<sub>i</sub></var>는 i번째 값, <var>n</var>은 값의 수, <var>x̄</var>는 산술평균이다.</p>
         <ul>
           <li><strong>평균:</strong> 모든 값을 사용하지만 극단값에 민감하다.</li>
           <li><strong>중앙값:</strong> 순위의 가운데라 극단값에 강건하고 비대칭 자료에 유용하다.</li>
@@ -125,6 +126,7 @@
 
       <article class="concept">
         <h3>3. 산포는 중심만으로 숨겨지는 차이를 보여준다</h3>
+        <p><strong>제1사분위수(Q1)</strong>는 정렬한 자료의 아래 25% 경계이고, <strong>제3사분위수(Q3)</strong>는 아래 75% 경계다. 두 경계 사이인 Q3−Q1이 가운데 50%의 폭을 나타내는 IQR이다.</p>
         <div class="table-wrap" tabindex="0" aria-label="산포 통계량 비교">
           <table>
             <thead><tr><th scope="col">통계량</th><th scope="col">정의</th><th scope="col">특징</th></tr></thead>
@@ -132,13 +134,14 @@
               <tr><th scope="row">범위</th><td>최댓값−최솟값</td><td>간단하지만 두 극단값에 좌우</td></tr>
               <tr><th scope="row">분산</th><td>평균에서 편차 제곱의 평균</td><td>원자료 단위의 제곱</td></tr>
               <tr><th scope="row">표준편차</th><td>분산의 제곱근</td><td>원자료와 같은 단위</td></tr>
-              <tr><th scope="row">사분위 범위(IQR)</th><td>Q3−Q1</td><td>가운데 50% 폭, 극단값에 강건</td></tr>
+              <tr><th scope="row">사분위수 범위(IQR)</th><td>Q3−Q1</td><td>가운데 50% 폭, 극단값에 강건</td></tr>
               <tr><th scope="row">변동계수</th><td>표준편차/평균</td><td>척도가 다른 양의 비율자료 상대 변동 비교</td></tr>
             </tbody>
           </table>
         </div>
+        <p>아래 식에서 <var>s²</var>은 표본분산, <var>x<sub>i</sub></var>는 i번째 값, <var>x̄</var>는 표본평균, <var>n</var>은 표본 수다. <var>Σ</var>는 <span class="nowrap">i=1</span>부터 <var>n</var>까지 모든 관측값의 제곱편차를 더한다.</p>
         <div class="formula">표본분산 s² = Σ(xᵢ − x̄)² / (n − 1)</div>
-        <p><strong>사분위 범위(interquartile range, IQR)</strong>는 가운데 50%의 폭이다. 모집단 전체의 분산은 보통 분모 N을, 표본으로 모집단 분산을 추정할 때는 자유도 보정을 위해 n−1을 사용한다. Python <code>statistics.pvariance</code>와 <code>variance</code>도 이 차이를 구분한다.</p>
+        <p><var>N</var>을 모집단의 관측값 수라고 할 때 모집단 전체의 분산은 보통 분모 <var>N</var>을 사용한다. 표본으로 모집단 분산을 추정할 때는 자유도 보정을 위해 <var>n−1</var>로 나눈다. Python <code>statistics.pvariance</code>와 <code>variance</code>도 이 차이를 구분한다.</p>
       </article>
 
       <article class="concept">
@@ -149,7 +152,7 @@
           <li><strong>단봉·다봉:</strong> 봉우리가 여러 개면 서로 다른 하위집단이 섞였을 가능성을 살핀다.</li>
           <li><strong>분위수:</strong> 정렬된 분포의 위치를 나누며 계산 방식에 따라 작은 표본의 값이 조금 달라질 수 있다.</li>
         </ul>
-        <aside class="warning"><h3>시험 함정: 같은 평균은 같은 분포가 아니다</h3><p>평균과 표준편차까지 같아도 비선형 관계·이상값·집단 구조가 다를 수 있다. 요약통계와 그래프를 함께 본다.</p></aside>
+        <aside class="warning"><h3>같은 평균에 가려지는 분포 차이</h3><p>평균과 표준편차까지 같아도 비선형 관계·이상값·집단 구조가 다를 수 있다. 요약통계와 그래프를 함께 본다.</p></aside>
       </article>
     </section>
 
@@ -177,12 +180,12 @@
 
       <article class="concept">
         <h3>2. 공분산은 방향, 상관계수는 표준화된 선형 관계를 보여준다</h3>
+        <p>각 관측쌍의 값을 <var>x<sub>i</sub></var>와 <var>y<sub>i</sub></var>, 두 변수의 표본평균을 <var>x̄</var>와 <var>ȳ</var>, 표본 수를 <var>n</var>이라 하자. <code>cov(X,Y)</code>는 X와 Y의 표본공분산, <var>sₓ</var>와 <var>sᵧ</var>는 각 변수의 표본표준편차, <var>r</var>은 피어슨 상관계수다. <var>Σ</var>는 <span class="nowrap">i=1</span>부터 <var>n</var>까지 모든 관측쌍의 편차 곱을 더한다.</p>
         <div class="equation-grid" aria-label="공분산과 상관계수 공식">
-          <div><span>표본 공분산</span><strong>cov(X,Y)=Σ(x−x̄)(y−ȳ)/(n−1)</strong></div>
+          <div><span>표본 공분산</span><strong>cov(X,Y)=Σ(xᵢ−x̄)(yᵢ−ȳ)/(n−1)</strong></div>
           <div><span>피어슨 상관</span><strong>r = cov(X,Y)/(sₓsᵧ)</strong></div>
           <div><span>범위</span><strong>−1 ≤ r ≤ 1</strong></div>
         </div>
-        <p><code>cov(X,Y)</code>는 X와 Y의 공분산, <var>sₓ</var>와 <var>sᵧ</var>는 각 변수의 표본표준편차, <var>r</var>은 피어슨 상관계수다.</p>
         <p>공분산의 부호는 함께 움직이는 방향을 나타내지만 크기는 두 변수 단위에 의존한다. 피어슨 상관계수는 표준편차로 나눠 단위를 제거한다. +1은 완전한 양의 선형 관계, −1은 완전한 음의 선형 관계, 0은 선형 관계가 없음을 뜻한다.</p>
         <p>상관 0이어도 U자형 같은 강한 비선형 관계가 있을 수 있다. 극단값 하나가 상관의 크기와 방향을 바꿀 수도 있으므로 산점도를 함께 본다.</p>
       </article>
@@ -201,7 +204,7 @@
             </tbody>
           </table>
         </div>
-        <aside class="callout compact"><strong>구분 기준 · 피어슨과 스피어만:</strong> x가 늘 때 y도 늘지만 증가 폭이 곡선이라면 스피어만은 1에 가깝고 피어슨은 더 작을 수 있다. 하나는 순서가 함께 오르는지, 다른 하나는 직선에 얼마나 가까운지를 보기 때문이다.</aside>
+        <aside class="callout compact"><strong>곡선형 단조 관계:</strong> x가 늘 때 y도 계속 늘지만 증가 폭이 곡선이라면 스피어만 상관은 1에 가깝고 피어슨 상관은 더 작을 수 있다. 스피어만은 두 변수의 순위가 함께 오르는지, 피어슨은 점들이 직선에 얼마나 가까운지를 측정한다.</aside>
       </article>
 
       <article class="concept">
@@ -232,7 +235,7 @@
       <article class="concept">
         <h3>2. 다변량 탐색은 쌍별 그림과 전체 구조를 왕복한다</h3>
         <p>산점도 행렬과 상관 열지도는 여러 변수의 쌍별 관계를 빠르게 훑고, 평행좌표는 사례별 다차원 윤곽을 비교한다. <a href="03-unsupervised-advanced.html#pca"><strong>주성분분석(principal component analysis, PCA)</strong></a>은 분산이 큰 새 축으로 투영해 군집·이상점 후보를 탐색할 수 있지만 목표값을 쓰지 않으며, 단위가 큰 변수가 축을 지배할 수 있어 스케일을 먼저 점검한다.</p>
-        <p>열지도 한 장만으로 관계를 확정하지 않는다. 상관이 높은 쌍은 실제 산점도와 하위집단을 확인하고, 변수 수가 많으면 우연히 큰 상관도 늘어남을 기억한다.</p>
+        <p>상관이 높은 쌍은 열지도에서 끝내지 않고 실제 산점도와 하위집단까지 확인한다. 변수 수가 많아지면 우연히 큰 상관이 관찰될 가능성도 커진다.</p>
       </article>
 
       <article class="concept">
@@ -241,18 +244,18 @@
           <table>
             <thead><tr><th scope="col">자료</th><th scope="col">초기 탐색</th><th scope="col">주의</th></tr></thead>
             <tbody>
-              <tr><th scope="row">텍스트</th><td>문서 길이, 언어, 빈도, n-gram, <a href="03-unsupervised-advanced.html#text-features">단어 빈도-역문서 빈도(TF-IDF)</a></td><td>불용어·형태소·중복·라벨 누수</td></tr>
+              <tr><th scope="row">텍스트</th><td>문서 길이, 언어, 빈도, 연속한 n개 단어 묶음(n-gram), <a href="03-unsupervised-advanced.html#text-features">단어 빈도-역문서 빈도(term frequency-inverse document frequency, TF-IDF)</a></td><td>불용어·형태소·중복·레이블 누수</td></tr>
               <tr><th scope="row">이미지</th><td>크기, 채널, 밝기, 흐림, 표본 썸네일</td><td>배경·워터마크가 목표를 대신 설명할 수 있음</td></tr>
               <tr><th scope="row">음성</th><td>길이, 표본률, 음량, 무음 비율, 스펙트럼</td><td>장비·환경·화자 중복과 개인정보</td></tr>
             </tbody>
           </table>
         </div>
-        <p>워드클라우드는 단어 빈도를 눈에 띄게 보여주지만 문맥·부정·단어 사이 관계를 보존하지 않는다. 임베딩은 의미적 근접성을 수치로 표현할 수 있지만 어떤 자료와 모형에서 만들어졌는지에 따라 편향과 해석이 달라진다.</p>
+        <p>TF-IDF는 한 문서에서 자주 나오면서 전체 문서에는 흔하지 않은 단어에 큰 값을 주어 문서를 구분하는 단어를 찾는다. 워드클라우드는 단어 빈도를 눈에 띄게 보여 주지만 문맥·부정·단어 사이 관계를 보존하지 않는다. 임베딩은 의미적 근접성을 수치로 표현할 수 있지만 어떤 자료와 모형에서 만들어졌는지에 따라 편향과 해석이 달라진다.</p>
       </article>
     </section>
 
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">7분 · 회상 점검</p><h2 id="recall-title">그래프가 답하지 못하는 질문까지 구분하기</h2>
+      <p class="eyebrow">7분 · 회상 점검</p><h2 id="recall-title">그래프의 해석 범위 다시 확인하기</h2>
       <div class="details-list">
         <details><summary>1. EDA의 대표 목적 네 가지는?</summary><p>데이터 통찰, 구조·변수 관계 파악, 이상 현상 발견, 모형 가정과 단순한 설명 후보 점검이다.</p></details>
         <details><summary>2. 명목·서열·등간·비율 척도의 핵심 차이는?</summary><p>분류만, 순서 추가, 동일 간격 추가, 의미 있는 절대 0까지 추가되는 관계다.</p></details>
@@ -273,7 +276,7 @@
     </section>
 
     <section id="quiz" aria-labelledby="quiz-title">
-      <p class="eyebrow">15분 · 자체 제작 문제</p><h2 id="quiz-title">15문제로 탐색 결과의 해석 범위 확인하기</h2>
+      <p class="eyebrow">15분 · 개념 확인</p><h2 id="quiz-title">15문제로 탐색 결과의 해석 범위 확인하기</h2>
       <ol class="quiz-list">
         <li><p>순서는 있지만 등급 사이 간격이 같다고 보장하지 않는 척도는?</p><ol class="choices" type="A"><li>명목</li><li>서열</li><li>등간</li><li>비율</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 서열척도는 순위만 보장한다. 명목은 순서가 없고 등간·비율은 동일 간격까지 갖는다.</p></details></li>
         <li><p>섭씨 온도가 등간척도인 주된 이유는?</p><ol class="choices" type="A"><li>관측값 사이의 순서만 비교할 수 있다.</li><li>섭씨 0은 측정량이 전혀 없음을 뜻한다.</li><li>간격은 같지만 절대 0이 아니다.</li><li>두 온도의 비율이 열에너지의 비율을 뜻한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 섭씨 온도는 차이를 해석할 수 있는 동일 간격 척도지만 0은 절대적 부재가 아니다. A는 서열척도, B·D는 비율척도의 성질을 섭씨에 적용한 오류다.</p></details></li>
@@ -304,7 +307,7 @@ spread = variance(values), stdev(values), q3 - q1</code></pre>
       <p class="muted">분위수는 소프트웨어와 표본·모집단 가정에 따라 보간 규칙이 다를 수 있으므로 값이 다르면 먼저 계산법을 확인한다.</p>
     </section>
 
-    <section class="panel finish" aria-labelledby="finish-title"><p class="eyebrow">탐색을 마무리하며</p><h2 id="finish-title">그래프는 결론이 아니라 다음 검증의 출발점이다</h2><p>지역별 감염 건수가 달라 보여도 인구를 분모로 바꾸면 순위가 바뀔 수 있고, 산점도의 강한 관계도 시간 순서와 교란을 확인해야 해석할 수 있다. 탐색 결과는 처리 규칙이나 인과 결론을 확정하기보다 다음 분석에서 확인할 가설과 반례를 정한다.</p></section>
+    <section class="panel finish" aria-labelledby="finish-title"><p class="eyebrow">탐색 결과 정리</p><h2 id="finish-title">탐색 결과에서 다음 검증 질문을 정한다</h2><p>지역별 감염 건수가 달라 보여도 인구를 분모로 바꾸면 순위가 바뀔 수 있고, 산점도의 강한 관계도 시간 순서와 교란을 확인해야 해석할 수 있다. 따라서 탐색 기록에는 발견한 패턴과 함께 필요한 전처리, 확인할 가설, 예상되는 반례를 적는다.</p></section>
 
     <aside class="panel compact" aria-labelledby="related-title">
       <p class="eyebrow">관찰을 추론으로</p><h2 id="related-title">탐색에서 찾은 차이가 우연인지 확인하는 방법</h2>
@@ -317,15 +320,15 @@ spread = variance(values), stdev(values), q3 - q1</code></pre>
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">분포·그래프 해석을 확인할 문서</p><h2 id="sources-title">NIST EDA와 Python 통계 함수 참고</h2>
+      <p class="eyebrow">분포·그래프 해석을 확인할 문서</p><h2 id="sources-title">미국 국립표준기술연구소(NIST) EDA와 Python 통계 함수</h2>
       <ul class="sources">
-        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
+        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">한국데이터산업진흥원 · 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm">NIST EDA 소개</a> — EDA의 목적과 접근</li>
         <li><a href="https://docs.python.org/3/library/statistics.html">Python statistics 공식 문서</a> — 중심·산포·분위수·공분산·상관</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST 이상값 탐지</a> — 이상값 점검과 그래프</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm">NIST 정규분포</a> — 대칭 분포의 기준 예</li>
       </ul>
-      <p class="source-note">DATAQ 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 탐색 결과는 표본·측정·그래프 설정의 영향을 받으므로 후속 검증과 함께 해석한다.</p>
+      <p class="source-note">빅데이터분석기사 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 탐색 결과는 표본·측정·그래프 설정의 영향을 받으므로 후속 검증과 함께 해석한다.</p>
     </section>
 
     <nav class="bottom-nav" aria-label="단원 이동">

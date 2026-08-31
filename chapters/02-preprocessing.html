@@ -17,7 +17,7 @@
       </nav>
       <p class="eyebrow">02-01 · 데이터 전처리</p>
       <h1>결측·이상값에서 변환·축소까지</h1>
-      <p class="lede">전처리는 값을 무작정 지우는 작업이 아니다. 데이터의 의미와 평가 경계를 보존하며 오류·결측·표현 방식을 다루는 판단 과정이다.</p>
+      <p class="lede">전처리는 데이터의 의미와 평가 경계를 보존하면서 오류·결측·표현 방식을 다루는 판단 과정이다.</p>
       <ul class="tags" aria-label="단원 정보">
         <li>약 60분</li><li>회상 14개</li><li>문제 14개</li><li>Python 연결</li>
       </ul>
@@ -37,11 +37,11 @@
       <p class="eyebrow">공식 범위 · 데이터 전처리</p>
       <h2 id="scope-title">정제·통합·변환·축소</h2>
       <p>데이터 정제와 결측값·이상값 처리부터 통합, 변환, 불균형 처리와 차원 축소까지 한 흐름으로 다룬다.</p>
-      <h3>이 단원을 마치면</h3>
+      <h3>학습 목표</h3>
       <ul class="check-list">
         <li>결측 원인과 분석 목적을 보고 삭제·대체·표시 전략을 고른다.</li>
         <li>통계적 이상값과 업무적으로 불가능한 오류를 구분한다.</li>
-        <li>표준화·정규화·범주형 인코딩의 목적과 함정을 비교한다.</li>
+        <li>표준화·정규화·범주형 인코딩의 목적과 잘못 적용했을 때의 결과를 비교한다.</li>
         <li>기준시점을 지키며 날짜·비율·집계·상호작용 파생변수를 만든다.</li>
         <li>전처리 기준을 학습 데이터에서만 추정해야 하는 이유를 말한다.</li>
       </ul>
@@ -59,9 +59,9 @@
     </section>
 
     <section class="panel" aria-labelledby="case-title">
-      <p class="eyebrow">공통 사례 · 세 장을 잇는 작은 표</p>
+      <p class="eyebrow">월간 주문 데이터 사례</p>
       <h2 id="case-title">월간 주문 8건에서 7월 이탈을 예측한다</h2>
-      <p>온라인 상점은 6월 30일에 고객의 7월 이탈 여부를 예측하려 한다. 아래는 고객별 최근 30일 주문금액(만원)이다. C04의 금액 <strong>999</strong>는 원천 영수증상 99.9를 10배로 입력한 오류이고, C06의 금액은 비어 있다. C08은 실제로 80만원을 쓴 VIP 고객이다. 이 표는 다음 장에서 분포와 관계를, 마지막 장에서 표본 추론을 설명하는 같은 사례다.</p>
+      <p>온라인 상점은 6월 30일에 고객의 7월 이탈 여부를 예측하려 한다. 아래는 고객별 최근 30일 주문금액(만원)이다. C04의 금액 <strong>999</strong>는 원천 영수증상 99.9를 10배로 입력한 오류이고, C06의 금액은 비어 있다. C08의 80만원은 실제 거래이며, 매출 기여도가 큰 VIP(very important person) 고객의 주문이다.</p>
       <div class="table-wrap" tabindex="0" aria-label="공통 주문 사례">
         <table><thead><tr><th>고객</th><th>주문금액(만원)</th><th>방문횟수</th><th>7월 이탈</th></tr></thead><tbody>
           <tr><td>C01</td><td>12</td><td>2</td><td>아니오</td></tr><tr><td>C02</td><td>15</td><td>3</td><td>아니오</td></tr><tr><td>C03</td><td>18</td><td>3</td><td>아니오</td></tr><tr><td>C04</td><td>999 → 99.9</td><td>1</td><td>예</td></tr>
@@ -76,7 +76,7 @@
           <rect x="258" y="28" width="205" height="106" rx="8" fill="#fff4df"/><text x="274" y="56">원인과 시점 확인</text><text x="274" y="80">999: 입력 오류 → 수정</text><text x="274" y="102">결측: 학습자료로 기준 결정</text><text x="274" y="124">80: 유효한 VIP → 보존</text><path d="M470 81h72" stroke="#345" stroke-width="3"/><path d="M534 73l12 8-12 8" fill="none" stroke="#345" stroke-width="3"/>
           <rect x="554" y="48" width="190" height="66" rx="8" fill="#e7f6ec"/><text x="570" y="76">변환 기록</text><text x="570" y="98">규칙·영향 행 수·누수 점검</text>
         </svg>
-        <figcaption>전처리 판단은 “경계 밖이면 삭제”가 아니라 원천 근거, 분석 시점, 처리 전후 영향을 남기는 과정이다.</figcaption>
+        <figcaption>경계를 벗어난 값은 원천 근거와 분석 시점을 확인한 뒤 처리한다. 원본 값, 수정 규칙과 처리 전후의 영향을 함께 기록한다.</figcaption>
       </figure>
     </section>
 
@@ -92,8 +92,7 @@
         <li><strong>6. 검증</strong><span><a href="03-model-design.html#split">데이터 누수(data leakage)</a> 차단, 전후 품질 기록</span></li>
       </ol>
       <aside class="callout compact">
-        <strong>오해하기 쉬운 지점:</strong> 전처리는 얼룩을 지우듯 나쁜 값을 모두 없애는 작업이 아니다. 어떤 관측을 남기고 어떤 정보를
-        새 표현으로 바꿀지 결정하는 분석의 일부다. 처리 전 원본, 처리 규칙, 영향받은 행 수를 남겨야 되돌리고 설명할 수 있다.
+        <strong>전처리 기록:</strong> 값이 드물다는 이유만으로 지우지 않는다. 오류 여부와 분석 목적을 확인해 보존·수정·제외·변환 중 하나를 고르고, 원본과 처리 규칙, 영향받은 행 수를 기록한다.
       </aside>
     </section>
 
@@ -120,23 +119,18 @@
 
       <article class="concept">
         <h3>2. 결측은 표시법과 발생 이유를 분리해서 본다</h3>
-        <p><code>NaN</code>(Not a Number), 빈 문자열, <code>-999</code>, “미상”은 모두 결측을 나타낼 수 있지만 자료형과 도구가 다르게 처리한다. 먼저 명시적 결측 표현으로 통일하고 <code>isna</code> 같은 전용 판별을 쓴다. 특히 NaN은 자기 자신과의 동등 비교도 일반 숫자와 다르므로 <code>x == NaN</code>에 기대지 않는다.</p>
+        <p><code>NaN</code>(Not a Number, 숫자가 아님), 빈 문자열, <code>-999</code>, “미상”은 모두 결측을 나타낼 수 있지만 자료형과 도구가 다르게 처리한다. 먼저 명시적 결측 표현으로 통일하고 <code>isna</code> 같은 전용 판별을 쓴다. 특히 NaN은 자기 자신과의 동등 비교도 일반 숫자와 다르므로 <code>x == NaN</code>에 기대지 않는다.</p>
         <div class="table-wrap" tabindex="0" aria-label="결측 메커니즘 비교">
           <table>
             <thead><tr><th scope="col">구분</th><th scope="col">뜻</th><th scope="col">해석 예</th></tr></thead>
             <tbody>
-              <tr><th scope="row">완전 무작위 결측(MCAR)</th><td>결측 여부가 관측·미관측 값과 무관</td><td>임의의 전송 장애</td></tr>
-              <tr><th scope="row">무작위 결측(MAR)</th><td>관측된 다른 변수로 결측을 설명 가능</td><td>연령대별 응답률 차이</td></tr>
-              <tr><th scope="row">비무작위 결측(MNAR)</th><td>결측 여부가 결측된 값 자체와 관련</td><td>고소득자가 소득 응답을 더 회피</td></tr>
+              <tr><th scope="row">완전 무작위 결측(missing completely at random, MCAR)</th><td>결측 여부가 관측값과 미관측값 모두와 무관</td><td>특정 고객 특성과 무관한 임의 전송 장애</td></tr>
+              <tr><th scope="row">무작위 결측(missing at random, MAR)</th><td>관측된 다른 변수를 조건으로 두면 결측 여부가 미관측값과 무관</td><td>관측된 연령대에 따른 응답률 차이</td></tr>
+              <tr><th scope="row">비무작위 결측(missing not at random, MNAR)</th><td>관측된 변수를 고려한 뒤에도 결측 여부가 빠진 값 자체와 관련</td><td>같은 연령대에서도 고소득자가 소득 응답을 더 회피</td></tr>
             </tbody>
           </table>
         </div>
-        <p>
-          영문은 각각 <strong>missing completely at random(MCAR)</strong>,
-          <strong>missing at random(MAR)</strong>, <strong>missing not at random(MNAR)</strong>이다.
-          이름의 “무작위”만 외우지 말고 결측 여부를 어떤 정보로 설명할 수 있는지 구분한다.
-        </p>
-        <p>메커니즘은 데이터만 보고 언제나 확정할 수 있는 라벨이 아니다. 수집 과정과 업무 지식을 함께 살피며, 가정이 결과에 주는 영향을 민감도 분석으로 확인할 수 있다.</p>
+        <p>MCAR 가정이 맞으면 완전 사례 분석의 추정치는 결측 때문에 체계적으로 치우치지 않지만 표본 수가 줄어 정밀도가 낮아질 수 있다. MAR에서는 결측과 관련된 관측 변수를 대체 모형에 포함하는 방법을 검토한다. MNAR에서는 관측 자료만으로 결측 과정을 식별하기 어려워 수집 과정에 대한 가정과 민감도 분석이 필요하다. 결측 메커니즘은 관측 자료만으로 확정할 수 없으므로 업무 지식과 수집 기록을 함께 본다.</p>
         <div class="table-wrap" tabindex="0" aria-label="결측 처리 방법 비교">
           <table>
             <thead><tr><th scope="col">전략</th><th scope="col">적합할 수 있는 상황</th><th scope="col">주요 위험</th></tr></thead>
@@ -149,17 +143,18 @@
             </tbody>
           </table>
         </div>
-        <aside class="callout compact"><strong>해석 범위:</strong> 평균 대체를 하면 값들이 평균 주위로 인위적으로 모인다. 중심은 안정돼 보여도 변동성과 변수 사이 관계는 약해질 수 있다.</aside>
+        <aside class="callout compact"><strong>평균 대체가 분포에 주는 영향:</strong> 평균 대체를 하면 값들이 평균 주위로 인위적으로 모인다. 중심은 안정돼 보여도 변동성과 변수 사이 관계는 약해질 수 있다.</aside>
       </article>
 
       <article class="concept">
         <h3>3. 이상값은 통계적 희귀성과 데이터 오류를 구분한다</h3>
+        <p>아래 식에서 <var>x</var>는 관측값, <var>x̄</var>는 평균, <var>s</var>는 표준편차다. <strong>제1사분위수(Q1)</strong>는 정렬된 자료의 25% 지점, <strong>제3사분위수(Q3)</strong>는 75% 지점이며, <strong>사분위수 범위(interquartile range, IQR)</strong>는 Q3−Q1이다.</p>
         <div class="equation-grid" aria-label="이상값 탐지 공식">
           <div><span>표준점수(z-score)</span><strong>z = (x − x̄) / s</strong></div>
-          <div><span>사분위 범위(IQR)</span><strong>IQR = Q3 − Q1</strong></div>
+          <div><span>사분위수 범위(IQR)</span><strong>IQR = Q3 − Q1</strong></div>
           <div><span>상자그림 경계</span><strong>Q1 − 1.5IQR, Q3 + 1.5IQR</strong></div>
         </div>
-        <p><strong>표준점수(z-score)</strong>는 값이 평균에서 표준편차 몇 배만큼 떨어졌는지 나타낸다. <strong>사분위 범위(interquartile range, IQR)</strong>는 제3사분위수 Q3에서 제1사분위수 Q1을 뺀 가운데 50%의 폭이다. z 점수는 평균과 표준편차에 기대므로 비대칭 분포나 극단값에 민감하다. IQR 경계는 순위 기반이라 더 강건하지만, 경계 밖이라는 사실만으로 오류를 증명하지 않는다.</p>
+        <p><strong>표준점수(z-score)</strong>는 값이 평균에서 표준편차 몇 배만큼 떨어졌는지 나타낸다. z 점수는 평균과 표준편차에 기대므로 비대칭 분포나 극단값에 민감하다. IQR 경계는 순위 기반이라 더 강건하지만, 경계 밖이라는 사실만으로 오류를 증명하지 않는다.</p>
         <ol class="steps">
           <li><strong>탐지</strong><span>상자그림·산점도·규칙·z 점수 등으로 후보를 찾는다.</span></li>
           <li><strong>확인</strong><span>원천 기록, 단위, 입력 과정, 업무 맥락을 대조한다.</span></li>
@@ -167,7 +162,7 @@
           <li><strong>비교</strong><span>처리 전후 표본 수, 분포, 결론과 성능 변화를 기록한다.</span></li>
         </ol>
         <aside class="warning">
-          <h3>시험 함정: 경계는 판결문이 아니다</h3>
+          <h3>상자그림 경계 밖 값의 처리</h3>
           <ul>
             <li>상자그림 경계 밖 값은 <strong>이상값 후보</strong>이지 자동 삭제 대상이 아니다.</li>
             <li>극단값을 평균으로 대체하면 중요한 꼬리 정보를 없앨 수 있다.</li>
@@ -177,14 +172,14 @@
       </article>
 
       <article class="concept">
-        <h3>4. 통합은 조인 성공보다 행의 의미 보존이 중요하다</h3>
+        <h3>4. 통합 전후로 관측단위와 행 수를 확인한다</h3>
         <p>자료형과 단위, 시간대, 코드 체계, 키의 유일성을 맞춘 뒤 결합한다. 일대일로 예상한 키가 실제로 일대다이면 행 수와 합계가 부풀 수 있다. pandas의 <code>merge(validate=...)</code>처럼 예상 관계를 검증하는 장치를 쓰면 조용한 중복 증식을 막을 수 있다.</p>
         <div class="table-wrap" tabindex="0" aria-label="데이터 통합 점검표">
           <table>
             <thead><tr><th scope="col">점검</th><th scope="col">결합 전</th><th scope="col">결합 후</th></tr></thead>
             <tbody>
-              <tr><th scope="row">키</th><td>NULL·중복·형식 확인</td><td>미매칭·다중매칭 확인</td></tr>
-              <tr><th scope="row">행</th><td>기대 관계 1:1, 1:N 정의</td><td>행 수 증감과 원인 확인</td></tr>
+              <tr><th scope="row">키</th><td>결측·중복·형식 확인</td><td>미매칭·다중매칭 확인</td></tr>
+              <tr><th scope="row">행</th><td>기대 관계가 일대일인지 일대다인지 정의</td><td>행 수 증감과 원인 확인</td></tr>
               <tr><th scope="row">측정</th><td>원화/달러, kg/g, 시간대 통일</td><td>합계·범위·대표 표본 재검산</td></tr>
               <tr><th scope="row">중복</th><td>자연키·업무 정의 결정</td><td>완전 중복과 정상 반복거래 구분</td></tr>
             </tbody>
@@ -199,6 +194,7 @@
 
       <article class="concept">
         <h3>1. 표준화와 최소-최대 정규화</h3>
+        <p>아래 식에서 <var>x</var>는 변환할 값, <code>min</code>과 <code>max</code>는 각각 학습 자료의 최솟값과 최댓값, <code>median</code>은 중앙값이다. <code>log</code>는 큰 양수의 범위를 압축하는 로그 함수이며, 밑과 0·음수 처리 방식을 확인해야 한다.</p>
         <div class="table-wrap" tabindex="0" aria-label="스케일 변환 비교">
           <table>
             <thead><tr><th scope="col">방법</th><th scope="col">공식·결과</th><th scope="col">특징</th></tr></thead>
@@ -218,8 +214,8 @@
         <ul>
           <li><strong>명목형:</strong> 혈액형·지역처럼 순서가 없으므로 범주마다 0/1 열을 만드는 <strong>원-핫 인코딩(one-hot encoding)</strong>이 대표적이다.</li>
           <li><strong>순서형:</strong> 낮음·보통·높음처럼 순서는 있지만 간격이 같다고 단정할 수 없다.</li>
-          <li><strong>레이블 정수화 함정:</strong> 서울=1, 부산=2, 제주=3은 제주가 서울보다 “세 배”라는 거리를 만든다.</li>
-          <li><strong>고카디널리티:</strong> 범주가 너무 많으면 원-핫 차원이 커진다. 희귀 범주 묶기나 문제에 맞는 인코딩을 검토한다.</li>
+          <li><strong>명목형의 정수 부호화:</strong> 서울=1, 부산=2, 제주=3으로 두면 서울과 제주의 거리가 서울과 부산 거리의 두 배라는 관계가 생긴다.</li>
+          <li><strong>범주 수가 많을 때:</strong> 범주가 너무 많으면 원-핫 차원이 커진다. 희귀 범주 묶기나 문제에 맞는 인코딩을 검토한다.</li>
         </ul>
         <p>구간화는 연속값을 범주로 줄여 해석과 비선형 패턴 표현을 도울 수 있지만, 구간 안 차이를 버리고 경계 근처의 작은 차이를 크게 만들 수 있다. 동일 간격과 동일 빈도 구간화는 목적이 다르다.</p>
       </article>
@@ -237,8 +233,9 @@
             </tbody>
           </table>
         </div>
-        <p>좋은 파생변수는 업무 가설을 계산 가능한 규칙으로 표현한다. 예를 들어 4월 1일 이탈을 예측한다면 “최근 30일 구매 횟수”는 4월 1일 이전 기록만 써야 한다. 이탈 뒤의 환불·해지 처리값을 넣으면 목표를 미리 알려주는 누수가 된다.</p>
-        <p>학습 과정에서 평균·분위수·범주 빈도처럼 데이터 전체에서 추정하는 규칙은 학습 폴드 안에서만 정한다. 반면 날짜에서 요일을 뽑는 고정 행 단위 변환은 미래 관측값을 보지 않는 한 분할 전후 결과가 같다.</p>
+        <p>파생변수는 업무 가설을 계산 가능한 규칙으로 표현한다. 예를 들어 4월 1일 이탈을 예측한다면 “최근 30일 구매 횟수”는 4월 1일 이전 기록만 써야 한다. 이탈 뒤의 환불·해지 처리값을 넣으면 목표를 미리 알려주는 누수가 된다.</p>
+        <p>교차검증에서는 데이터를 여러 차례 학습 부분과 검증 부분으로 나누어 평가한다. 평균·분위수·범주 빈도처럼 데이터에서 추정하는 규칙은 매 차례의 학습 부분 안에서만 정한다. 반면 날짜에서 요일을 뽑는 고정 행 단위 변환은 미래 관측값을 보지 않는 한 분할 전후 결과가 같다.</p>
+        <p>scikit-learn에서 <code>fit</code>은 대체값·평균·범주 목록처럼 데이터에 따라 달라지는 규칙을 학습하는 동작이고, <code>transform</code>은 이미 정한 규칙을 다른 행에 그대로 적용하는 동작이다. 학습 데이터에만 <code>fit</code>하고 검증·시험 데이터에는 같은 객체의 <code>transform</code>을 적용해야 평가할 자료의 정보가 규칙 학습에 섞이지 않는다.</p>
       </article>
 
       <article class="concept">
@@ -249,24 +246,24 @@
             <tbody>
               <tr><th scope="row">표본 축소</th><td>단순·층화·군집 표본추출</td><td>모집단 대표성과 희귀 집단</td></tr>
               <tr><th scope="row">변수 선택</th><td>필터·래퍼·임베디드</td><td>원래 변수의 해석 가능성</td></tr>
-              <tr><th scope="row">차원 추출</th><td><a href="03-unsupervised-advanced.html#pca">주성분분석(PCA)</a> 등</td><td>정보를 새 축에 압축</td></tr>
+              <tr><th scope="row">차원 추출</th><td><a href="03-unsupervised-advanced.html#pca">주성분분석(principal component analysis, PCA)</a> 등</td><td>정보를 새 축에 압축</td></tr>
               <tr><th scope="row">집계·압축</th><td>시간·공간 집계, 비닝</td><td>분석에 필요한 해상도</td></tr>
             </tbody>
           </table>
         </div>
-        <p>필터 방식은 상관·검정·정보량 등 모형 밖 기준으로 빠르게 고르고, 래퍼는 변수 조합별 모형 성능을 반복 평가하며, 임베디드는 L1 규제나 나무처럼 학습 과정 안에서 선택한다. <a href="03-unsupervised-advanced.html#pca">주성분분석(principal component analysis, PCA)</a>처럼 원변수를 새 축으로 바꾸는 차원 추출과 달리 원래 변수를 남긴다. 선택 기준도 학습 데이터에서만 추정한다.</p>
+        <p>필터 방식은 상관·검정·정보량처럼 모형 밖에서 계산한 기준으로 변수를 고른다. 래퍼 방식은 변수 조합마다 모형을 다시 학습해 성능을 비교한다. 임베디드 방식은 모형 학습 중에 변수를 선택한다. 대표 사례인 <strong>L1 규제</strong>는 계수 절댓값의 합인 L1 노름에 벌점을 주어 일부 계수를 0으로 만들 수 있다. 이 세 방법은 원래 변수 중 일부를 남기지만, PCA는 원변수를 결합한 새 축을 만든다. 어느 방법이든 선택 기준은 학습 데이터에서만 추정한다.</p>
       </article>
 
       <article class="concept">
         <h3>5. 클래스 불균형은 정확도보다 평가 설계부터 바꾼다</h3>
-        <p>양성 1% 자료에서 모두 음성이라 답하면 정확도는 99%지만 양성을 하나도 찾지 못한다. 층화 분할로 평가 집합의 비율을 관리하고 혼동행렬·정밀도·재현율 같은 지표를 본 뒤, 필요하면 클래스 가중치나 학습 집합의 과소·과대표집을 검토한다.</p>
+        <p>양성 1% 자료에서 모두 음성이라 답하면 정확도는 99%지만 양성을 하나도 찾지 못한다. 이때 <strong>정밀도</strong>는 양성으로 예측한 사례 중 실제 양성의 비율이고, <strong>재현율</strong>은 실제 양성 중 모형이 찾아낸 비율이다. 층화 분할로 평가 집합의 클래스 비율을 관리하고 혼동행렬·정밀도·재현율을 확인한 뒤, 필요하면 클래스 가중치나 학습 집합의 과소·과대표집을 검토한다.</p>
         <aside class="warning">
           <h3>변환 기준이 섞이기 쉬운 경우</h3>
           <ul>
             <li><strong>표준화 ≠ 정규분포화:</strong> 평균과 스케일을 바꿀 뿐 분포 모양을 자동으로 정규분포로 만들지 않는다.</li>
             <li><strong>정규화:</strong> 문맥에 따라 [0,1] 스케일 또는 벡터 노름 변환을 가리킬 수 있어 공식을 확인한다.</li>
             <li><strong>재표집은 학습 집합에서:</strong> 시험 분포를 인위적으로 바꾸면 운영 성능 해석이 흐려진다.</li>
-            <li><strong>fit은 학습만:</strong> 대체값·스케일·범주 목록·선택 기준은 학습 데이터로 정하고 나머지에 적용한다.</li>
+            <li><strong>규칙 학습과 적용 분리:</strong> 대체값·스케일·범주 목록·선택 기준은 학습 데이터에서 <code>fit</code>하고, 검증·시험 데이터에는 고정된 규칙을 <code>transform</code>한다.</li>
           </ul>
         </aside>
       </article>
@@ -274,7 +271,7 @@
 
     <section id="recall" aria-labelledby="recall-title">
       <p class="eyebrow">7분 · 회상 점검</p>
-      <h2 id="recall-title">처리 선택의 근거를 스스로 말해 보기</h2>
+      <h2 id="recall-title">처리 선택의 근거 다시 확인하기</h2>
       <div class="details-list">
         <details><summary>1. 데이터 품질의 다섯 점검 축은?</summary><p>완전성, 유효성, 일관성, 유일성, 적시성이다.</p></details>
         <details><summary>2. NaN을 동등 비교 대신 전용 함수로 확인하는 이유는?</summary><p>NaN은 일반 숫자와 달리 자기 자신과도 같지 않은 비교 의미를 가지므로 <code>isna</code>·<code>isnan</code> 등을 써야 한다.</p></details>
@@ -287,17 +284,17 @@
         <details><summary>9. 표준화와 최소-최대 변환의 결과 차이는?</summary><p>표준화는 평균 0·표준편차 1을 목표로 범위를 제한하지 않고, 최소-최대는 보통 [0,1] 범위로 옮긴다.</p></details>
         <details><summary>10. 명목형 범주를 단순 정수화할 때의 위험은?</summary><p>실제로 없는 순서와 거리 관계를 모형에 부여할 수 있다.</p></details>
         <details><summary>11. 필터·래퍼·임베디드 변수 선택의 차이는?</summary><p>각각 모형 밖 통계 기준, 변수 조합의 반복 성능, 모형 학습 과정 안에서 선택한다.</p></details>
-        <details><summary>12. 전처리 누수를 막는 기본 규칙은?</summary><p>먼저 데이터를 분할하고 학습 데이터로만 변환 기준을 fit한 뒤 검증·시험 데이터에는 transform만 한다.</p></details>
+        <details><summary>12. 전처리 누수를 막는 기본 규칙은?</summary><p>먼저 데이터를 분할한다. 학습 데이터에서만 변환 기준을 <code>fit</code>하고, 검증·시험 데이터에는 그 고정된 기준으로 <code>transform</code>한다.</p></details>
         <details><summary>13. 파생변수에서 기준시점을 명시해야 하는 이유는?</summary><p>예측할 당시 알 수 없던 미래 기록이 집계나 상태값에 섞여 목표 누수가 생기는 일을 막기 위해서다.</p></details>
         <details><summary>14. 비율 파생변수에서 먼저 확인할 두 가지는?</summary><p>분모가 0 또는 매우 작은 경우와 분자·분모의 단위·의미가 맞는지다.</p></details>
       </div>
     </section>
 
     <section id="quiz" aria-labelledby="quiz-title">
-      <p class="eyebrow">14분 · 자체 제작 문제</p>
+      <p class="eyebrow">14분 · 개념 확인</p>
       <h2 id="quiz-title">14문제로 처리 기준 확인하기</h2>
       <ol class="quiz-list">
-        <li><p>필수 고객 ID가 비어 있는 문제와 가장 직접적으로 관련된 품질 축은?</p><ol class="choices" type="A"><li>완전성</li><li>적시성</li><li>유일성</li><li>정밀도</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 필요한 값의 존재 여부는 완전성이다. 적시성은 갱신 시점, 유일성은 중복, 정밀도는 측정 세밀도와 관련한다.</p></details></li>
+        <li><p>필수 고객 식별자가 비어 있는 문제와 가장 직접적으로 관련된 품질 축은?</p><ol class="choices" type="A"><li>완전성</li><li>적시성</li><li>유일성</li><li>정밀도</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 필요한 값의 존재 여부는 완전성이다. 적시성은 갱신 시점, 유일성은 중복, 정밀도는 측정 세밀도와 관련한다.</p></details></li>
         <li><p>결측값 처리 원칙으로 가장 타당한 것은?</p><ol class="choices" type="A"><li>목표변수 결측은 입력변수 결측과 같은 방식으로 대체해도 된다.</li><li>평균 대체는 다른 변수와의 관계를 보존하므로 원인 분석 없이 우선 적용한다.</li><li>MNAR는 관측된 다른 변수만으로 결측을 설명할 수 있다.</li><li>원인과 비율, 변수 역할을 보고 방법을 정한다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> 결측의 원인·비율·변수 역할·분석 목적을 함께 보고 처리한다. B는 평균 대체가 분산과 변수 관계를 왜곡할 수 있다는 점을 거꾸로 말했고, C는 MAR에 가까운 설명이다.</p></details></li>
         <li><p>극단값이 많은 소득 변수의 단순 대체값으로 평균보다 먼저 검토할 통계량은?</p><ol class="choices" type="A"><li>중앙값</li><li>최댓값</li><li>범위</li><li>합계</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 중앙값은 극단값 영향이 작다. 나머지는 중심 위치 대체값으로 부적절하다. 다만 실제 선택은 결측 원인과 분석 목적도 본다.</p></details></li>
         <li><p>Q1=10, Q3=18일 때 1.5IQR 기준의 위쪽 경계는?</p><ol class="choices" type="A"><li>20</li><li>26</li><li>30</li><li>38</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> IQR=Q3−Q1=8, 위쪽 경계는 Q3+1.5IQR=18+12=30이다. A는 Q3에 2를 더한 값, B는 IQR을 한 번만 더한 값, D는 Q3에 2.5IQR을 더한 계산 오류다. 경계 밖은 검토 후보이지 자동 오류가 아니다.</p></details></li>
@@ -327,7 +324,7 @@ z_scores = [(x - mean(filled)) / stdev(filled) for x in filled]</code></pre>
     </section>
 
     <section class="panel finish" aria-labelledby="finish-title">
-      <p class="eyebrow">처리 결정을 마무리하며</p><h2 id="finish-title">변환은 값을 고치는 일이 아니라 측정 과정을 보존하는 일이다</h2>
+      <p class="eyebrow">처리 결과 점검</p><h2 id="finish-title">변환 뒤에도 측정 의미와 평가 경계를 보존한다</h2>
       <p>예를 들어 고액 거래가 오류인지 확인하지 않고 중앙값으로 바꾸면 실제 사기 신호까지 지울 수 있다. 원천·정의·결측 원인·결합 키를 먼저 확인하고 학습 자료에서 정한 변환을 검증 자료에 같은 방식으로 적용해야 비교 가능한 평가가 된다.</p>
     </section>
 
@@ -342,9 +339,9 @@ z_scores = [(x - mean(filled)) / stdev(filled) for x in filled]</code></pre>
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">결측·병합·변환을 확인할 문서</p><h2 id="sources-title">pandas·scikit-learn·NIST 처리 기준</h2>
+      <p class="eyebrow">결측·병합·변환을 확인할 문서</p><h2 id="sources-title">pandas·scikit-learn·미국 국립표준기술연구소(NIST) 처리 기준</h2>
       <ul class="sources">
-        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
+        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">한국데이터산업진흥원 · 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
         <li><a href="https://pandas.pydata.org/docs/user_guide/missing_data.html">pandas 결측 데이터 안내</a> — 결측 표현과 판별·삭제·대체</li>
         <li><a href="https://pandas.pydata.org/docs/user_guide/merging.html">pandas 병합 안내</a> — 조인과 키 유일성 검증</li>
         <li><a href="https://scikit-learn.org/stable/modules/impute.html">scikit-learn 결측값 대체</a> — 단순 대체와 결측 표시</li>
@@ -353,7 +350,7 @@ z_scores = [(x - mean(filled)) / stdev(filled) for x in filled]</code></pre>
         <li><a href="https://scikit-learn.org/stable/modules/feature_selection.html">scikit-learn 변수 선택</a> — 필터·재귀·모형 기반 선택</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm">NIST 이상값 탐지</a> — 이상값의 원인·z 점수·강건한 대안과 처리 원칙</li>
       </ul>
-      <p class="source-note">DATAQ 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 실제 전처리는 원천 시스템의 정의·권한·운영 시점과 함께 검증한다.</p>
+      <p class="source-note">빅데이터분석기사 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 실제 전처리는 원천 시스템의 정의·권한·운영 시점과 함께 검증한다.</p>
     </section>
 
     <nav class="bottom-nav" aria-label="단원 이동">

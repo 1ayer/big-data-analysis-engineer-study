@@ -33,18 +33,18 @@
       <p class="eyebrow">공식 범위 · 통계기법 이해</p>
       <h2 id="scope-title">확률·표본분포·추정·검정</h2>
       <p>확률 법칙과 대표 분포, 표본추출, 중심극한정리, 추정, 가설검정과 주요 검정법을 다룬다.</p>
-      <h3>이 단원을 마치면</h3>
+      <h3>학습 목표</h3>
       <ul class="check-list">
         <li>조건부확률·독립·베이즈 정리를 식과 사례로 구분한다.</li>
         <li>변수와 사건 구조에 맞는 대표 확률분포를 고른다.</li>
         <li>표준오차와 신뢰구간의 의미를 계산하고 바르게 해석한다.</li>
         <li>유의확률(p-value), 유의수준, 1·2종 오류와 검정력을 혼동하지 않는다.</li>
-        <li>자료 구조와 질문에 맞춰 t 검정·분산분석(ANOVA)·카이제곱·비모수 검정을 연결한다.</li>
+        <li>자료 구조와 질문에 맞춰 t 검정·분산분석(analysis of variance, ANOVA)·카이제곱·비모수 검정을 연결한다.</li>
       </ul>
     </section>
 
     <section aria-labelledby="precheck-title">
-      <p class="eyebrow">4분 · 사전 점검</p><h2 id="precheck-title">문장으로 먼저 답하기</h2>
+      <p class="eyebrow">4분 · 사전 점검</p><h2 id="precheck-title">확률과 추론에서 자주 뒤집히는 조건</h2>
       <ol class="questions">
         <li>독립과 배반은 같은 뜻인가?</li>
         <li>표본 크기가 네 배가 되면 평균의 표준오차는 어떻게 되는가?</li>
@@ -57,37 +57,53 @@
     <section id="probability" aria-labelledby="probability-title">
       <p class="eyebrow">사건과 분포를 수량화하기</p><h2 id="probability-title">사건의 관계를 식으로 번역한다</h2>
       <article class="concept">
-        <h3>공통 사례를 확률 질문으로 바꾸기</h3>
-        <p>앞 장의 8명 중 이탈은 C04와 C06, 두 명이다. 사건 A를 “이탈”, B를 “방문횟수 2회 이하”라고 두면 P(A)=2/8, P(B)=3/8, P(A∩B)=2/8이다. 따라서 P(A|B)=(2/8)/(3/8)=2/3이다. 낮은 방문 고객 셋 중 둘이 이탈했다는 뜻이지, 낮은 방문이 이탈의 원인이라는 뜻은 아니다.</p>
+        <h3>고객 8명의 상대도수로 조건부확률을 추정한다</h3>
+        <p>온라인 상점의 고객 8명 중 C04와 C06이 다음 달에 이탈했다. 방문횟수가 2회 이하인 고객은 C01·C04·C06 세 명이고, 그중 C04·C06 두 명이 이탈했다. 사건 A를 “이탈”, 사건 B를 “방문횟수 2회 이하”라고 두면 표본에서 관측한 상대도수는 P(A)=2/8, P(B)=3/8, P(A∩B)=2/8이다. 따라서 P(A|B)=(2/8)/(3/8)=2/3이다.</p>
+        <p>이 사례의 2/8과 2/3은 관측 자료의 상대도수로 미지의 확률을 추정한 값이다. 확률은 표본공간의 사건에 0부터 1 사이 값을 부여하는 수학적 척도이며, 항상 관측 비율로만 정의되지는 않는다. 공정한 주사위의 한 면이 나올 이론적 확률 1/6처럼 모형의 대칭성에서 정할 수도 있다. 또한 P(A|B)=2/3은 방문이 적은 고객 집단에서 관측한 이탈 비율이며, 방문 감소가 이탈을 일으켰다는 인과효과를 뜻하지 않는다.</p>
         <figure class="learning-figure visual-flow visual-grid concept-figure">
           <svg viewBox="0 0 760 180" role="img" aria-labelledby="stat-figure-title stat-figure-desc">
             <title id="stat-figure-title">조건부확률에서 표본분포와 검정 선택으로 이어지는 흐름</title><desc id="stat-figure-desc">8명 중 낮은 방문 고객 3명과 그중 이탈 2명을 조건부확률로 계산한 뒤, 더 큰 무작위 표본의 평균이 반복 표본에서 분포를 이룬다는 점과 검정 선택 조건을 연결한다.</desc>
             <rect x="12" y="35" width="210" height="110" rx="8" fill="#e8f0fe"/><text x="28" y="62">사건과 조건</text><text x="28" y="88">B: 방문 2회 이하 = 3명</text><text x="28" y="112">A∩B: 이탈 = 2명</text><text x="28" y="134">P(A|B)=2/3</text><path d="M230 90h60" stroke="#345" stroke-width="3"/><path d="M282 82l12 8-12 8" fill="none" stroke="#345" stroke-width="3"/>
-            <rect x="302" y="35" width="210" height="110" rx="8" fill="#fff4df"/><text x="318" y="62">반복 표본의 평균</text><path d="M325 118h160" stroke="#345"/><path d="M345 112q30-55 60 0t60 0" fill="none" stroke="#d05a4e" stroke-width="3"/><text x="330" y="136">표준오차 = s/√n</text><path d="M520 90h60" stroke="#345" stroke-width="3"/><path d="M572 82l12 8-12 8" fill="none" stroke="#345" stroke-width="3"/>
+            <rect x="302" y="35" width="210" height="110" rx="8" fill="#fff4df"/><text x="318" y="62">반복 표본의 평균</text><path d="M325 118h160" stroke="#345"/><path d="M345 112q30-55 60 0t60 0" fill="none" stroke="#d05a4e" stroke-width="3"/><text x="330" y="136">표본마다 평균이 달라짐</text><path d="M520 90h60" stroke="#345" stroke-width="3"/><path d="M572 82l12 8-12 8" fill="none" stroke="#345" stroke-width="3"/>
             <rect x="592" y="35" width="155" height="110" rx="8" fill="#e7f6ec"/><text x="608" y="62">추론 선택</text><text x="608" y="88">평균? 비율?</text><text x="608" y="112">독립? 대응?</text><text x="608" y="134">가정 점검</text>
           </svg>
-          <figcaption>확률은 관측된 사건의 비율을 말하고, 표본분포는 같은 설계를 반복했을 때 통계량이 얼마나 흔들리는지 말한다. 검정은 질문과 표본 구조에 맞춰 고른다.</figcaption>
+          <figcaption>왼쪽은 고객 8명에게서 관측한 상대도수로 조건부확률을 추정한 예다. 가운데는 같은 표본추출을 반복할 때 평균이 이루는 표본분포, 오른쪽은 질문과 자료 구조에 따른 추론 선택을 나타낸다.</figcaption>
         </figure>
       </article>
 
       <article class="concept">
         <h3>1. 합집합·교집합·조건부확률</h3>
+        <p><span class="nowrap">A∪B</span>는 A 또는 B가 일어나는 합집합, <span class="nowrap">A∩B</span>는 A와 B가 함께 일어나는 교집합이다. 세로선이 들어간 <span class="nowrap">P(A|B)</span>는 B가 주어졌을 때 A의 조건부확률이며 <span class="nowrap">P(B)&gt;0</span>일 때 정의된다.</p>
         <div class="equation-grid" aria-label="확률 기본 공식">
           <div><span>덧셈법칙</span><strong>P(A∪B)=P(A)+P(B)−P(A∩B)</strong></div>
           <div><span>조건부확률</span><strong>P(A|B)=P(A∩B)/P(B)</strong></div>
           <div><span>곱셈법칙</span><strong>P(A∩B)=P(B)P(A|B)</strong></div>
         </div>
         <p><strong>배반</strong>은 동시에 일어날 수 없어 P(A∩B)=0인 관계다. <strong>독립</strong>은 한 사건의 발생이 다른 사건 확률을 바꾸지 않아 P(A|B)=P(A), 곧 P(A∩B)=P(A)P(B)인 관계다. 확률이 양수인 두 배반사건은 동시에 일어나지 못하므로 오히려 독립이 아니다.</p>
+        <h4>진단검사 10,000명의 2×2 표</h4>
+        <p>아래 예에서 질환자는 100명, 비질환자는 9,900명이다. <strong>유병률</strong>은 전체 중 실제 질환자의 비율, <strong>민감도(sensitivity)</strong>는 질환자 중 검사 양성의 비율, <strong>특이도(specificity)</strong>는 비질환자 중 검사 음성의 비율이다. <strong>양성예측도(positive predictive value, PPV)</strong>는 검사 양성자 중 실제 질환자의 비율이다.</p>
+        <div class="table-wrap" tabindex="0" aria-label="진단검사 결과 2 곱하기 2 표">
+          <table>
+            <thead><tr><th scope="col">검사 결과</th><th scope="col">실제 질환</th><th scope="col">실제 비질환</th><th scope="col">합계</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">양성</th><td>90명</td><td>495명</td><td>585명</td></tr>
+              <tr><th scope="row">음성</th><td>10명</td><td>9,405명</td><td>9,415명</td></tr>
+              <tr><th scope="row">합계</th><td>100명</td><td>9,900명</td><td>10,000명</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>유병률은 100/10,000=1%, 민감도는 90/100=90%, 특이도는 9,405/9,900=95%다. 양성예측도는 90/585≈15.4%다. 검사의 민감도와 특이도가 높아도 질환이 드물면 비질환자 수가 매우 많아 거짓 양성 495명이 생기고, 양성자 가운데 실제 질환자의 비율은 낮아질 수 있다.</p>
         <div class="formula">P(A|B) = P(B|A)P(A) / P(B)</div>
-        <p>베이즈 정리는 원인 A가 결과 B를 만들 확률 P(B|A)와 사전확률 P(A)를 이용해 결과 B를 본 뒤 원인 A일 확률 P(A|B)를 갱신한다. 희귀 질환 검사는 민감도·특이도가 높아도 유병률이 낮으면 양성예측도가 생각보다 낮을 수 있다.</p>
-        <aside class="callout compact"><strong>구분 기준 · 조건의 방향:</strong> “질환이면 양성”과 “양성이면 질환”은 조건의 방향이 다르다. 베이즈 정리는 방향을 뒤집을 때 전체 양성 중 실제 환자의 비율을 다시 계산한다.</aside>
+        <p>베이즈 정리는 사전확률 P(A)와 A일 때 B가 관측될 확률 P(B|A)를 이용해 B를 본 뒤 A일 확률 P(A|B)를 계산한다. 위 표에서 A를 질환, B를 검사 양성으로 두면 P(A|B)=90/585다. “질환이면 양성”인 민감도 P(B|A)와 “양성이면 질환”인 양성예측도 P(A|B)는 조건의 방향과 분모가 다르다.</p>
       </article>
 
       <article class="concept">
         <h3>2. 이산·연속 확률변수와 기대값</h3>
-        <p>확률변수는 무작위 결과를 수치로 대응한다. 이산형은 셀 수 있는 값에 확률질량함수(PMF)를, 연속형은 구간 확률을 밀도로 표현하는 확률밀도함수(PDF)를 쓴다. 연속형에서 한 점의 확률은 0이며 면적이 구간 확률이다. 누적분포함수 CDF는 F(x)=P(X≤x)다.</p>
+        <p>확률변수는 무작위 결과를 수치에 대응한다. 이산형은 셀 수 있는 값마다 확률을 주는 <strong>확률질량함수(probability mass function, PMF)</strong>를 쓴다. 연속형은 <strong>확률밀도함수(probability density function, PDF)</strong> 아래 면적으로 구간 확률을 구하며 한 점의 확률은 0이다. <strong>누적분포함수(cumulative distribution function, CDF)</strong>는 주어진 값 이하일 확률을 누적한 함수로 <span class="nowrap">F(x)=P(X≤x)</span>다.</p>
+        <p>아래 식에서 <var>X</var>는 확률변수, <var>x</var>는 X가 가질 수 있는 값, <span class="nowrap">P(X=x)</span>는 그 값의 확률이다. <span class="nowrap">E[X]</span>는 기대값이고 <var>μ=E[X]</var>는 확률변수의 평균이며, <span class="nowrap">Var(X)</span>는 분산이다. <var>a</var>와 <var>b</var>는 선형변환에 쓰는 상수다. 이산형 기대값 식의 <var>Σ</var>는 가능한 모든 <var>x</var>에 대해 <span class="nowrap">xP(X=x)</span>를 더한다. 연속형 변수는 밀도함수 <span class="nowrap">f(x)</span>를 가능한 값의 전 범위에서 적분한다.</p>
         <div class="equation-grid" aria-label="기대값과 분산">
-          <div><span>기대값</span><strong>E[X]=ΣxP(X=x)</strong></div>
+          <div><span>이산형 기대값</span><strong>E[X]=ΣxP(X=x)</strong></div>
+          <div><span>연속형 기대값</span><strong>E[X]=∫x f(x)dx</strong></div>
           <div><span>분산</span><strong>Var(X)=E[(X−μ)²]</strong></div>
           <div><span>선형변환</span><strong>Var(aX+b)=a²Var(X)</strong></div>
         </div>
@@ -95,6 +111,7 @@
 
       <article class="concept">
         <h3>3. 사건 구조로 대표 분포를 고른다</h3>
+        <p>아래 표에서 <var>n</var>은 시행 횟수, <var>p</var>는 한 시행의 성공확률, <var>λ</var>는 일정 구간의 평균 발생 횟수다. <var>a</var>와 <var>b</var>는 구간의 양 끝, <var>μ</var>는 평균, <var>σ</var>는 표준편차를 나타낸다.</p>
         <div class="table-wrap" tabindex="0" aria-label="대표 확률분포 비교">
           <table>
             <thead><tr><th scope="col">분포</th><th scope="col">대표 상황</th><th scope="col">평균·분산</th><th scope="col">핵심 조건</th></tr></thead>
@@ -143,27 +160,30 @@
             </tbody>
           </table>
         </div>
-        <p>층화는 각 층을 모두 대표하려 하고, 군집은 여러 군집 중 일부를 선택한다는 방향 차이를 기억한다. 편의·할당 표본 같은 비확률 추출은 빠르지만 선택확률을 알기 어려워 일반화에 더 강한 가정이 필요하다.</p>
+        <p>층화추출은 모든 층에서 표본을 뽑아 각 층의 대표성을 확보한다. 군집추출은 여러 자연 집단 중 일부를 선택해 조사 비용을 줄인다. 편의·할당 표본 같은 비확률 추출은 빠르지만 선택확률을 알기 어려워 모집단으로 일반화하려면 더 강한 가정이 필요하다.</p>
       </article>
 
       <article class="concept">
         <h3>2. 중심극한정리는 평균의 표본분포를 연결한다</h3>
-        <p><strong>중심극한정리(central limit theorem)</strong>에 따라 독립성과 유한한 분산 등 조건 아래 표본 크기가 커질수록 표본평균의 표본분포는 모집단 모양과 무관하게 정규분포에 가까워진다. 모집단 평균이 μ, <a href="02-exploration.html#univariate">표준편차</a>가 σ이면 표본평균의 평균은 μ, 표준오차는 σ/√n이다.</p>
+        <p><strong>중심극한정리(central limit theorem)</strong>에 따라 독립성과 유한한 분산 등 조건 아래 표본 크기가 커질수록 표본평균의 표본분포는 원래 분포가 정규분포가 아니어도 정규분포에 가까워진다. 모집단 평균이 μ, <a href="02-exploration.html#univariate">표준편차</a>가 σ이면 표본평균의 평균은 μ, 표준오차는 σ/√n이다.</p>
+        <p><strong>표준오차(standard error, SE)</strong>는 같은 방식으로 표본을 반복해서 뽑을 때 추정량이 얼마나 달라지는지를 나타낸다. 아래 식에서 <var>x̄</var>는 표본평균, <var>p̂</var>는 표본비율, <var>s</var>는 표본표준편차, <var>n</var>은 표본 크기다.</p>
         <div class="equation-grid" aria-label="표본평균과 표본비율 표준오차">
           <div><span>평균의 표준오차</span><strong>SE(x̄)=σ/√n ≈ s/√n</strong></div>
           <div><span>비율의 표준오차</span><strong>SE(p̂)=√[p(1−p)/n]</strong></div>
           <div><span>표본 4배</span><strong>SE는 1/2배</strong></div>
         </div>
-        <aside class="callout compact"><strong>구분 기준 · 표준편차와 표준오차:</strong> <strong>표준오차(standard error, SE)</strong>는 반복해서 표본을 뽑을 때 추정량이 얼마나 달라지는지를 나타낸다. 표준편차는 개별 관측값의 퍼짐이다. 표본 수가 네 배가 되면 표준오차는 절반이 된다.</aside>
+        <aside class="callout compact"><strong>표준편차와 표준오차:</strong> 표준편차는 한 표본 안의 개별 관측값이 얼마나 퍼졌는지를 나타낸다. 표준오차는 반복 표본에서 평균이나 비율 같은 추정량이 얼마나 흔들리는지를 나타낸다. 다른 조건이 같을 때 표본 수가 네 배가 되면 평균의 표준오차는 절반이 된다.</aside>
       </article>
 
       <article class="concept">
         <h3>3. 점추정과 구간추정</h3>
-        <p>점추정은 모수에 한 값을 제시하고, 구간추정은 불확실성을 범위로 표현한다. <strong>신뢰구간(confidence interval)</strong>은 같은 추정 절차를 반복했을 때 정해진 비율로 참 모수를 포함하도록 만든 구간이다. 좋은 추정량의 성질로 불편성(기대값이 모수), 일치성(표본 증가 시 모수에 수렴), 효율성(같은 조건에서 작은 분산)을 본다.</p>
+        <p>점추정은 모수에 한 값을 제시하고, 구간추정은 불확실성을 범위로 표현한다. <strong>신뢰구간(confidence interval)</strong>은 같은 추정 절차를 반복했을 때 정해진 비율로 참 모수를 포함하도록 만든 구간이다. 추정량을 비교할 때는 불편성(기대값이 모수), 일치성(표본 증가 시 모수에 수렴), 효율성(같은 조건에서 작은 분산)을 본다.</p>
+        <p>아래 식에서 <var>α</var>는 1에서 신뢰수준을 뺀 값이고, <span class="nowrap">t<sub>1−α/2,n−1</sub></span>은 자유도 <var>n−1</var>인 t 분포의 양측 임계값이다.</p>
         <div class="formula">모평균의 t 신뢰구간: x̄ ± t<sub>1−α/2,n−1</sub> · s/√n</div>
         <p>같은 자료라면 신뢰수준이 높을수록 임계값이 커져 구간이 넓어진다. 표본 수가 커지면 √n 항 때문에 좁아지고, 표본 표준편차가 크면 넓어진다. 전제와 추출 설계가 잘못되면 좁은 구간도 정확하지 않을 수 있다.</p>
         <aside class="warning"><h3>95% 신뢰구간의 정확한 해석</h3><p>같은 절차로 표본추출과 구간 계산을 반복하면 장기적으로 약 95%의 구간이 고정된 참 모수를 포함한다. 계산을 끝낸 특정 구간에 대해 빈도주의 해석으로 “모수가 들어 있을 확률이 95%”라고 말하지 않는다.</p></aside>
-        <p><strong>숫자로 끝까지 계산:</strong> 무작위로 뽑은 고객 64명의 최근 30일 주문금액 평균이 x̄=24만원, 표본표준편차가 s=16만원이라고 하자. x̄는 “엑스 바”, s는 “에스”, √n은 “엔의 제곱근”으로 읽는다. 표준오차는 16/√64=2만원이다. 자유도 63의 95% t 임계값을 약 2로 쓰면 오차한계는 2×2=4만원, 신뢰구간은 24±4, 즉 20~28만원이다. 단순무작위 표본·관측값 독립성, 평균의 표본분포 근사가 타당한지(또는 충분한 표본 크기)를 먼저 확인해야 한다.</p>
+        <p><strong>고객 64명의 신뢰구간:</strong> 무작위로 뽑은 고객 64명의 최근 30일 주문금액 평균이 x̄=24만원, 표본표준편차가 s=16만원이라고 하자. x̄는 “엑스 바”, s는 “에스”, √n은 “엔의 제곱근”으로 읽는다. 표준오차는 16/√64=2만원이다. 자유도 63의 95% t 임계값을 약 2로 쓰면 오차한계는 2×2=4만원, 신뢰구간은 24±4, 즉 20~28만원이다.</p>
+        <p>모분산을 모를 때 표준화한 통계량 <span class="nowrap">T=(x̄−μ)/(s/√n)</span>은 관측값이 서로 독립이고 같은 정규분포 모집단에서 나온 경우 자유도 <span class="nowrap">n−1</span>의 t 분포를 따른다. 정규분포가 아닌 모집단에서는 독립성과 유한한 분산 등 조건 아래 표본이 충분히 클 때 t 구간을 근사적으로 쓰기도 한다. 심한 비대칭·매우 두꺼운 꼬리·관측값 의존성·편향된 표본추출은 표본 수가 크다는 이유만으로 해결되지 않는다.</p>
       </article>
     </section>
 
@@ -180,7 +200,7 @@
           <li><strong>해석</strong><span>효과 크기·신뢰구간·가정·실무 중요성을 함께 보고한다.</span></li>
         </ol>
         <p><strong>유의확률(p-value)</strong>은 <strong>H₀가 참이라고 가정했을 때</strong> 현재 관측한 통계량과 같거나 더 극단적인 결과가 나올 확률이다. H₀가 참일 확률도, 결과가 우연일 확률도, 효과 크기도 아니다. p가 크면 H₀가 참이라고 증명한 것이 아니라 기각할 증거가 충분하지 않다는 뜻이다.</p>
-        <p><strong>같은 수치로 검정:</strong> 기준 평균이 μ₀=19만원인지 양측으로 확인한다면 H₀: μ=19, H₁: μ≠19이다. 위 표본의 t 통계량은 (x̄−μ₀)/(s/√n)=(24−19)/2=2.5다. 자유도 63의 α=0.05 양측 임계값 약 ±1.998보다 크므로 H₀를 기각한다. 정확한 95% 구간은 약 20.003~27.997만원으로 19만원을 포함하지 않아 같은 판단을 뒷받침한다. 이 예는 “유의/비유의”만으로 매출 차이의 실무 가치를 정하지 않는 이유도 보여준다.</p>
+        <p><strong>고객 64명의 평균 검정:</strong> 기준 평균이 μ₀=19만원인지 양측으로 확인한다면 H₀: μ=19, H₁: μ≠19이다. 위 표본의 t 통계량은 (x̄−μ₀)/(s/√n)=(24−19)/2=2.5다. 자유도 63의 α=0.05 양측 임계값 약 ±1.998보다 크므로 H₀를 기각한다. 정확한 95% 구간은 약 20.003~27.997만원으로 19만원을 포함하지 않아 같은 판단을 뒷받침한다. 다만 이 검정만으로 평균 차이의 업무상 크기나 발생 원인을 판단할 수는 없다.</p>
       </article>
 
       <article class="concept">
@@ -195,13 +215,18 @@
           </table>
         </div>
         <p>다른 조건이 같을 때 α를 매우 낮추면 거짓 양성은 줄지만 실제 효과를 놓치는 β가 커질 수 있다. 검정력은 효과가 클수록, 표본이 많을수록, 변동이 작을수록 대체로 커진다. 단측검정은 방향을 사전에 정했을 때 그 방향의 검정력이 높지만 반대 방향 효과를 기각 근거로 쓰지 못한다.</p>
-        <aside class="callout compact"><strong>적용 기준 · 1종 오류와 2종 오류:</strong> 이탈 방지 쿠폰의 효과가 없는데 있다고 판정하면 1종 오류(불필요한 비용), 효과가 있는데 놓치면 2종 오류(기회 손실)다. α=0.05는 전자의 장기 관리 기준이며 β와 검정력은 표본 수·변동·효과 크기에 따라 달라진다.</aside>
+        <aside class="callout compact"><strong>이탈 방지 쿠폰의 두 오류:</strong> 효과가 없는데 있다고 판정하면 1종 오류로 불필요한 비용이 생긴다. 효과가 있는데 놓치면 2종 오류로 고객을 유지할 기회를 잃는다. α=0.05는 전자의 장기 관리 기준이며 β와 검정력은 표본 수·변동·효과 크기에 따라 달라진다.</aside>
       </article>
 
       <article class="concept">
         <h3>3. 통계적 유의성과 실무적 중요성</h3>
-        <p>표본이 매우 크면 아주 작은 차이도 p값이 작아질 수 있다. 반대로 표본이 작으면 중요한 차이가 있어도 검정력이 부족할 수 있다. 평균 차이, 비율 차이, Cohen의 d, 오즈비 같은 효과 크기와 신뢰구간을 함께 제시해 차이의 방향·크기·불확실성을 평가한다.</p>
-        <p>여러 가설을 각각 α=0.05로 반복하면 적어도 하나의 거짓 양성이 생길 확률이 커진다. 사전 가설을 제한하거나 Bonferroni, FDR 같은 다중비교 보정을 문제에 맞게 검토한다.</p>
+        <p>표본이 매우 크면 업무상 의미가 작은 차이도 p값이 작아질 수 있다. 반대로 표본이 작으면 중요한 차이가 있어도 검정력이 부족할 수 있다. 효과 크기와 신뢰구간을 함께 제시해 차이의 방향·크기·불확실성을 평가한다.</p>
+        <ul>
+          <li><strong>평균·비율 차이:</strong> 두 집단의 차이를 원래 단위나 퍼센트포인트로 보여 준다.</li>
+          <li><strong>Cohen의 d:</strong> 두 평균의 차이를 표준편차 단위로 나타낸 표준화 효과크기다. 같은 개념을 재는 연구끼리 비교할 때 측정 단위가 달라도 차이의 상대적 크기를 살필 수 있지만, 연구 맥락과 척도 차이까지 없애 주지는 않는다.</li>
+          <li><strong>오즈비(odds ratio):</strong> 사건 확률이 <var>p</var>일 때 오즈는 사건 확률을 비사건 확률로 나눈 <span class="nowrap">p/(1−p)</span>다. 오즈비는 한 집단의 오즈를 다른 집단의 오즈로 나눈 값이며, 1이면 두 집단의 오즈가 같다. 확률비와는 값과 해석이 다르다.</li>
+        </ul>
+        <p>여러 가설을 각각 α=0.05로 검정하면 적어도 하나의 거짓 양성이 생길 확률이 커진다. <strong>Bonferroni 보정</strong>은 전체 유의수준을 검정 수로 나누어 한 번이라도 거짓 양성이 나올 확률을 보수적으로 관리한다. <strong>거짓발견률(false discovery rate, FDR)</strong> 절차는 기각한 가설들 가운데 거짓 양성이 차지하는 기대 비율을 관리한다. 확인할 가설의 수와 거짓 양성의 비용에 맞춰 보정 방식을 정한다.</p>
       </article>
     </section>
 
@@ -209,20 +234,25 @@
       <p class="eyebrow">자료 구조에 맞는 검정 선택</p><h2 id="selection-title">목표변수·집단 수·독립성을 먼저 본다</h2>
       <div class="table-wrap" tabindex="0" aria-label="대표 검정 선택표">
         <table>
-          <thead><tr><th scope="col">질문·자료 구조</th><th scope="col">대표 모수 검정</th><th scope="col">대표 비모수 대안</th></tr></thead>
+          <thead><tr><th scope="col">자료 구조·질문</th><th scope="col">대표 검정</th><th scope="col">직접 비교하는 대상</th></tr></thead>
           <tbody>
-            <tr><th scope="row">한 집단 평균 vs 기준</th><td>일표본 t</td><td>Wilcoxon 부호순위 등</td></tr>
-            <tr><th scope="row">독립 두 집단 평균</th><td>독립표본 t, Welch t</td><td>Mann–Whitney U</td></tr>
-            <tr><th scope="row">같은 개체 전후</th><td>대응표본 t</td><td>Wilcoxon 부호순위</td></tr>
-            <tr><th scope="row">독립 3집단 이상 평균</th><td>일원 분산분석(ANOVA)</td><td>Kruskal–Wallis</td></tr>
-            <tr><th scope="row">범주형 두 변수 관계</th><td>카이제곱 독립성 검정</td><td>작은 기대빈도는 Fisher 정확검정 검토</td></tr>
-            <tr><th scope="row">수치형 두 변수 선형관계</th><td>피어슨 상관 검정</td><td>스피어만 순위상관</td></tr>
+            <tr><th scope="row">한 집단과 기준값</th><td>일표본 t</td><td>모집단 평균과 기준값</td></tr>
+            <tr><th scope="row">독립 두 집단의 평균</th><td>Welch t, 독립표본 t</td><td>두 모집단 평균</td></tr>
+            <tr><th scope="row">독립 두 집단의 순위·분포</th><td>Mann–Whitney U</td><td>두 집단 값의 순위와 분포 차이</td></tr>
+            <tr><th scope="row">같은 개체 전후의 평균</th><td>대응표본 t</td><td>쌍별 차이의 모집단 평균</td></tr>
+            <tr><th scope="row">같은 개체 전후의 부호·순위</th><td>Wilcoxon 부호순위</td><td>쌍별 차이의 분포가 0을 중심으로 대칭인지</td></tr>
+            <tr><th scope="row">독립 3집단 이상 평균</th><td>일원 분산분석(ANOVA)</td><td>모든 모집단 평균의 동일성</td></tr>
+            <tr><th scope="row">독립 3집단 이상 순위·분포</th><td>Kruskal–Wallis</td><td>여러 집단의 순위와 분포 차이</td></tr>
+            <tr><th scope="row">범주형 두 변수 관계</th><td>카이제곱 독립성, Fisher 정확검정</td><td>교차표의 관측빈도와 독립 가정 아래 빈도</td></tr>
+            <tr><th scope="row">수치형 두 변수의 선형관계</th><td>피어슨 상관 검정</td><td>선형 상관</td></tr>
+            <tr><th scope="row">수치·서열형 두 변수의 단조관계</th><td>스피어만 순위상관</td><td>순위의 단조 상관</td></tr>
           </tbody>
         </table>
       </div>
-      <p>모수검정은 단순히 “표본 30 이상이면 무조건” 고르는 것이 아니다. 독립성, 자료 척도, 분포와 잔차, 등분산 등 해당 검정의 가정을 진단한다. Welch t는 독립 두 집단의 등분산을 가정하지 않는 대표 선택이다.</p>
+      <p>Mann–Whitney U와 Kruskal–Wallis는 관측값을 순위로 바꾸어 집단의 순위·분포 차이를 검정하며 평균 차이를 직접 검정하지 않는다. 집단의 분포 형태와 산포가 같고 위치만 다르다는 조건이 있어야 결과를 위치나 중앙값 차이로 좁혀 해석할 수 있다. Wilcoxon 부호순위 결과를 쌍별 차이의 중앙값으로 해석할 때도 차이 분포의 대칭성이 필요하다.</p>
+      <p>표본 크기만으로 검정을 선택할 수는 없다. 독립성, 자료 척도, 분포와 잔차, 등분산 등 해당 검정의 가정을 진단한다. Welch t는 독립 두 집단의 등분산을 가정하지 않는 대표 선택이다.</p>
       <p><strong>분산분석(analysis of variance, ANOVA)</strong>은 집단 사이 변동을 집단 안 변동과 비교해 여러 평균을 한 번에 검정한다. 일원 ANOVA의 H₀는 모든 집단 평균이 같다는 것이고, 기각하면 <strong>적어도 하나</strong>가 다르다는 뜻이다. 어느 집단끼리 다른지는 사후 다중비교가 필요하다. F 통계량은 집단 사이 변동을 집단 안 변동과 비교한다.</p>
-      <p>카이제곱 독립성 검정은 관측빈도와 H₀ 아래 기대빈도의 차이를 <span class="nowrap">χ²=Σ(O−E)²/E</span>로 합한다. 원자료의 개별 행보다 빈도표와 기대빈도 조건이 핵심이다.</p>
+      <p>카이제곱 독립성 검정에서 <var>O</var>는 각 셀의 관측빈도, <var>E</var>는 H₀ 아래 기대빈도다. <var>Σ</var>는 교차표의 모든 셀에서 계산한 <span class="nowrap">(O−E)²/E</span>를 더한다는 뜻이며, 그 합이 <span class="nowrap">χ²=Σ(O−E)²/E</span>다. 원자료의 개별 행보다 빈도표와 기대빈도 조건이 핵심이다.</p>
       <aside class="warning">
         <h3>검정 결과를 과장하지 않는 기준</h3>
         <ul>
@@ -257,12 +287,12 @@
     </section>
 
     <section id="quiz" aria-labelledby="quiz-title">
-      <p class="eyebrow">15분 · 자체 제작 문제</p><h2 id="quiz-title">15문제로 추론 조건과 해석 확인하기</h2>
+      <p class="eyebrow">15분 · 개념 확인</p><h2 id="quiz-title">15문제로 추론 조건과 해석 확인하기</h2>
       <ol class="quiz-list">
         <li><p>P(A)=0.5, P(B)=0.4, P(A∩B)=0.2일 때 A와 B의 관계는?</p><ol class="choices" type="A"><li>배반</li><li>P(A|B)=0.2이므로 종속</li><li>교집합이 양수이므로 판단 불가</li><li>독립</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>D.</strong> P(A)P(B)=0.5×0.4=0.2가 교집합과 같아 독립이다. B는 조건부확률의 분모 P(B)=0.4를 빼서 0.2로 잘못 썼으며 실제 P(A|B)=0.2/0.4=0.5다. A는 교집합이 0이어야 하는 배반 조건을, C는 양의 교집합과 독립이 양립할 수 있음을 놓친다.</p></details></li>
         <li><p>P(A)=0.6, P(B)=0.5, P(A∩B)=0.3일 때 P(A∪B)는?</p><ol class="choices" type="A"><li>0.3</li><li>0.5</li><li>0.8</li><li>1.1</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> 합집합은 0.6+0.5−0.3=0.8로, 교집합 0.3을 한 번 빼 중복 계산을 제거한다. A는 교집합만, B는 B의 확률만, D는 교집합을 빼지 않은 합계다.</p></details></li>
         <li><p>고정된 10개 제품 중 불량 제품 수를, 각 제품 불량확률이 같고 독립이라 가정해 모형화할 분포는?</p><ol class="choices" type="A"><li>이항</li><li>포아송</li><li>초기하</li><li>기하</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 고정된 n번의 독립 시행에서 성공 수를 세므로 이항분포다. B는 일정 시간·공간의 사건 수, C는 비복원 표본, D는 첫 성공까지의 시행 수에 맞는다.</p></details></li>
-        <li><p>X~Binomial(n=20,p=0.3)일 때 기대값은?</p><ol class="choices" type="A"><li>0.3</li><li>6</li><li>14</li><li>20</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 이항분포의 기대값은 시행 수와 성공확률의 곱인 np=20×0.3=6이다. A는 성공확률 p만, C는 실패 기대 횟수 n(1−p)=14, D는 시행 수 n만 쓴 오류다.</p></details></li>
+        <li><p>확률변수 X가 n=20, p=0.3인 이항분포를 따를 때 기대값은?</p><ol class="choices" type="A"><li>0.3</li><li>6</li><li>14</li><li>20</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> 이항분포의 기대값은 시행 수와 성공확률의 곱인 np=20×0.3=6이다. A는 성공확률 p만, C는 실패 기대 횟수 n(1−p)=14, D는 시행 수 n만 쓴 오류다.</p></details></li>
         <li><p>시간당 평균 4건 발생하는 사건 수를 대표적으로 설명할 분포는?</p><ol class="choices" type="A"><li>포아송</li><li>이항</li><li>지수</li><li>기하</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 일정 구간에서 독립적으로 발생하는 사건 횟수는 포아송분포의 대표 상황이다. B는 고정 시행의 성공 수, C는 다음 사건까지의 대기시간, D는 첫 성공까지의 시행 수를 모델링한다.</p></details></li>
         <li><p>모분산을 모르는 작은 표본에서 정규성 가정 아래 모평균을 추론할 때 대표 분포는?</p><ol class="choices" type="A"><li>t</li><li>표준정규 z</li><li>카이제곱</li><li>F</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 표본 표준편차로 모표준편차를 대신한 평균 추론에는 t 분포가 대표적이다. B는 모표준편차를 아는 경우의 표준화에 가깝고 C·D는 분산·분산비 검정에 쓰인다.</p></details></li>
         <li><p>지역을 대도시·중소도시·농촌으로 나누고 각 집단에서 표본을 뽑는 방법은?</p><ol class="choices" type="A"><li>층화추출</li><li>군집추출</li><li>편의추출</li><li>눈덩이추출</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 대도시·중소도시·농촌이라는 층을 먼저 나누고 각 층에서 표본을 뽑는 조건이 층화추출이다. B는 자연 집단 몇 개를 뽑아 그 안을 조사하는 방식이고 C·D는 대표성 확보를 위한 층 구성이 아니다.</p></details></li>
@@ -273,20 +303,20 @@
         <li><p>실제로 효과가 없는데 효과가 있다고 결론 내리는 오류는?</p><ol class="choices" type="A"><li>1종 오류</li><li>2종 오류</li><li>검정력 부족</li><li>신뢰구간의 폭</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> H₀가 참인데 기각해 효과가 있다고 한 거짓 양성이 1종 오류다. 가장 가까운 B는 H₀가 거짓인데 기각하지 못해 실제 효과를 놓치는 거짓 음성이며, C는 그 놓침의 가능성과 관련된 검정 성질이다.</p></details></li>
         <li><p>같은 환자 30명의 투약 전후 혈압 평균을 비교할 대표 검정은?</p><ol class="choices" type="A"><li>대응표본 t</li><li>독립표본 t</li><li>일표본 t</li><li>일원 ANOVA</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 같은 환자의 전후 측정은 짝지어 차이값을 분석한다. B는 서로 독립인 두 집단, C는 한 집단 평균과 기준값, D는 독립된 여러 집단 평균 비교에 맞는다.</p></details></li>
         <li><p>네 치료군의 평균이 모두 같은지 검정한 ANOVA에서 H₀를 기각했다. 바로 말할 수 있는 결론은?</p><ol class="choices" type="A"><li>네 평균이 모두 서로 다르다.</li><li>적어도 한 평균이 다르다.</li><li>첫째와 둘째만 다르다.</li><li>효과가 실무적으로 크다.</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>B.</strong> ANOVA의 H₀는 네 평균이 같다는 것이므로 기각하면 적어도 한 평균이 다르다는 범위까지 말할 수 있다. A·C는 어느 쌍이 다른지 사후 비교 없이 단정했고, D는 p값과 별도로 효과 크기·신뢰구간을 봐야 한다.</p></details></li>
-        <li><p>지역과 결제수단 두 범주형 변수의 독립성을 볼 대표 검정은?</p><ol class="choices" type="A"><li>카이제곱 독립성</li><li>대응표본 t</li><li>두 비율 차이를 지역별로 반복 검정</li><li>선형회귀의 R²만</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 교차표의 관측빈도와 독립 가정 아래 기대빈도를 비교한다. B는 대응된 연속형 차이, C는 여러 범주를 한 번에 보는 독립성 질문을 쪼개며 다중비교 문제가 생길 수 있다.</p></details></li>
+        <li><p>지역과 결제수단 두 범주형 변수의 독립성을 볼 대표 검정은?</p><ol class="choices" type="A"><li>카이제곱 독립성</li><li>대응표본 t</li><li>두 비율 차이를 지역별로 반복 검정</li><li>선형회귀의 결정계수만 확인</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> 교차표의 관측빈도와 독립 가정 아래 기대빈도를 비교한다. B는 대응된 연속형 차이, C는 여러 범주를 한 번에 보는 독립성 질문을 쪼개며 다중비교 문제가 생길 수 있다. D는 연속형 결과의 회귀 적합도만으로 범주형 두 변수의 독립성을 검정하려는 오류다.</p></details></li>
       </ol>
     </section>
 
     <section id="practice" aria-labelledby="practice-title">
       <p class="eyebrow">7분+ · Python 연결</p><h2 id="practice-title">이항확률·표준오차·근사 신뢰구간 계산</h2>
-      <p>표준 라이브러리 예제는 이항 확률질량함수(probability mass function, PMF)의 합이 1인지, 표본 크기와 표준오차의 제곱근 관계, 정규근사 구간을 <code>assert</code>로 확인한다. <a href="../examples/statistics_demo.py" download>실행 파일 내려받기</a></p>
+      <p>표준 라이브러리 예제는 이항분포의 PMF 합이 1인지, 표본 크기와 표준오차의 제곱근 관계, 정규근사 구간을 <code>assert</code>로 확인한다. <a href="../examples/statistics_demo.py" download>실행 파일 내려받기</a></p>
       <pre><code>from math import comb, sqrt
 
 def binomial_pmf(k, n, p):
     return comb(n, k) * p**k * (1 - p)**(n - k)
 
 standard_error = sample_sd / sqrt(sample_size)</code></pre>
-      <p class="muted">실제 검정은 scipy·statsmodels 같은 검증된 구현을 사용하고, 대립가설 방향·표본 구조·가정과 버전별 API를 공식 문서에서 확인한다.</p>
+      <p class="muted">실제 검정은 SciPy·statsmodels 같은 검증된 구현을 사용하고, 대립가설 방향·표본 구조·가정과 버전별 함수 사용법을 공식 문서에서 확인한다.</p>
     </section>
 
     <section class="panel finish" aria-labelledby="finish-title"><p class="eyebrow">추론을 마무리하며</p><h2 id="finish-title">작은 p값은 판단 재료이지 효과의 크기나 원인을 말해 주지 않는다</h2><p>동일한 평균 차이도 표본 수와 변동에 따라 p값이 달라진다. 그래서 분석 보고에는 비교한 집단·독립성 같은 가정, 효과 크기와 신뢰구간을 함께 적고, 검정 결과가 업무에서 감수할 오류 비용과 맞는지 따로 판단한다.</p></section>
@@ -302,9 +332,9 @@ standard_error = sample_sd / sqrt(sample_size)</code></pre>
     </aside>
 
     <section id="sources" aria-labelledby="sources-title">
-      <p class="eyebrow">확률·추론의 가정을 확인할 문서</p><h2 id="sources-title">NIST 분포·검정 지침과 공식 API</h2>
+      <p class="eyebrow">확률·추론의 가정을 확인할 문서</p><h2 id="sources-title">미국 국립표준기술연구소(NIST) 통계 지침과 공식 함수 문서</h2>
       <ul class="sources">
-        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
+        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">한국데이터산업진흥원 데이터자격시험(DATAQ) · 빅데이터분석기사 시험 주요내용</a> — 공식 출제범위</li>
         <li><a href="https://itl.nist.gov/div898/handbook/eda/section3/eda366i.htm">NIST 이항분포</a> — 확률질량함수와 분포 특성</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm">NIST 정규분포</a> — 밀도·누적분포와 표준화</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm">NIST 통계적 가설검정</a> — 1·2종 오류와 검정력</li>
@@ -313,9 +343,9 @@ standard_error = sample_sd / sqrt(sample_size)</code></pre>
         <li><a href="https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm">NIST 대응 관측 분석</a> — 전후 차이와 대응 t 검정</li>
         <li><a href="https://itl.nist.gov/div898/handbook/eda/section3/eda354.htm">NIST 일원 ANOVA</a> — 집단간·집단내 변동과 F 검정</li>
         <li><a href="https://www.itl.nist.gov/div898/handbook/prc/section4/prc46.htm">NIST 카이제곱 동질성 검정</a> — 관측·기대빈도 비교</li>
-        <li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html">SciPy Mann–Whitney U</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html">Wilcoxon</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kruskal.html">Kruskal–Wallis</a> — 비모수 검정 공식 API</li>
+        <li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html">SciPy Mann–Whitney U</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html">Wilcoxon</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.kruskal.html">Kruskal–Wallis</a> — 비모수 검정 공식 함수 문서</li>
       </ul>
-      <p class="source-note">DATAQ 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 검정의 선택과 해석은 자료 구조·가정·오류 비용을 함께 검토하는 학습용 설명이다.</p>
+      <p class="source-note">빅데이터분석기사 출제기준 적용기간은 2024-01-01~2026-12-31이며 2026-08-31에 확인했다. 검정의 선택과 해석은 자료 구조·가정·오류 비용을 함께 검토하는 학습용 설명이다.</p>
     </section>
 
     <nav class="bottom-nav" aria-label="단원 이동">

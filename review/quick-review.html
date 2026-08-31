@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="빅데이터분석기사 4과목의 핵심 개념을 상세 절과 연결한 개념 지도와 시험 직전요약">
+  <meta name="description" content="빅데이터분석기사 4과목의 개념을 상세 절과 연결한 개념 지도와 시험 직전요약">
   <title>빅데이터분석기사 개념 연결 지도와 직전요약</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -30,7 +30,7 @@
 
   <main id="main" class="page narrow stack">
     <section id="use" class="panel objectives" aria-labelledby="use-title">
-      <p class="eyebrow">사용법</p><h2 id="use-title">링크를 열기 전에 먼저 설명해 보세요</h2>
+      <p class="eyebrow">사용법</p><h2 id="use-title">링크를 열기 전에 먼저 설명한다</h2>
       <ol class="steps">
         <li><strong>기초 확인</strong><span>행·열, 변수, 확률 기호가 낯설면 <a href="../chapters/00-foundations.html#roles">분석의 기초 언어</a>와 <a href="../chapters/00-foundations.html#journey">전체 흐름</a>부터 읽는다.</span></li>
         <li><strong>회상</strong><span>제목을 보고 개념의 뜻, 적용 조건, 반례를 먼저 말한다.</span></li>
@@ -57,14 +57,14 @@
         <h3>빅데이터와 가치</h3>
         <ul>
           <li><a href="../chapters/01-bigdata-understanding.html#meaning">빅데이터의 판단 기준</a>은 절대 용량이 아니라 규모·다양성·속도·변동성 등의 특성 때문에 <strong>확장 가능한 아키텍처</strong>가 필요한가이다.</li>
-          <li><a href="../chapters/01-bigdata-understanding.html#meaning">3V와 추가 V</a>: 3V는 Volume·Variety·Velocity다. Veracity·Value·Variability 등 추가 V는 문헌별로 다르므로 뜻을 판별한다.</li>
+          <li><a href="../chapters/01-bigdata-understanding.html#meaning">3V와 추가 V</a>: 규모(Volume)·다양성(Variety)·속도(Velocity)를 묶어 3V라 한다. 신뢰성(Veracity)·가치(Value)·변동성(Variability) 등 추가 V는 문헌마다 구성이 다르므로 단어의 뜻을 보고 판단한다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#meaning">정형·반정형·비정형</a>: 정형은 고정 스키마, 반정형은 키·태그 등 자체 구조, 비정형은 내용에서 별도 특징 추출이 필요하다.</li>
-          <li><a href="../chapters/01-bigdata-understanding.html#value">데이터·정보·지식·지혜(DIKW)</a>: Data → Information → Knowledge → Wisdom. 맥락·패턴 이해·판단이 추가된다.</li>
-          <li><a href="../chapters/01-bigdata-understanding.html#value">기술·진단·예측·처방 분석</a>은 “무슨 일 → 왜 → 앞으로 → 무엇을 할지”에 답한다.</li>
-          <li><a href="../chapters/01-bigdata-understanding.html#organization-ai">AI·머신러닝·딥러닝의 관계</a>: AI ⊃ 머신러닝 ⊃ 딥러닝. 빅데이터 플랫폼은 AI 학습에 쓰일 수 있지만 같은 개념은 아니다.</li>
+          <li><a href="../chapters/01-bigdata-understanding.html#value">데이터·정보·지식·지혜(Data, Information, Knowledge, Wisdom; DIKW)</a>: 데이터에 맥락을 붙이면 정보가 되고, 패턴을 이해하면 지식이 되며, 판단에 적용하면 지혜로 이어진다.</li>
+          <li><a href="../chapters/01-bigdata-understanding.html#value">기술(記述, descriptive)·진단·예측·처방 분석</a>은 각각 “무슨 일이 있었나 → 왜 일어났나 → 앞으로 무엇이 일어날까 → 무엇을 해야 할까”에 답한다. 여기서 기술 분석은 기술(technology)을 뜻하지 않는다.</li>
+          <li><a href="../chapters/01-bigdata-understanding.html#organization-ai">인공지능(artificial intelligence, AI)·머신러닝·딥러닝의 관계</a>: 인공지능이 가장 넓고, 머신러닝 안에 딥러닝이 포함된다. 빅데이터 플랫폼은 인공지능 학습에 쓰일 수 있지만 같은 개념은 아니다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#organization-ai">분석조직 형태</a>: 집중형은 전문성·표준화, 분산형은 현업 실행, 연합형은 둘의 결합에 무게를 둔다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#value">데이터 산업 가치사슬</a>: 생성·수집 → 유통·중개 → 구축·가공 → 분석·서비스에서 어떤 가치를 더하는지 본다. 조직 형태나 플랫폼 제품군과 같은 분류로 섞지 않는다.</li>
-          <li><a href="../chapters/01-bigdata-understanding.html#architecture">플랫폼 구성요소</a>: HDFS는 분산 저장, YARN은 자원 관리, MapReduce·Spark는 분산 처리, Hive는 질의, Kafka는 이벤트 전달에 초점을 둔다.</li>
+          <li><a href="../chapters/01-bigdata-understanding.html#architecture">플랫폼 구성요소</a>: 하둡 분산 파일 시스템(Hadoop Distributed File System, HDFS)은 분산 저장, YARN(Yet Another Resource Negotiator)은 클러스터 자원과 작업 실행 관리, MapReduce·Spark는 분산 처리, Hive는 질의, Kafka는 이벤트 전달에 초점을 둔다.</li>
           <li><a href="../chapters/01-bigdata-understanding.html#risk">빅데이터의 위험</a>: 데이터가 많아도 대표성·정확성·공정성은 자동 보장되지 않는다.</li>
         </ul>
       </article>
@@ -73,8 +73,8 @@
         <ul>
           <li><a href="../chapters/01-analysis-planning.html#problem">분석 문제 정의</a>: 업무 목표·의사결정 → 분석 단위·목표변수·기준시점·관측창·예측창 → 수용 지표·비용·제약 순으로 구체화한다.</li>
           <li><a href="../chapters/01-analysis-planning.html#problem">하향식과 상향식 발굴</a>: 하향식은 전략·업무 문제, 상향식은 데이터·패턴에서 출발하며 실제 과제는 둘을 반복한다.</li>
-          <li><a href="../chapters/01-analysis-planning.html#methodology">산업 간 데이터 마이닝 표준 프로세스(CRISP-DM)</a>: 업무 이해 → 데이터 이해 → 준비 → 모델링 → 평가 → 배포. 순서는 엄격하지 않다.</li>
-          <li><a href="../chapters/01-analysis-planning.html#methodology">데이터베이스 지식발견(KDD)</a>: 선택 → 전처리 → 변환 → 데이터마이닝 → 해석·평가. 데이터마이닝은 전체 과정의 한 단계다.</li>
+          <li><a href="../chapters/01-analysis-planning.html#methodology">산업 간 데이터 마이닝 표준 프로세스(Cross-Industry Standard Process for Data Mining, CRISP-DM)</a>: 업무 이해 → 데이터 이해 → 준비 → 모델링 → 평가 → 배포로 이어지며, 필요하면 앞 단계로 돌아간다.</li>
+          <li><a href="../chapters/01-analysis-planning.html#methodology">데이터베이스 지식발견(Knowledge Discovery in Databases, KDD)</a>: 선택 → 전처리 → 변환 → 데이터마이닝 → 해석·평가로 이어진다. 데이터마이닝은 전체 과정의 한 단계다.</li>
           <li><a href="../chapters/01-analysis-planning.html#portfolio">과제 우선순위</a>는 가치·데이터 준비도·기술·조직 실행성·위험을 함께 본다.</li>
           <li><a href="../chapters/01-analysis-planning.html#project">프로젝트 계획</a>은 한 과제, <a href="../chapters/01-analysis-planning.html#governance">마스터 플랜</a>은 포트폴리오와 공통 기반의 중장기 로드맵이다.</li>
         </ul>
@@ -88,8 +88,8 @@
           <li><a href="../chapters/01-collection-storage.html#privacy">가명정보와 처리 근거</a>: 가명정보도 개인정보다. 동의는 수집·이용의 여러 법적 근거 중 하나다.</li>
           <li><a href="../chapters/01-collection-storage.html#privacy">익명처리의 판단</a>: 이름 삭제·마스킹만으로 익명정보가 되지는 않는다. 외부 결합 가능성과 남은 식별 위험을 다시 본다.</li>
           <li><a href="../chapters/01-collection-storage.html#privacy">가명정보 특례</a>: 통계작성·과학적 연구·공익적 기록보존 등에는 법이 정한 조건 아래 특례가 있다.</li>
-          <li><a href="../chapters/01-collection-storage.html#pipeline">추출·변환·적재(ETL)와 추출·적재·변환(ELT)</a>: 변환이 적재 전인지 후인지 구분한다.</li>
-          <li><a href="../chapters/01-collection-storage.html#distributed">하둡 분산 파일 시스템(HDFS)과 MapReduce</a>: NameNode는 메타데이터, DataNode는 블록을 맡는다. 처리 흐름은 Map → Shuffle·Sort → Reduce다.</li>
+          <li><a href="../chapters/01-collection-storage.html#pipeline">추출·변환·적재(Extract, Transform, Load; ETL)와 추출·적재·변환(Extract, Load, Transform; ELT)</a>: 변환이 대상 저장소에 넣기 전인지 후인지 구분한다.</li>
+          <li><a href="../chapters/01-collection-storage.html#distributed">HDFS와 MapReduce</a>: NameNode는 파일·블록 메타데이터를 관리하고 DataNode는 블록을 저장한다. 처리 흐름은 Map → Shuffle·Sort → Reduce다.</li>
         </ul>
       </article>
       <p><a class="button secondary" href="../chapters/01-bigdata-understanding.html#meaning">1과목 개념을 처음부터 연결하기</a></p>
@@ -100,26 +100,26 @@
       <article class="concept">
         <h3>전처리와 탐색</h3>
         <ul>
-          <li><a href="../chapters/02-preprocessing.html#quality">결측 원인과 대체 영향</a>: 완전 무작위(MCAR)는 관측·비관측 값과 무관하고, 무작위(MAR)는 관측된 변수로 설명할 수 있으며, 비무작위(MNAR)는 빠진 값 자체와 관련될 수 있다. 원인에 따라 단순 대치가 왜곡을 키울 수 있다.</li>
-          <li><a href="../chapters/02-preprocessing.html#quality">사분위 범위(IQR) 이상값 경계</a>: Q1 − 1.5×IQR, Q3 + 1.5×IQR. 이상값은 오류가 아니라 희귀한 참값일 수도 있다.</li>
-          <li><a href="../chapters/02-preprocessing.html#transform">표준화와 최소-최대 정규화</a>: z=(x−평균)/표준편차, 정규화=(x−최솟값)/(최댓값−최솟값).</li>
+          <li><a href="../chapters/02-preprocessing.html#quality">결측 원인과 대체 영향</a>: 완전 무작위 결측(missing completely at random, MCAR)은 관측·비관측 값과 무관하고, 무작위 결측(missing at random, MAR)은 관측된 변수로 설명할 수 있으며, 비무작위 결측(missing not at random, MNAR)은 빠진 값 자체와 관련될 수 있다. 원인에 따라 단순 대치가 왜곡을 키울 수 있다.</li>
+          <li><a href="../chapters/02-preprocessing.html#quality">사분위수 범위(interquartile range, IQR) 이상값 경계</a>: 제1사분위수 Q1과 제3사분위수 Q3에 대해 IQR=Q3−Q1이며, 대표 경계는 Q1−1.5×IQR과 Q3+1.5×IQR이다. 경계 밖 값은 오류가 아니라 희귀한 참값일 수도 있다.</li>
+          <li><a href="../chapters/02-preprocessing.html#transform">표준화와 최소-최대 정규화</a>: 관측값을 x, 표준화한 값을 z라 하면 z=(x−평균)/표준편차다. 최소-최대 정규화는 (x−최솟값)/(최댓값−최솟값)으로 계산한다.</li>
           <li><a href="../chapters/02-preprocessing.html#transform">파생변수의 기준시점</a>: 날짜·비율·집계에는 예측 기준시점 이전 정보만 쓴다. 비율은 분모 0과 단위를 확인한다.</li>
           <li><a href="../chapters/02-exploration.html#univariate">측정척도와 가능한 연산</a>: 명목·순서·등간·비율 척도에 가능한 연산이 다르다. 섭씨 20도는 10도의 두 배라는 의미가 없다.</li>
           <li><a href="../chapters/02-exploration.html#univariate">중심과 산포</a>: 평균은 이상값에 민감하고 중앙값은 강건하다. 분산·표준편차·IQR은 산포를 본다.</li>
           <li><a href="../chapters/02-exploration.html#univariate">왜도와 첨도</a>: 왜도는 비대칭, 첨도는 꼬리와 극단값 경향을 설명한다. <a href="../chapters/02-exploration.html#relations">상관</a>은 인과가 아니다.</li>
-          <li><a href="../chapters/02-exploration.html#advanced-eda">확장 탐색적 데이터 분석(EDA)</a>: 시공간은 분모·투영·인접 의존성, 다변량은 스케일·쌍별 관계, 비정형은 내용·메타데이터와 누수를 먼저 본다.</li>
+          <li><a href="../chapters/02-exploration.html#advanced-eda">확장 탐색적 데이터 분석(exploratory data analysis, EDA)</a>: 시공간 자료는 분모·지도 투영·인접 의존성, 다변량 자료는 스케일·쌍별 관계, 비정형 자료는 내용·메타데이터와 누수를 먼저 본다.</li>
         </ul>
       </article>
       <article class="concept">
         <h3>확률과 추론</h3>
         <ul>
-          <li><a href="../chapters/02-statistics.html#probability">조건부확률과 독립</a>: P(A|B)=P(A∩B)/P(B). 독립이면 P(A∩B)=P(A)P(B).</li>
+          <li><a href="../chapters/02-statistics.html#probability">조건부확률과 독립</a>: A와 B를 사건이라 할 때 P(A|B)는 B가 일어난 조건에서 A의 확률이고, P(A∩B)는 두 사건이 함께 일어날 확률이다. P(A|B)=P(A∩B)/P(B)이며 독립이면 P(A∩B)=P(A)P(B)다.</li>
           <li><a href="../chapters/02-statistics.html#probability">기대값과 분산</a>: 기대값은 확률가중 평균, 분산은 평균에서 제곱거리의 기대값이다.</li>
           <li><a href="../chapters/02-statistics.html#probability">이항분포와 포아송분포</a>: 이항분포는 고정 시행 수·독립·두 결과·일정 성공확률, 포아송분포는 구간 내 사건 수를 다룬다.</li>
           <li><a href="../chapters/02-statistics.html#sampling">모수·통계량·표준오차</a>: 표본통계량은 표본에서 계산하고 모수는 모집단 특성이다. 표준오차는 통계량의 표본추출 변동이다.</li>
           <li><a href="../chapters/02-statistics.html#sampling">95% 신뢰구간</a>은 같은 절차를 반복할 때 약 95%의 구간이 참 모수를 포함한다는 장기적 성질이다.</li>
           <li><a href="../chapters/02-statistics.html#testing">p값의 해석</a>: 귀무가설 아래 관측값 이상 극단적인 자료가 나올 확률이지 귀무가설이 참일 확률이 아니다.</li>
-          <li><a href="../chapters/02-statistics.html#testing">제1·2종 오류와 검정력</a>: 제1종 오류는 참인 H0 기각(α), 제2종 오류는 거짓 H0를 기각하지 못함(β), 검정력=1−β다.</li>
+          <li><a href="../chapters/02-statistics.html#testing">제1·2종 오류와 검정력</a>: 귀무가설 H<sub>0</sub>가 참인데 기각하는 제1종 오류의 상한을 유의수준 α(알파)로 정한다. 거짓 H<sub>0</sub>를 기각하지 못할 확률이 제2종 오류 β(베타)이며, 검정력은 1−β다.</li>
         </ul>
       </article>
       <div class="table-wrap" tabindex="0" aria-label="대표 검정 선택">
@@ -144,10 +144,10 @@
           <li><a href="../chapters/03-model-design.html#map">목표변수와 학습 유형</a>: 연속 목표는 회귀, 범주 목표는 분류, 정답 없이 구조를 찾으면 군집·차원축소 등 비지도학습이다.</li>
           <li><a href="../chapters/03-model-design.html#split">학습·검증·시험의 역할</a>은 다르다. 전처리·특징선택의 기준은 학습 자료에서 추정하고, 검증 자료에는 적용하며, 시험 자료는 마지막 평가까지 봉인해 누수를 막는다.</li>
           <li><a href="../chapters/03-model-design.html#split">시계열 분할</a>은 미래가 과거 학습에 섞이지 않도록 시간 순서를 보존한다.</li>
-          <li><a href="../chapters/03-regression.html#compare">선형회귀와 로지스틱 회귀</a>: 선형회귀는 E(Y|X)의 선형 구조를, 로지스틱 회귀는 로그오즈의 선형 구조를 가정한다.</li>
-          <li><a href="../chapters/03-regression.html#compare">로지스틱 회귀계수</a>: exp(β)는 다른 변수가 같을 때 X 1 증가에 따른 오즈비다. 확률이 β만큼 증가한다는 뜻이 아니다.</li>
-          <li><a href="../chapters/03-regression.html#compare">Ridge와 Lasso</a>: Ridge(L2)는 제곱계수 벌점으로 축소하고 Lasso(L1)는 절댓값 벌점으로 일부 계수를 0으로 만들 수 있다.</li>
-          <li><a href="../chapters/03-classification.html#tree">의사결정나무</a>는 불순도 감소로 분할하고, <a href="../chapters/03-classification.html#svm">서포트 벡터 머신(SVM)</a>은 마진을 최대화하며, <a href="../chapters/03-classification.html#network">인공신경망</a>은 층·활성화와 역전파로 비선형 관계를 학습한다.</li>
+          <li><a href="../chapters/03-regression.html#compare">선형회귀와 로지스틱 회귀</a>: 입력 X가 주어졌을 때 목표 Y의 조건부 기댓값 E(Y|X)를 선형으로 나타내는 것이 선형회귀다. 로지스틱 회귀는 범주 확률의 로그오즈를 선형식으로 나타낸다.</li>
+          <li><a href="../chapters/03-regression.html#compare">로지스틱 회귀계수</a>: β(베타)는 회귀계수이며 exp(β)는 다른 변수가 같을 때 X가 1 증가함에 따른 오즈비다. 확률이 β만큼 증가한다는 뜻이 아니다.</li>
+          <li><a href="../chapters/03-regression.html#compare">Ridge와 Lasso</a>: Ridge의 L2 규제는 계수 제곱을 벌점으로 삼아 계수를 함께 줄인다. Lasso의 L1 규제는 계수 절댓값을 벌점으로 삼아 일부 계수를 0으로 만들 수 있다.</li>
+          <li><a href="../chapters/03-classification.html#tree">의사결정나무</a>는 불순도 감소로 분할하고, <a href="../chapters/03-classification.html#svm">서포트 벡터 머신(support vector machine, SVM)</a>은 마진을 최대화하며, <a href="../chapters/03-classification.html#network">인공신경망</a>은 층·활성화와 역전파로 비선형 관계를 학습한다.</li>
         </ul>
       </article>
       <article class="concept">
@@ -156,17 +156,17 @@
           <li><a href="../chapters/03-unsupervised-advanced.html#association">연관규칙 지표</a>: 지지도 P(A∩B), 신뢰도 P(B|A), 향상도 P(B|A)/P(B). 향상도 1은 독립 수준이다.</li>
           <li><a href="../chapters/03-unsupervised-advanced.html#clustering">k-평균(k-means)</a>은 군집 내 제곱거리를 최소화하고 k를 미리 정하며 이상값·척도·초기값에 민감하다.</li>
           <li><a href="../chapters/03-unsupervised-advanced.html#clustering">계층 군집</a>은 덴드로그램을 만들며 연결법에 따라 결과가 달라진다.</li>
-          <li><a href="../chapters/03-unsupervised-advanced.html#clustering">밀도기반 공간 군집(DBSCAN)</a>은 임의 모양 군집과 잡음을 찾지만 밀도 차이가 크면 어렵다.</li>
-          <li><a href="../chapters/03-unsupervised-advanced.html#pca">주성분분석(PCA)</a>은 분산이 큰 직교 방향으로 선형 투영한다. 지도 레이블을 쓰지 않으므로 예측에 최적인 축을 보장하지 않는다.</li>
-          <li><a href="../chapters/03-unsupervised-advanced.html#pca">다변량 기법</a>: PCA는 분산 축, 요인분석은 잠재요인, LDA는 레이블을 이용한 판별 축, MANOVA는 여러 결과변수의 평균벡터 차이를 본다.</li>
-          <li><a href="../chapters/03-unsupervised-advanced.html#text-features">딥러닝 구조</a>: CNN은 국소 패턴, RNN·LSTM은 순서 의존성, 어텐션은 입력 요소 사이의 중요한 관계에 가중치를 둔다.</li>
+          <li><a href="../chapters/03-unsupervised-advanced.html#clustering">밀도기반 공간 군집(density-based spatial clustering of applications with noise, DBSCAN)</a>은 임의 모양 군집과 잡음을 찾지만 밀도 차이가 크면 어렵다.</li>
+          <li><a href="../chapters/03-unsupervised-advanced.html#pca">주성분분석(principal component analysis, PCA)</a>은 분산이 큰 직교 방향으로 선형 투영한다. 지도 레이블을 쓰지 않으므로 예측에 최적인 축을 보장하지 않는다.</li>
+          <li><a href="../chapters/03-unsupervised-advanced.html#pca">다변량 기법</a>: PCA는 분산 축, 요인분석은 잠재요인, 선형판별분석(linear discriminant analysis, LDA)은 레이블을 이용한 판별 축, 다변량분산분석(multivariate analysis of variance, MANOVA)은 여러 결과변수의 평균벡터 차이를 본다.</li>
+          <li><a href="../chapters/03-unsupervised-advanced.html#text-features">딥러닝 구조</a>: 합성곱 신경망(convolutional neural network, CNN)은 국소 패턴, 순환 신경망(recurrent neural network, RNN)과 장단기 기억(long short-term memory, LSTM)은 순서 의존성을 다룬다. 어텐션은 입력 요소 사이의 관계에 가중치를 둔다.</li>
           <li><a href="../chapters/03-unsupervised-advanced.html#ensemble">배깅과 부스팅</a>: 배깅은 병렬 학습 결과를 평균·투표해 분산을 낮추고, 부스팅은 앞선 오류를 순차 보완한다.</li>
           <li><a href="../chapters/03-unsupervised-advanced.html#time-series">시계열 정상성</a>은 평균·분산·자기공분산 구조가 시간에 따라 안정적인 성질을 뜻한다.</li>
         </ul>
       </article>
       <div class="table-wrap" tabindex="0" aria-label="분석 모형 선택 압축표">
         <table>
-          <thead><tr><th scope="col">상황</th><th scope="col">첫 후보</th><th scope="col">핵심 주의</th></tr></thead>
+          <thead><tr><th scope="col">상황</th><th scope="col">첫 후보</th><th scope="col">확인할 조건</th></tr></thead>
           <tbody>
             <tr><th scope="row">연속값·설명 중요</th><td>선형회귀·규제 회귀</td><td>잔차·비선형·공선성</td></tr>
             <tr><th scope="row">범주·확률 필요</th><td>로지스틱 회귀</td><td>임계값·불균형·보정</td></tr>
@@ -184,15 +184,15 @@
       <article class="concept">
         <h3>평가와 개선</h3>
         <ul>
-          <li><a href="../chapters/04-evaluation-improvement.html#classification">혼동행렬 지표</a>: 정확도=(TP+TN)/전체, 정밀도=TP/(TP+FP), 재현율=TP/(TP+FN), 특이도=TN/(TN+FP).</li>
-          <li><a href="../chapters/04-evaluation-improvement.html#classification">F1과 클래스 불균형</a>: F1은 정밀도와 재현율의 조화평균이다. 클래스 불균형에서는 정확도 하나로 판단하지 않는다.</li>
-          <li><a href="../chapters/04-evaluation-improvement.html#classification">수신자 조작 특성-곡선하면적(ROC-AUC)과 정밀도-재현율(PR) 곡선</a>: ROC-AUC는 임계값 전반의 양성·음성 순위 분리 능력을, PR 곡선은 희귀 양성에서 정밀도와 재현율의 교환을 더 직접 보여 준다.</li>
-          <li><a href="../chapters/04-evaluation-improvement.html#other-metrics">회귀 지표</a>: 평균절대오차(MAE)는 절대오차 평균, 평균제곱오차(MSE)·평균제곱근오차(RMSE)는 큰 오차를 더 강하게 벌한다.</li>
+          <li><a href="../chapters/04-evaluation-improvement.html#classification">혼동행렬 지표</a>: TP는 참 양성, TN은 참 음성, FP는 거짓 양성, FN은 거짓 음성의 사례 수다. 정확도=(TP+TN)/전체, 정밀도=TP/(TP+FP), 재현율=TP/(TP+FN), 특이도=TN/(TN+FP)로 계산한다.</li>
+          <li><a href="../chapters/04-evaluation-improvement.html#classification">F1 점수와 클래스 불균형</a>: F1은 정밀도와 재현율의 조화평균이다. 클래스 불균형에서는 정확도 하나로 판단하지 않는다.</li>
+          <li><a href="../chapters/04-evaluation-improvement.html#classification">ROC 곡선·AUC와 정밀도-재현율 곡선</a>: 수신자 조작 특성(receiver operating characteristic, ROC) 곡선 아래 면적(area under the curve, AUC), 즉 ROC-AUC는 임계값 전반의 양성·음성 순위 분리 능력을 요약한다. 정밀도-재현율(precision-recall, PR) 곡선은 희귀 양성에서 두 지표의 교환을 더 직접 보여 준다.</li>
+          <li><a href="../chapters/04-evaluation-improvement.html#other-metrics">회귀 지표</a>: 평균절대오차(mean absolute error, MAE)는 절대오차 평균이다. 평균제곱오차(mean squared error, MSE)와 평균제곱근오차(root mean squared error, RMSE)는 오차를 제곱하므로 큰 오차의 영향을 더 크게 받는다.</li>
           <li><a href="../chapters/04-evaluation-improvement.html#validation">교차검증과 최종 시험</a>: 교차검증은 일반화 성능 추정·모형 선택에 쓰고 최종 시험 자료는 마지막에 한 번 사용한다.</li>
           <li><a href="../chapters/04-evaluation-improvement.html#validation">과소적합과 과대적합</a>: 학습·검증 모두 낮은 성능은 과소적합, 학습만 높고 검증이 낮으면 과적합 가능성이 크다.</li>
           <li><a href="../chapters/04-evaluation-improvement.html#validation">분류 임계값</a>은 오류 비용과 처리 용량에 맞춘다. 모형 재학습 없이도 혼동행렬이 바뀐다.</li>
           <li><a href="../chapters/04-evaluation-improvement.html#inference-fusion">추론과 예측 평가</a>: 계수 p값은 효과 크기나 귀무가설이 참일 확률이 아니다. 적합도와 독립 자료 예측성능도 구분한다.</li>
-          <li><a href="../chapters/04-evaluation-improvement.html#inference-fusion">스태킹 누수 방지</a>: 메타모형은 각 행을 보지 않은 기본모형의 out-of-fold 예측으로 학습한다.</li>
+          <li><a href="../chapters/04-evaluation-improvement.html#inference-fusion">스태킹 누수 방지</a>: 메타모형은 각 행이 검증 폴드에 있을 때 얻은 폴드 밖 예측(out-of-fold prediction)으로 학습한다. 이때 해당 행은 기본모형의 학습에 들어가지 않는다.</li>
         </ul>
       </article>
       <article class="concept">
@@ -200,10 +200,10 @@
         <ul>
           <li><a href="../chapters/04-interpretation-utilization.html#interpret">전역 해석과 지역 해석</a>: 전역 해석은 전체 행동, 지역 해석은 한 예측의 근거를 설명한다.</li>
           <li><a href="../chapters/04-interpretation-utilization.html#interpret">순열 중요도</a>는 한 변수를 섞을 때 평가 점수가 얼마나 떨어지는지 본다. 상관 변수는 서로 대체할 수 있다.</li>
-          <li><a href="../chapters/04-interpretation-utilization.html#interpret">부분의존그림(PDP)과 개별조건부기대(ICE)</a>: PDP는 개별 예측 반응을 평균내고 ICE는 사례별 반응선을 보인다.</li>
+          <li><a href="../chapters/04-interpretation-utilization.html#interpret">부분의존그림(partial dependence plot, PDP)과 개별조건부기대(individual conditional expectation, ICE)</a>: PDP는 개별 예측 반응을 평균내고 ICE는 사례별 반응선을 보인다.</li>
           <li><a href="../chapters/04-interpretation-utilization.html#interpret">연관과 인과의 경계</a>: 변수 중요도·계수는 모형이 이용한 연관이지 자동 인과증거가 아니다.</li>
-          <li><a href="../chapters/04-interpretation-utilization.html#monitor">데이터·개념 드리프트</a>: 데이터 드리프트는 P(X), 개념 드리프트는 P(Y|X)의 변화다.</li>
-          <li><a href="../chapters/04-interpretation-utilization.html#monitor">운영 모니터링</a>은 입력·파이프라인·예측·성과·집단별 성능과 핵심성과지표(KPI)를 함께 본다.</li>
+          <li><a href="../chapters/04-interpretation-utilization.html#monitor">데이터·개념 드리프트</a>: X를 입력, Y를 결과라 할 때 데이터 드리프트는 입력 분포 P(X), 개념 드리프트는 같은 입력에서 결과가 달라지는 조건부 분포 P(Y|X)의 변화다.</li>
+          <li><a href="../chapters/04-interpretation-utilization.html#monitor">운영 모니터링</a>은 입력·파이프라인·예측·성과·집단별 성능과 핵심성과지표(key performance indicator, KPI)를 함께 본다.</li>
           <li><a href="../chapters/04-interpretation-utilization.html#value">모형 전개·활용 시나리오</a>는 대상·입력 시점·임계값·행동·예외처리·롤백을 업무 흐름으로 정하고, <a href="../chapters/04-interpretation-utilization.html#monitor">리모델링</a>은 변화 원인을 확인한 뒤 문제·데이터·모형·정책을 함께 재검토한다.</li>
           <li><a href="../chapters/04-interpretation-utilization.html#value">업무 활용 가치</a>: 오프라인 점수보다 기준선 대비 순편익, 적용률, 사용자 행동과 안전 제약이 최종 가치를 결정한다.</li>
           <li><a href="../chapters/04-interpretation-utilization.html#communicate">시각화와 인포그래픽</a>: 비교·관계·공간 시각화는 질문이 다르다. 출처·기간·단위·분모·한계를 남긴다.</li>
@@ -261,13 +261,13 @@
     </section>
 
     <section id="last-check" class="panel finish" aria-labelledby="last-check-title">
-      <p class="eyebrow">시험 직전 30분</p><h2 id="last-check-title">새 자료를 늘리지 말고 구분 기준을 확인하세요</h2>
+      <p class="eyebrow">시험 직전 30분</p><h2 id="last-check-title">구분 기준과 오답 근거를 점검한다</h2>
       <ol>
         <li>혼동표의 A와 B를 가리고 구분 질문에 답한다.</li>
         <li>공식은 이름보다 분모와 오류비용을 말한다.</li>
         <li>법제는 처리 근거, 목적 제한, 보유 기간, 안전조치를 각각 확인한다.</li>
         <li>3과목은 목표변수 유형과 정답 유무로 후보 모형을 먼저 줄인다.</li>
-        <li>틀린 문제는 부주의로 넘기지 말고, 정답 근거와 오답 반례를 한 문장씩 만든다.</li>
+        <li>오답마다 정답 근거와 선택한 오답이 맞을 수 있는 조건을 한 문장씩 적는다.</li>
       </ol>
       <div class="bottom-nav">
         <a class="button" href="mock-exam.html">80문항 모의고사</a>

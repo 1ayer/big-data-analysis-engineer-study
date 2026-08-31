@@ -48,28 +48,27 @@
       <h2 id="scope-title">세 분류기의 용어·원리·선택 기준</h2>
       <p>
         <strong>분류(classification)</strong>는 입력 특징으로 미리 정한 범주를 예측하는 문제다.
-        의사결정나무(decision tree), 인공신경망(artificial neural network, ANN),
+        의사결정나무(decision tree), 인공신경망(artificial neural network),
         서포트 벡터 머신(support vector machine, SVM)이 범주를 나누는 방식을 비교한다.
       </p>
-      <h3>이 단원을 마치면</h3>
+      <h3>학습 목표</h3>
       <ul class="check-list">
         <li>특징·클래스·결정경계를 구분하고 세 모형이 경계를 만드는 방식을 비교한다.</li>
-        <li>지니 불순도와 엔트로피가 순수한 노드에서 어떻게 변하는지 말한다.</li>
+        <li>지니 불순도와 엔트로피가 순수한 노드에서 어떻게 변하는지 설명한다.</li>
         <li>나무의 깊이·가지치기와 과대적합 관계를 설명한다.</li>
         <li>신경망의 순전파·활성화·손실·역전파를 한 흐름으로 연결한다.</li>
-        <li>SVM의 마진·서포트 벡터·커널과 C·감마(γ)를 구분한다.</li>
+        <li>SVM의 마진·서포트 벡터·커널을 설명하고, 오분류 벌점 C와 방사 기저 함수(radial basis function, RBF) 커널에서 점의 영향 범위를 정하는 γ를 비교한다.</li>
       </ul>
     </section>
 
     <section id="precheck" aria-labelledby="precheck-title">
       <p class="eyebrow">3분 · 사전 점검</p>
-      <h2 id="precheck-title">관계부터 떠올리기</h2>
-      <p class="source-note">아직 답하지 못해도 괜찮다. 아래 질문은 이 단원을 읽은 뒤 무엇을 설명할 수 있어야 하는지 미리 보여 준다.</p>
+      <h2 id="precheck-title">불순도·비선형성·마진의 관계</h2>
       <ol class="questions">
         <li>한 노드의 모든 표본이 같은 클래스면 지니 불순도와 엔트로피는 얼마인가?</li>
         <li>나무를 계속 깊게 만들면 학습오차와 일반화오차는 각각 어떻게 될까?</li>
         <li>신경망에서 비선형 활성화 함수가 없으면 층을 여러 개 쌓는 이점이 왜 줄어드는가?</li>
-        <li>방사 기저 함수(RBF) 커널 SVM에서 C와 감마(γ)가 커질 때 결정경계는 대체로 어떤 방향으로 복잡해지는가?</li>
+        <li>RBF 커널 SVM에서 오분류 벌점 C와 점의 영향 범위를 정하는 γ가 커질 때 결정경계는 대체로 어떻게 달라지는가?</li>
       </ol>
     </section>
 
@@ -77,7 +76,7 @@
       <p class="eyebrow">핵심 관계</p>
       <h2 id="compare-title">세 모형은 경계를 만드는 방식이 다르다</h2>
       <article class="concept">
-        <h3>먼저 네 용어를 한 장면에 놓는다</h3>
+        <h3>특징·클래스·결정경계·설정값</h3>
         <p>
           대출 신청자마다 소득과 부채비율이 있고 결과가 승인 또는 거절이라고 하자.
           <strong>특징(feature)</strong>은 예측에 넣는 소득·부채비율, <strong>클래스(class)</strong>는 예측할 승인·거절 범주다.
@@ -119,8 +118,8 @@
         <figcaption>같은 점이라도 나무는 축 방향 질문을 쌓고, 신경망은 여러 변환으로 곡선을 만들며, SVM은 경계 근처 표본의 여백을 크게 한다. 그림은 원리를 단순화한 것이다.</figcaption>
       </figure>
       <aside class="callout compact">
-        <strong>구분 기준 · 결정경계:</strong> 세 모형을 이름만 외우기보다 “어떤 경계를 만들고, 그 복잡성을
-        무엇으로 조절하는가?”로 묶으면 하이퍼파라미터도 자연스럽게 연결된다.
+        <strong>복잡성 조절:</strong> 나무는 깊이와 잎의 최소 표본 수, 신경망은 층·뉴런 수와 규제,
+        SVM은 C·커널·감마로 결정경계의 복잡성을 조절한다. 이 값들은 학습 자료가 아니라 검증 자료에서 고른다.
       </aside>
     </section>
 
@@ -139,11 +138,11 @@
           분류와 회귀에 모두 쓸 수 있다. 분류나무는 불순도, 회귀나무는 보통 제곱오차·절대오차 같은
           손실 감소를 기준으로 분할한다. 결과는 입력 공간을 여러 영역으로 나눈 조각별 상수 근사다.
         </p>
-        <p>예를 들어 10명 중 승인 8명·거절 2명인 노드의 지니 불순도는 1−(0.8²+0.2²)=0.32다. “부채비율 40% 이하”로 나눈 뒤 왼쪽이 5:0, 오른쪽이 3:2가 되면 가중 불순도는 0×5/10+0.48×5/10=0.24로 줄어든다. 나무는 이런 감소가 큰 질문을 우선 찾는다.</p>
       </article>
 
       <article class="concept">
         <h3>2. 지니 불순도와 엔트로피는 섞임의 정도를 잰다</h3>
+        <p>식에서 <var>p<sub>k</sub></var>는 현재 노드에서 클래스 k가 차지하는 비율이고, Σ는 모든 클래스의 값을 더한다는 뜻이다.</p>
         <div class="equation-grid">
           <div><span>지니 불순도</span><strong>1 − Σp<sub>k</sub><sup>2</sup></strong></div>
           <div><span>엔트로피</span><strong>−Σp<sub>k</sub> log p<sub>k</sub></strong></div>
@@ -151,11 +150,11 @@
         </div>
         <p>
           <strong>지니 불순도(Gini impurity)</strong>와 <strong>엔트로피(entropy)</strong>는 노드 안에서 클래스가
-          얼마나 섞였는지 나타낸다. 식의 p<sub>k</sub>는 그 노드에서 클래스 k가 차지하는 비율이고,
-          Σ는 모든 클래스에 대해 더한다는 뜻이다. 이진 노드가 [1, 0]이면 두 값은 모두 0이다. 한 클래스만 있어 불확실성이 없기 때문이다.
-          [0.5, 0.5]이면 지니는 0.5, 밑이 2인 엔트로피는 1로 가장 많이 섞여 있다. 척도의 숫자는
+          얼마나 섞였는지 나타낸다. 이진 노드가 [1, 0]이면 두 값은 모두 0이다. 한 클래스만 있어 불확실성이 없기 때문이다.
+          엔트로피에서 비율이 0인 항은 극한값인 0으로 계산한다. [0.5, 0.5]이면 지니는 0.5, 밑이 2인 엔트로피는 1로 가장 많이 섞여 있다. 척도의 숫자는
           다르지만 둘 다 순수할수록 작아진다.
         </p>
+        <p>예를 들어 10명 중 승인 8명·거절 2명인 노드의 지니 불순도는 1−(0.8²+0.2²)=0.32다. “부채비율 40% 이하”로 나눈 뒤 왼쪽이 승인 5명·거절 0명, 오른쪽이 승인 3명·거절 2명이면 가중 불순도는 0×5/10+0.48×5/10=0.24다. 분할 전보다 0.08 줄었으므로 이 후보의 불순도 감소는 0.08이다.</p>
         <p>
           분할 전 불순도에서 자식노드의 표본 수 가중 불순도를 뺀 값을 <strong>불순도 감소(impurity decrease)</strong>라고 한다.
           이 값이 클수록 좋은 분할이다. 한쪽 자식만
@@ -164,7 +163,7 @@
       </article>
 
       <article class="concept">
-        <h3>3. 깊은 나무는 기억하고, 가지치기는 일반화를 돕는다</h3>
+        <h3>3. 깊이를 제한하고 가지치기로 과대적합을 줄인다</h3>
         <p>
           깊이를 제한하지 않으면 작은 변화와 잡음까지 분할해 학습 데이터에 과대적합할 수 있다.
           <code>max_depth</code>, <code>min_samples_split</code>, <code>min_samples_leaf</code>,
@@ -177,7 +176,7 @@
           더 큰 나무에 더 큰 비용이 붙어 단순한 부분나무가 선택되는 방향이다.
         </p>
         <aside class="warning">
-          <h3>나무의 혼동 지점</h3>
+          <h3>나무 깊이와 불순도 해석</h3>
           <ul>
             <li>깊이가 커지면 표현력은 늘지만 일반화 성능이 항상 좋아지는 것은 아니다.</li>
             <li>불순도 0은 한 클래스뿐인 순수 노드이지, 성능이 나쁘다는 뜻이 아니다.</li>
@@ -193,30 +192,35 @@
       <h2 id="network-title">인공신경망(artificial neural network): 변환을 층으로 학습한다</h2>
       <article class="concept">
         <h3>1. 가중합 뒤 비선형 활성화를 통과한다</h3>
+        <p>
+          식에서 <var>x</var>는 입력벡터, <var>W</var>는 입력마다 곱하는 가중치, <var>b</var>는 기준점을
+          옮기는 편향이다. <var>z</var>는 가중합, <var>g</var>는 활성화함수, <var>a</var>는 뉴런의 출력이다.
+        </p>
         <div class="formula-flow" aria-label="입력의 가중합에서 활성화를 거쳐 다음 층으로 가는 흐름">
           <span>z = W x + b</span><span aria-hidden="true">→</span><span>a = g(z)</span>
         </div>
         <p>
-          x는 입력값, W는 입력마다 곱하는 <strong>가중치(weight)</strong>, b는 기준점을 옮기는
-          <strong>편향(bias)</strong>이다. z는 가중합, g는 <strong>활성화함수(activation function)</strong>,
-          a는 뉴런의 출력이다. 입력층은 특징을 받고, 은닉층의 뉴런은 이전 층 출력의 가중합을 비선형
-          활성화함수에 통과시킨다. 마지막 출력층은 문제에 맞는 출력을 만든다. 이진 분류에는
+          <strong>가중치(weight)</strong>와 <strong>편향(bias)</strong>은 학습 중 데이터에서 추정한다.
+          입력층은 특징을 받고, 은닉층의 뉴런은 이전 층 출력의 가중합을 비선형
+          <strong>활성화함수(activation function)</strong>에
+          통과시킨다. 마지막 출력층은 문제에 맞는 출력을 만든다. 이진 분류에는
           <a href="03-regression.html#logistic-regression">시그모이드(sigmoid)</a>,
           다중 분류에는 소프트맥스(softmax), 회귀에는 항등함수(identity function)가 대표적이다.
         </p>
+        <p>표에서 <var>e</var>는 자연상수다. 소프트맥스의 <var>z<sub>i</sub></var>는 i번째 클래스의 변환값이고, Σ는 모든 클래스의 지수값을 더한다는 뜻이다.</p>
         <div class="table-wrap" tabindex="0" aria-label="대표 활성화 함수 비교">
           <table>
             <thead><tr><th scope="col">함수</th><th scope="col">형태·범위</th><th scope="col">주요 쓰임과 주의</th></tr></thead>
             <tbody>
               <tr><th scope="row">시그모이드(sigmoid)</th><td>1/(1+e<sup>−z</sup>), (0,1)</td><td>이진 출력 확률, 큰 |z|에서 기울기 작음</td></tr>
               <tr><th scope="row">쌍곡탄젠트(tanh)</th><td>(e<sup>z</sup>−e<sup>−z</sup>)/(e<sup>z</sup>+e<sup>−z</sup>), (−1,1)</td><td>0 중심이지만 포화 가능</td></tr>
-              <tr><th scope="row">정류 선형 유닛(ReLU)</th><td>max(0,z), [0,∞)</td><td>은닉층에서 단순·효율적, 음수 구간 출력 0</td></tr>
+              <tr><th scope="row">정류 선형 유닛(rectified linear unit, ReLU)</th><td>max(0,z), [0,∞)</td><td>은닉층에서 단순·효율적, 음수 구간 출력 0</td></tr>
               <tr><th scope="row">소프트맥스(softmax)</th><td>e<sup>zᵢ</sup>/Σe<sup>zⱼ</sup></td><td>상호배타적 다중 클래스 확률 합 1</td></tr>
             </tbody>
           </table>
         </div>
         <aside class="callout compact">
-          <strong>오해하기 쉬운 지점 · 활성화함수:</strong> 활성화가 모두 항등함수라면 연속된 선형변환은 결국 하나의
+          <strong>비선형 활성화의 역할:</strong> 활성화가 모두 항등함수라면 연속된 선형변환은 결국 하나의
           선형변환으로 합쳐진다. 비선형 활성화가 있어야 층을 쌓아 복잡한 경계를 표현할 수 있다.
         </aside>
       </article>
@@ -229,12 +233,15 @@
           <li><strong>역전파(backpropagation)</strong><span>연쇄법칙으로 각 가중치가 손실에 미친 기울기를 계산한다.</span></li>
           <li><strong>갱신</strong><span>학습률을 곱한 기울기의 반대 방향으로 가중치를 바꾼다.</span></li>
         </ol>
+        <p>
+          <var>∇<sub>W</sub>Loss</var>는 가중치가 조금 변할 때 손실이 어느 방향으로 얼마나 변하는지를 나타내는
+          기울기(gradient)다. 에타(η)는 한 번에 움직이는 크기를 정하는 학습률(learning rate)이다.
+          <var>W<sup>old</sup></var>와 <var>W<sup>new</sup></var>는 각각 갱신 전과 갱신 뒤의 가중치다.
+        </p>
         <p class="formula" aria-label="새 가중치는 이전 가중치에서 학습률 곱하기 손실의 기울기를 뺀 값">
           W<sup>new</sup> = W<sup>old</sup> − η∇<sub>W</sub>Loss
         </p>
         <p>
-          ∇<sub>W</sub>Loss는 가중치가 조금 변할 때 손실이 어느 방향으로 얼마나 변하는지를 나타내는
-          <strong>기울기(gradient)</strong>다. 에타(η)는 한 번에 움직이는 크기를 정하는 <strong>학습률(learning rate)</strong>이다.
           학습률이 지나치게 크면 최솟값을 건너뛰며 불안정할 수 있고, 지나치게 작으면 학습이 매우
           느릴 수 있다. 은닉층·뉴런 수, 학습률, 배치 크기, 반복 수, 규제 강도는 학습 전에 정하는
           하이퍼파라미터다. 가중치와 편향은 데이터에서 배우는 파라미터다.
@@ -265,7 +272,7 @@
       <article class="concept">
         <h3>1. 결정경계 근처의 점이 경계를 결정한다</h3>
         <p>
-          <strong>서포트 벡터 머신(support vector machine, SVM)</strong>은 두 클래스를 나누는 경계와 가장
+          <strong>SVM</strong>은 두 클래스를 나누는 경계와 가장
           가까운 학습점 사이의 여백을 크게 만드는 분류기다. 특징이 둘이면 경계는 선, 셋이면 평면이며,
           이를 일반화해 <strong>초평면(hyperplane)</strong>이라고 한다. 경계와 가장 가까운 점까지의 거리가
           <strong>마진(margin)</strong>, 경계를 직접 결정하는 가까운 학습점이 <strong>서포트 벡터(support vector)</strong>다.
@@ -273,12 +280,14 @@
         <p>
           완벽히 분리되지 않는 데이터에서는 일부 오분류나 마진 위반을 허용하는
           <strong>소프트 마진(soft margin)</strong>을 사용한다. 목적함수는
-          넓은 마진을 선호하는 항과 오분류·마진 위반 벌점을 절충한다. C가 이 벌점의 크기를 조절한다.
+          넓은 마진을 선호하는 항과 오분류·마진 위반 비용을 절충한다. <strong>벌점 매개변수 C</strong>가
+          위반 비용을 조절하며, C가 클수록 학습 표본의 위반을 더 비싸게 처리한다.
         </p>
       </article>
 
       <article class="concept">
         <h3>2. 커널은 유사도를 통해 비선형 경계를 만든다</h3>
+        <p>표에서 <var>x</var>와 <var>x′</var>은 비교할 두 표본, 〈·,·〉은 내적이다. <span class="nowrap">||x−x′||</span>은 두 표본 사이의 유클리드 거리다. γ는 거리가 유사도를 줄이는 빠르기, <var>r</var>은 상수항, <var>d</var>는 다항식 차수를 조절한다.</p>
         <div class="table-wrap" tabindex="0" aria-label="SVM 커널 비교">
           <table>
             <thead><tr><th scope="col">커널</th><th scope="col">형태</th><th scope="col">직관</th></tr></thead>
@@ -293,7 +302,7 @@
         <p>
           <strong>커널(kernel)</strong>은 두 표본의 유사도를 계산하는 함수다. <strong>커널 트릭(kernel trick)</strong>은
           고차원 특징을 명시적으로 모두 만들지 않고 그 공간의 내적에 해당하는 값을 계산한다.
-          방사 기저 함수(radial basis function, RBF) 커널에서 두 점이 같으면 커널값은 1이고,
+          RBF 커널에서 두 점이 같으면 커널값은 1이고,
           거리가 멀어질수록 0에 가까워진다.
         </p>
       </article>
@@ -317,10 +326,10 @@
           C는 마진 위반에 매기는 벌점의 강도이고, 감마(γ)는 RBF 식에서 거리가 유사도를 얼마나 빠르게
           줄이는지 정한다. C와 감마가 모두 크면 학습 데이터의 세부 모양을 따라 과대적합할 위험이 커진다. 반대로 모두
           지나치게 작으면 경계가 너무 단순해 과소적합할 수 있다. SVM은 변수 스케일에 민감하므로 학습
-          데이터에서 적합한 스케일러를 같은 파이프라인으로 적용하는 것이 중요하다.
+          데이터에서 적합한 스케일러를 같은 파이프라인으로 적용해야 검증·시험 정보가 학습에 섞이지 않는다.
         </p>
         <aside class="warning">
-          <h3>SVM의 혼동 지점</h3>
+          <h3>SVM 설정값을 읽는 방향</h3>
           <ul>
             <li><strong>C가 작을수록 규제가 강한 방향:</strong> 마진 위반을 더 허용하고 단순성을 택한다.</li>
             <li><strong>감마가 클수록 영향 반경은 좁다:</strong> 숫자와 반경의 방향이 반대다.</li>
@@ -332,8 +341,8 @@
     </section>
 
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">7분 · 답을 보지 않고 떠올리기</p>
-      <h2 id="recall-title">결정경계의 차이를 말해 보기</h2>
+      <p class="eyebrow">7분 · 분류기 핵심 관계</p>
+      <h2 id="recall-title">경계 생성 원리와 복잡성 조절</h2>
       <div class="details-list">
         <details><summary>1. 분류나무가 분할에서 줄이려는 것은?</summary><p>자식 노드의 표본 수 가중 불순도다. 분할 전보다 불순도가 많이 감소하는 후보를 선호한다.</p></details>
         <details><summary>2. 순수한 노드의 지니 불순도와 엔트로피는?</summary><p>모두 0이다.</p></details>
@@ -351,7 +360,7 @@
     </section>
 
     <section id="quiz" aria-labelledby="quiz-title">
-      <p class="eyebrow">12분 · 자체 제작 문제</p>
+      <p class="eyebrow">12분 · 연습문제 · 기출 아님</p>
       <h2 id="quiz-title">12문제로 분류기 선택 기준 확인하기</h2>
       <ol class="quiz-list">
         <li>
@@ -421,8 +430,9 @@
       <p class="eyebrow">3분+ · Python 연결</p>
       <h2 id="practice-title">불순도·활성화·마진의 변화 확인</h2>
       <p>
-        표준 라이브러리 예제는 지니·엔트로피, RBF 커널, ReLU를 계산하고 경계값을
-        <code>assert</code>한다. <a href="../examples/classification_math_demo.py" download>실행 파일 내려받기</a>
+        <a href="../examples/classification_math_demo.py" download>내려받는 예제</a>는 Python 표준 라이브러리로
+        지니 불순도·엔트로피·RBF 커널·ReLU를 계산하고 경계값을
+        <code>assert</code>한다. 아래 코드는 scikit-learn의 전처리와 SVM을 한 파이프라인으로 묶은 예다.
       </p>
       <pre><code>from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -438,8 +448,17 @@ model.fit(X_train, y_train)</code></pre>
 
     <section class="panel finish" aria-labelledby="finish-title">
       <p class="eyebrow">마무리</p>
-      <h2 id="finish-title">세 문장으로 비교하기</h2>
-      <p>각 모형에 대해 “경계 생성 원리 → 복잡성 조절값 → 대표 장단점”을 한 문장씩 말한다.</p>
+      <h2 id="finish-title">자료와 운영 조건에 맞는 분류기 선택</h2>
+      <div class="table-wrap" tabindex="0" aria-label="세 분류기의 선택 기준 요약">
+        <table>
+          <thead><tr><th scope="col">모형</th><th scope="col">우선 검토할 상황</th><th scope="col">함께 확인할 조건</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">의사결정나무</th><td>규칙을 설명해야 하고 축 방향 분할로 관계를 잡을 수 있을 때</td><td>깊이·잎 크기, 작은 자료 변화에 대한 안정성</td></tr>
+            <tr><th scope="row">신경망</th><td>충분한 자료로 복잡한 비선형 관계나 표현을 학습할 때</td><td>척도 변환, 구조·학습률·규제, 계산비용과 재현성</td></tr>
+            <tr><th scope="row">SVM</th><td>중소 규모의 고차원 자료에서 마진이 큰 경계를 찾을 때</td><td>척도 변환, 커널·C·감마, 표본 수가 클 때의 계산비용</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <aside class="panel compact" aria-labelledby="related-title">
@@ -448,7 +467,7 @@ model.fit(X_train, y_train)</code></pre>
         <li><strong>전제</strong><span><a href="03-model-design.html#map">목표변수와 모형 후보 선정</a></span></li>
         <li><strong>적용</strong><span><a href="02-preprocessing.html#transform">분류 전 표준화·범주형 인코딩</a></span></li>
         <li><strong>비교</strong><span><a href="03-regression.html#compare">로지스틱 회귀의 확률 경계</a></span></li>
-        <li><strong>평가</strong><span><a href="04-evaluation-improvement.html#classification">혼동행렬·ROC-AUC·PR 곡선</a></span></li>
+        <li><strong>평가</strong><span><a href="04-evaluation-improvement.html#classification">혼동행렬·ROC 곡선 아래 면적·정밀도-재현율 곡선</a></span></li>
       </ul>
     </aside>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="분모, 기준집단, 단위, 검산 순서로 푸는 빅데이터분석기사 자체 제작 공식 연습문제 15개">
+  <meta name="description" content="분모, 기준집단, 단위, 검산 순서로 푸는 빅데이터분석기사 공식 연습문제 15개">
   <title>분모와 단위로 푸는 공식훈련 15문제</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
@@ -12,9 +12,9 @@
   <header class="chapter-hero">
     <div class="page narrow">
       <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">학습 홈</a><span aria-hidden="true">/</span><span>종합복습</span></nav>
-      <p class="eyebrow">집중훈련 · 공식과 계산</p>
+      <p class="eyebrow">공식과 계산 · 연습문제 · 기출 아님</p>
       <h1>분모와 단위로 푸는 공식훈련 15문제</h1>
-      <p class="lede">공식 이름을 떠올리는 데서 멈추지 말고 분모가 가리키는 집단과 결과 단위를 먼저 확인하세요. 시험장에서 손으로 검산할 수 있도록 구성한 자체 제작 연습문제다.</p>
+      <p class="lede">공식 이름보다 분모가 가리키는 집단과 결과 단위를 먼저 확인한다. 계산기를 쓰지 않고 약분과 범위 확인으로 답을 검산한다.</p>
       <ul class="tags" aria-label="자료 정보"><li>공식 압축표</li><li>15문제</li><li>계산기 없음</li></ul>
     </div>
   </header>
@@ -23,24 +23,40 @@
 
   <main id="main" class="page narrow stack">
     <section id="rules" class="panel objectives" aria-labelledby="rules-title">
-      <p class="eyebrow">시험장 풀이 순서</p><h2 id="rules-title">분모와 기준집단을 먼저 확인하세요</h2>
+      <p class="eyebrow">시험장 풀이 순서</p><h2 id="rules-title">분모와 기준집단을 먼저 확인한다</h2>
       <ol class="steps">
-        <li><strong>대상</strong><span>주어진 값이 TP·FP인지, 평균·표준편차인지 표시하세요.</span></li>
-        <li><strong>기준집단</strong><span>“예측 양성 중”, “실제 양성 중”처럼 분모의 대상을 말로 쓰세요.</span></li>
-        <li><strong>단위</strong><span>비율·확률·원래 목표 단위 중 결과가 무엇으로 나와야 하는지 정하세요.</span></li>
-        <li><strong>검산</strong><span>먼저 약분한 뒤 값의 범위와 단위가 정의에 맞는지 확인하세요.</span></li>
+        <li><strong>대상</strong><span>주어진 값이 혼동행렬의 어느 칸인지, 평균·표준편차인지 표시한다.</span></li>
+        <li><strong>기준집단</strong><span>“양성 예측 중”, “실제 양성 중”처럼 분모의 대상을 말로 쓴다.</span></li>
+        <li><strong>단위</strong><span>결과가 비율·확률인지, 원래 목표값의 단위를 갖는지 정한다.</span></li>
+        <li><strong>검산</strong><span>먼저 약분하고 값의 범위와 단위가 정의에 맞는지 확인한다.</span></li>
       </ol>
-      <aside class="warning"><h3>계산기는 사용할 수 없다</h3><p>DATAQ 수험자 유의사항은 계산기 사용을 금지한다. 복잡한 소수 계산보다 기준집단을 식으로 옮기고 약분한 뒤 크기를 비교하는 순서를 익혀 두세요.</p></aside>
+      <aside class="warning"><h3>계산기는 사용할 수 없다</h3><p>한국데이터산업진흥원 데이터자격시험(DATAQ) 수험자 유의사항은 계산기 사용을 금지한다. 기준집단을 식으로 옮기고 약분한 뒤 값의 범위를 확인하는 순서로 계산한다.</p></aside>
     </section>
 
     <section id="sheet" aria-labelledby="sheet-title">
       <p class="eyebrow">공식 압축표</p><h2 id="sheet-title">식과 기준집단을 함께 확인한다</h2>
+      <div class="table-wrap" tabindex="0" aria-label="공식 기호 설명">
+        <table>
+          <thead><tr><th scope="col">기호</th><th scope="col">뜻</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">z, x, x̄, s, n, min, max</th><td>z는 표준점수, x는 관측값, x̄는 표본평균, s는 표본표준편차다. n은 관측 또는 시행 수이며 min과 max는 각각 최솟값과 최댓값이다.</td></tr>
+            <tr><th scope="row">Q1, Q3, IQR</th><td>Q1은 제1사분위수, Q3는 제3사분위수다. 사분위수 범위(interquartile range, IQR)는 Q3−Q1이다.</td></tr>
+            <tr><th scope="row">P(A|B), P(A∩B)</th><td>A와 B는 사건이다. P(A|B)는 B가 일어났을 때 A의 조건부확률, P(A∩B)는 두 사건이 함께 일어날 확률이다.</td></tr>
+            <tr><th scope="row">C(n,k), p</th><td>C(n,k)는 n번 중 성공 k번의 위치를 고르는 조합 수, p는 한 시행의 성공확률이다.</td></tr>
+            <tr><th scope="row">SE</th><td>평균의 표준오차(standard error, SE)다.</td></tr>
+            <tr><th scope="row">TP, FP, FN, TN</th><td>각각 참 양성, 거짓 양성, 거짓 음성, 참 음성의 사례 수다.</td></tr>
+            <tr><th scope="row">P, R, F1, FPR</th><td>확률식의 P(·)는 확률을 뜻한다. F1 식에서 P는 정밀도(precision), R은 재현율(recall)이며, F1은 두 값의 조화평균이다. 거짓 양성률(false positive rate, FPR)은 실제 음성 중 양성으로 잘못 예측한 비율 FP/(FP+TN)이다.</td></tr>
+            <tr><th scope="row">y, ŷ, Σ</th><td>y는 실제값, ŷ은 예측값, Σ는 뒤에 오는 값을 모두 더하라는 기호다.</td></tr>
+            <tr><th scope="row">p<sub>k</sub>, a, b</th><td>p<sub>k</sub>는 노드에서 클래스 k가 차지하는 비율이다. 실루엣 식에서 a는 같은 군집까지의 평균거리, b는 가장 가까운 다른 군집까지의 평균거리다.</td></tr>
+          </tbody>
+        </table>
+      </div>
       <article class="concept">
         <h3>전처리·확률·표본</h3>
         <div class="equation-grid">
           <div><span>표준점수</span><strong>z=(x−x̄)/s</strong></div>
           <div><span>최소-최대</span><strong>(x−min)/(max−min)</strong></div>
-          <div><span><a href="../chapters/02-preprocessing.html#quality">사분위 범위(IQR)</a></span><strong>IQR=Q3−Q1</strong></div>
+          <div><span><a href="../chapters/02-preprocessing.html#quality">사분위수 범위(IQR)</a></span><strong>IQR=Q3−Q1</strong></div>
           <div><span>조건부확률</span><strong>P(A|B)=P(A∩B)/P(B)</strong></div>
           <div><span>이항확률</span><strong>C(n,k)p<sup>k</sup>(1−p)<sup>n−k</sup></strong></div>
           <div><span>평균의 표준오차</span><strong>SE=s/√n</strong></div>
@@ -57,9 +73,9 @@
               <tr><th scope="row">정밀도</th><td>TP/(TP+FP)</td><td>양성 예측 중 실제 양성</td></tr>
               <tr><th scope="row">재현율</th><td>TP/(TP+FN)</td><td>실제 양성 중 찾아낸 양성</td></tr>
               <tr><th scope="row">특이도</th><td>TN/(TN+FP)</td><td>실제 음성 중 찾아낸 음성</td></tr>
-              <tr><th scope="row">F1</th><td>2PR/(P+R)</td><td>정밀도와 재현율의 조화평균</td></tr>
-              <tr><th scope="row"><a href="../chapters/04-evaluation-improvement.html#other-metrics">평균절대오차(MAE)</a></th><td>Σ|y−ŷ|/n</td><td>절대오차 평균</td></tr>
-              <tr><th scope="row"><a href="../chapters/04-evaluation-improvement.html#other-metrics">평균제곱근오차(RMSE)</a></th><td>√(Σ(y−ŷ)²/n)</td><td>큰 오차에 더 민감, 목표와 같은 단위</td></tr>
+              <tr><th scope="row">F1 점수</th><td>2PR/(P+R)</td><td>P=정밀도, R=재현율의 조화평균</td></tr>
+              <tr><th scope="row"><a href="../chapters/04-evaluation-improvement.html#other-metrics">평균절대오차(mean absolute error, MAE)</a></th><td>Σ|y−ŷ|/n</td><td>절대오차 평균</td></tr>
+              <tr><th scope="row"><a href="../chapters/04-evaluation-improvement.html#other-metrics">평균제곱근오차(root mean squared error, RMSE)</a></th><td>√(Σ(y−ŷ)²/n)</td><td>큰 오차에 더 민감, 목표와 같은 단위</td></tr>
               <tr><th scope="row">향상도</th><td>P(B|A)/P(B)</td><td>A가 있을 때 B 확률이 기준보다 몇 배인가</td></tr>
               <tr><th scope="row">지니</th><td>1−Σp<sub>k</sub>²</td><td>클래스가 섞인 정도</td></tr>
               <tr><th scope="row">실루엣</th><td>(b−a)/max(a,b)</td><td>내 군집 거리 a와 이웃 군집 거리 b 비교</td></tr>
@@ -70,8 +86,8 @@
     </section>
 
     <section id="quiz" aria-labelledby="quiz-title">
-      <p class="eyebrow">자체 제작 손계산 문제</p><h2 id="quiz-title">분모와 단위를 적고 15문제를 푸세요</h2>
-      <p>공식 출제범위를 바탕으로 만든 자체 연습문제이며 실제 기출문제가 아니다. 답을 고른 뒤 해설에서 분자·분모, 수치 대입, 결과 단위를 차례로 대조하세요.</p>
+      <p class="eyebrow">손계산 문제</p><h2 id="quiz-title">분모와 단위를 적고 15문제를 푼다</h2>
+      <p>답을 고른 뒤 해설에서 분자·분모, 수치 대입, 결과 단위를 차례로 대조한다.</p>
       <ol class="quiz-list">
         <li><p>평균 70점, 표준편차 5점인 시험에서 80점의 z 점수는?</p><ol class="choices" type="A"><li>2</li><li>10</li><li>1</li><li>0.5</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>A.</strong> ① 평균에서 얼마나 떨어졌는지: 80점−70점=10점. ② 표준편차로 나눈다: z=10점/5점=2. 점/점이라 단위는 사라진다. 10은 표준화 전 점수 차이이고, 0.5는 나눗셈 방향을 바꾼 값이다.</p></details></li>
         <li><p>최솟값 20kg, 최댓값 60kg인 자료에서 40kg의 최소-최대 변환값은?</p><ol class="choices" type="A"><li>0.25</li><li>0.67</li><li>0.5</li><li>20</li></ol><details><summary>정답과 선택지 해설</summary><p><strong>C.</strong> ① 최솟값에서의 거리: 40kg−20kg=20kg. ② 전체 범위: 60kg−20kg=40kg. ③ 20kg/40kg=0.5. kg/kg이므로 결과는 0~1 사이의 단위 없는 비율이다. 0.67은 40/60을 쓴 값이다.</p></details></li>
@@ -92,8 +108,8 @@
     </section>
 
     <section id="check" class="panel finish" aria-labelledby="check-title">
-      <p class="eyebrow">채점 뒤</p><h2 id="check-title">계산값보다 잘못 잡은 기준을 기록하세요</h2>
-      <p>오답마다 어떤 값을 분모로 두었는지, 결과가 어떤 단위여야 했는지 적어 보세요. 계산 실수라면 약분과 범위 검산 중 빠진 단계를 표시하세요.</p>
+      <p class="eyebrow">채점 뒤</p><h2 id="check-title">잘못 잡은 기준을 기록한다</h2>
+      <p>오답마다 실제로 쓴 분모와 올바른 기준집단, 예상한 단위와 올바른 단위를 나란히 적는다. 계산 실수라면 약분과 범위 확인 중 빠진 단계를 표시한다.</p>
     </section>
 
     <section id="related" class="panel" aria-labelledby="related-title">

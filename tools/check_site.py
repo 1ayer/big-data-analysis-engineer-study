@@ -9,6 +9,33 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+EDITORIAL_META_PHRASES = (
+    "처음 한 번만 풀어",
+    "처음 보는 약어는",
+    "영문은 각각",
+    "이 교재는",
+    "이 페이지는",
+    "자체 제작",
+    "자료를 토대로 새로 작성",
+    "학습 편의를 위해 계산·재구성",
+    "공식 범위 기반 재구성",
+    "새로운 사례로 재구성",
+    "새로 만든 자료",
+    "문항 제작 원칙",
+    "실제 기출문제를 제공하지",
+    "공식 패키지가 아",
+    "한 문장씩 말",
+    "답하지 못해도 괜찮",
+    "유료 교재·강의·비공개 자료",
+)
+KNOWN_EDITORIAL_REGRESSIONS = (
+    "악성 종양을 양성 클래스",
+    "인구분모",
+    "수신자 조작 특성-곡선하면적",
+    "ROC(receiver operating characteristic)",
+    "receiver operating characteristic(ROC)",
+    "확률은 관측된 사건의 비율",
+)
 
 
 class PageParser(HTMLParser):
@@ -142,6 +169,7 @@ def check():
 
     for path, page in parsed.items():
         label = path.relative_to(ROOT)
+        source_text = path.read_text(encoding="utf-8")
         if page.lang != "ko":
             errors.append(f"{label}: html lang은 ko여야 합니다")
         if not page.has_title:
@@ -176,7 +204,6 @@ def check():
                 errors.append(f"{label}: 단원문제 정답 위치를 기계적으로 균등 배치하지 않습니다({dict(answer_counts)})")
 
             if path.name != "00-foundations.html":
-                source_text = path.read_text(encoding="utf-8")
                 for value in ("2024-01-01~2026-12-31", "2026-08-31"):
                     if value not in source_text:
                         errors.append(f"{label}: 공식 출제기준 정보 '{value}'가 필요합니다")
@@ -209,33 +236,48 @@ def check():
                     errors.append(f"{label}: {subject}과목 정답 위치에 A~D가 모두 필요합니다({dict(answer_counts)})")
                 if len(set(answer_counts.values())) == 1:
                     errors.append(f"{label}: {subject}과목 정답 위치를 기계적으로 균등 배치하지 않습니다({dict(answer_counts)})")
-            answer_rows = re.findall(r'<p><strong>[1-4]과목:</strong>(.*?)</p>', path.read_text(encoding="utf-8"), re.S)
+            answer_rows = re.findall(r'<p><strong>[1-4]과목:</strong>(.*?)</p>', source_text, re.S)
             answer_key = {int(number): answer for number, answer in re.findall(r"(\d+)\s+([ABCD])", " ".join(answer_rows))}
             quiz_key = dict(enumerate((answer for _, answer in page.quiz_answers), start=1))
             if answer_key != quiz_key:
                 errors.append(f"{label}: 전체 정답표가 문항별 정답과 일치해야 합니다")
 
         text = " ".join(page.text_parts)
+        for phrase in EDITORIAL_META_PHRASES:
+            if phrase in source_text:
+                errors.append(f"{label}: 집필 과정이 드러나는 문구 '{phrase}'를 독자용 설명으로 바꿉니다")
+        for phrase in KNOWN_EDITORIAL_REGRESSIONS:
+            if phrase in source_text:
+                errors.append(f"{label}: 이미 교정한 문제 문구 '{phrase}'가 다시 들어갔습니다")
         if path.name == "index.html":
             if "data-study-dashboard" not in page.data_attrs:
                 errors.append(f"{label}: 학습 현황 대시보드가 필요합니다")
             if "data-chapter-progress" not in page.data_attrs or page.data_attr_counts["data-chapter-unit"] != 12:
                 errors.append(f"{label}: 공식 12단원 진도판과 단원 연결이 필요합니다")
             for value in ("2024-01-01~2026-12-31", "2026-08-31", "chapters/00-foundations.html"):
-                if value not in path.read_text(encoding="utf-8"):
+                if value not in source_text:
                     errors.append(f"{label}: 공식 기준 또는 기초 안내 '{value}'가 필요합니다")
 
         if path.name == "exam-guide.html":
             if page.source_links < 5:
                 errors.append(f"{label}: 공식 시험 자료 링크 {page.source_links}개(최소 5개)")
+            for value in ("8월 3일~7일", "8월 21일", "9월 23일~10월 7일", "11월 13일", "12월 11일~15일"):
+                if value not in text:
+                    errors.append(f"{label}: 2026년 제13회 공식 일정 '{value}'가 필요합니다")
             for value in ("09:30", "10:00~12:00", "11:00부터", "10:00~13:00", "11:30부터", "10:30부터"):
                 if value not in text:
                     errors.append(f"{label}: 시험시간 정보 {value}가 필요합니다")
 
         if path.name == "practical-pipeline.html":
-            for value in ("Chrome 기반 CBT", "실행 시간은 1분", "추가 패키지를 설치할 수 없다", "출제 경향을 보장하지 않는다"):
-                if value not in text:
-                    errors.append(f"{label}: 공식 실기 환경 안내 '{value}'가 필요합니다")
+            practical_facts = {
+                "Chrome·CBT 환경": ("Chrome", "CBT"),
+                "1분 실행 제한": ("1분",),
+                "추가 패키지 설치 제한": ("추가 패키지", "설치"),
+                "출제 경향 비보장": ("출제 경향", "보장"),
+            }
+            for fact, tokens in practical_facts.items():
+                if not all(token in text for token in tokens):
+                    errors.append(f"{label}: 공식 실기 환경 안내 '{fact}'가 필요합니다")
 
         expected_quizzes = {"modeling-challenge.html": 20, "formula-drills.html": 15}
         if path.name in expected_quizzes and page.quiz_count != expected_quizzes[path.name]:

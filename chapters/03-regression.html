@@ -29,8 +29,8 @@
 
   <nav class="chapter-nav" aria-label="단원 차례">
     <div class="page narrow nav-links">
-      <a href="#precheck">사전 점검</a>
       <a href="#compare">핵심 비교</a>
+      <a href="#precheck">중간 점검</a>
       <a href="#recall">회상</a>
       <a href="#quiz">문제</a>
       <a href="#practice">Python</a>
@@ -49,17 +49,6 @@
         <li>확률·오즈·로그 오즈를 서로 변환한다.</li>
         <li>Python에서 예측값과 확률을 꺼내는 메서드를 구분한다.</li>
       </ul>
-    </section>
-
-    <section id="precheck" aria-labelledby="precheck-title">
-      <p class="eyebrow">3분 · 사전 점검</p>
-      <h2 id="precheck-title">목표변수부터 구분하기</h2>
-      <ol class="questions">
-        <li>아파트 가격을 예측할 때와 대출 연체 여부를 예측할 때 각각 어떤 모형을 고를까?</li>
-        <li>로지스틱 회귀는 이름에 ‘회귀’가 있는데 왜 분류 모형일까?</li>
-        <li>로그 오즈가 0이면 사건이 일어날 확률은 얼마인가?</li>
-      </ol>
-      <p class="muted">지금 답을 확인하지 말고, 단원 끝에서 같은 질문에 다시 답한다.</p>
     </section>
 
     <section id="compare" aria-labelledby="compare-title">
@@ -96,6 +85,11 @@
               <td>선형식 z를 시그모이드에 통과</td>
             </tr>
             <tr>
+              <th scope="row">대표 규제</th>
+              <td>릿지의 L2 벌점(계수 제곱합), 라쏘의 L1 벌점(계수 절댓값 합)</td>
+              <td>구현과 설정에 따라 L1 또는 L2 벌점</td>
+            </tr>
+            <tr>
               <th scope="row">scikit-learn</th>
               <td><code>LinearRegression</code></td>
               <td><code>LogisticRegression</code></td>
@@ -103,15 +97,18 @@
           </tbody>
         </table>
       </div>
+      <p>이 단원은 사건이 발생한 클래스와 발생하지 않은 클래스를 나누는 <strong>이진 로지스틱 회귀</strong>를 중심으로 설명한다. 범주가 셋 이상이면 다항 로지스틱 회귀나 일대다 방식으로 확장할 수 있다.</p>
 
       <article id="linear-regression" class="concept">
         <h3>1. 선형회귀(linear regression): 수치를 직접 예측한다</h3>
-        <p class="formula" aria-label="와이 햇은 베타 영 더하기 베타 일 엑스 일부터 베타 피 엑스 피까지의 합">
-          ŷ = β<sub>0</sub> + β<sub>1</sub>x<sub>1</sub> + … + β<sub>p</sub>x<sub>p</sub>
+        <p>
+          식에서 <var>y</var>는 관측한 목표값, <var>ŷ</var>는 예측값, <var>x<sub>j</sub></var>는 j번째 특징,
+          <var>β<sub>0</sub></var>는 절편, <var>β<sub>j</sub></var>는 j번째 특징의 계수, d는 특징의 개수다.
+        </p>
+        <p class="formula" aria-label="와이 햇은 베타 영 더하기 베타 일 엑스 일부터 베타 디 엑스 디까지의 합">
+          ŷ = β<sub>0</sub> + β<sub>1</sub>x<sub>1</sub> + … + β<sub>d</sub>x<sub>d</sub>
         </p>
         <p>
-          <var>y</var>는 관측한 목표값, <var>ŷ</var>는 예측값, <var>x<sub>j</sub></var>는 j번째 특징,
-          <var>β<sub>0</sub></var>는 절편, <var>β<sub>j</sub></var>는 특징의 계수다.
           관측값과 예측값의 차이인 <strong>잔차(residual)</strong>를 이용해, 보통의 최소제곱 선형회귀는
           잔차 제곱합 <span class="nowrap">Σ(y − ŷ)<sup>2</sup></span>이 가장 작아지는 계수를 찾는다.
         </p>
@@ -131,8 +128,16 @@
           </svg>
           <figcaption>직선은 예측값 ŷ, 점은 실제값 y다. 점과 직선의 세로 차이가 잔차이며, 최소제곱은 이 차이들을 제곱해 합친다.</figcaption>
         </figure>
+        <p>
+          <strong>결정계수(coefficient of determination, R²)</strong>는 같은 평가 자료에서 목표값의 평균만
+          예측하는 기준모형보다 제곱오차를 얼마나 줄였는지 나타낸다. 잔차제곱합(sum of squared errors, SSE)은
+          <span class="nowrap">Σ(y−ŷ)²</span>, 전체제곱합(total sum of squares, SST)은
+          <span class="nowrap">Σ(y−ȳ)²</span>이며 <var>ȳ</var>는 평가 자료의 목표값 평균이다. R²는 <span class="nowrap">1−SSE/SST</span>다.
+          흔히 목표변수의 변동을 설명한 비율로 읽는다. 독립 시험 자료에서 SSE가 SST보다 크면 평균 기준보다
+          예측이 나빠 R²가 음수가 될 수 있다.
+        </p>
         <aside class="callout compact">
-          <strong>시험에서 묻는 경계:</strong> ‘선형’은 설명변수의 모양이 반드시 직선이라는 뜻이 아니라
+          <strong>선형모형의 범위:</strong> ‘선형’은 설명변수의 모양이 반드시 직선이라는 뜻이 아니라
           <strong>미지의 계수에 대해 선형</strong>이라는 뜻이다. <var>x</var><sup>2</sup>을 변수로 넣어도
           계수가 선형으로 결합되면 선형모형이다.
         </aside>
@@ -140,15 +145,18 @@
 
       <article id="logistic-regression" class="concept">
         <h3>2. 로지스틱 회귀(logistic regression): 선형식을 확률로 바꾼다</h3>
+        <p>
+          <var>z</var>는 특징과 계수의 선형결합이고, <var>p</var>는 사건 클래스가 나타날 예측확률이다. Σ는 모든 특징의 항을 더한다는 뜻이다.
+          자연상수 <var>e</var>를 사용하는 시그모이드함수(sigmoid function)가 z를 0과 1 사이로 변환한다.
+        </p>
         <div class="formula-flow" aria-label="선형식에서 시그모이드를 거쳐 확률을 얻는 흐름">
           <span>z = β<sub>0</sub> + Σβ<sub>j</sub>x<sub>j</sub></span>
           <span aria-hidden="true">→</span>
           <span>p = 1 / (1 + e<sup>−z</sup>)</span>
         </div>
         <p>
-          선형식 <var>z</var>는 음의 무한대부터 양의 무한대까지 갈 수 있다.
-          <strong>시그모이드함수(sigmoid function)</strong>는 이를
-          0과 1 사이의 확률로 눌러 넣는다. 확률에 기준값을 적용하면 최종 범주를 정할 수 있다.
+          z는 음의 무한대부터 양의 무한대까지 갈 수 있지만 p는 항상 0과 1 사이다.
+          예측확률에 임계값을 적용하면 최종 범주를 정할 수 있다.
         </p>
         <div class="three-columns key-values">
           <div><strong>z = 0</strong><span>p = 0.5</span></div>
@@ -172,6 +180,7 @@
 
       <article id="odds" class="concept">
         <h3>3. 확률 → 오즈(odds) → 로그 오즈(log-odds)</h3>
+        <p>아래 식에서 <var>p</var>는 사건 확률이고, <var>ln</var>은 자연로그다.</p>
         <div class="equation-grid">
           <div><span>확률</span><strong>p</strong></div>
           <div><span>오즈</span><strong>p / (1 − p)</strong></div>
@@ -196,8 +205,14 @@
         </p>
         <p>
           설명변수들이 매우 강하게 선형 결합되면 <strong>다중공선성(multicollinearity)</strong> 때문에 개별 계수 추정이 불안정해질 수 있다.
-          릿지회귀(ridge regression)의 L2 벌점은 계수를 함께 줄이고, 라쏘회귀(lasso regression)의 L1 벌점은 일부 계수를 정확히 0으로 만들 수 있다.
+          릿지회귀(ridge regression)는 계수 제곱합인 L2 벌점을, 라쏘회귀(lasso regression)는 계수 절댓값 합인 L1 벌점을 더한다.
+          L2는 계수를 함께 줄이고, L1은 일부 계수를 정확히 0으로 만들 수 있다.
           <strong>규제(regularization)</strong>는 학습오차만 최소화하는 대신 계수 크기에 비용을 더해 복잡성과 분산을 줄이려는 절충이다.
+        </p>
+        <p>
+          scikit-learn의 <code>LogisticRegression</code>에서 <code>C</code>는 규제 강도의 역수다. 다른 설정이
+          같다면 <code>C</code>가 작을수록 규제가 강해져 계수가 더 수축하고, 클수록 규제가 약해져 학습 자료에
+          더 세밀하게 맞을 수 있다. 릿지·라쏘의 식에서 흔히 쓰는 규제계수 λ와 방향이 반대다.
         </p>
         <p>
           로지스틱 회귀는 선형회귀처럼 확률과 관측값의 제곱오차를 맞추는 것이 아니라, 관측 클래스의
@@ -206,8 +221,8 @@
         </p>
         <p>다중공선성의 전형은 면적(m²)과 평수처럼 거의 같은 정보를 두 번 넣는 경우다. 전체 예측은 비슷해도 표본을 조금 바꾸면 한 계수는 양수, 다른 계수는 음수로 흔들릴 수 있다. L2는 두 계수를 함께 작게 만들어 흔들림을 줄이고, L1은 덜 필요한 계수를 0으로 만들어 선택할 수 있다. 둘 다 인과 해석을 자동으로 보장하지는 않는다.</p>
         <aside class="callout compact">
-          <strong>구분 기준 · 두 회귀모형:</strong> 두 모형은 모두 입력의 선형결합에서 출발하지만 ‘무엇과 비교해
-          오차를 줄이는가’가 다르다. 선형회귀는 수치 잔차를, 로지스틱 회귀는 클래스 확률의 로그손실을 본다.
+          <strong>손실함수의 차이:</strong> 두 모형은 모두 입력의 선형결합에서 출발한다. 선형회귀는 수치 잔차의
+          제곱합을 줄이고, 로지스틱 회귀는 관측 클래스에 부여한 확률의 로그손실을 줄인다.
         </aside>
       </article>
 
@@ -216,7 +231,7 @@
         <ul>
           <li><strong>로지스틱 회귀 = 분류:</strong> 연속 확률을 만들지만 목표변수는 범주형이다.</li>
           <li><strong>확률과 오즈는 다르다:</strong> 확률 0.8의 오즈는 0.8이 아니라 4다.</li>
-          <li><strong>작은 C = 강한 규제:</strong> scikit-learn의 <code>C</code>는 규제 강도의 역수다.</li>
+          <li><strong><code>LogisticRegression</code>의 작은 C:</strong> 규제 강도의 역수이므로 작은 값이 더 강한 규제를 뜻한다.</li>
           <li><strong>최소제곱은 이상값에 민감:</strong> 큰 잔차를 제곱하므로 영향이 커진다.</li>
           <li><strong><a href="04-evaluation-improvement.html#other-metrics">결정계수(R²)</a>가 높아도 인과는 아님:</strong> 설명·예측 관계만으로 원인효과를 확정할 수 없다.</li>
           <li><strong>다중공선성은 계수 해석 문제:</strong> 예측이 가능해도 개별 계수의 부호·크기가 불안정할 수 있다.</li>
@@ -224,9 +239,19 @@
       </aside>
     </section>
 
+    <section id="precheck" aria-labelledby="precheck-title">
+      <p class="eyebrow">3분 · 개념 확인</p>
+      <h2 id="precheck-title">목표변수·출력·손실의 대응</h2>
+      <ol class="questions">
+        <li>아파트 가격과 대출 연체 여부를 예측할 때 각각 어떤 모형이 맞는가?</li>
+        <li>로지스틱 회귀가 분류 모형인 이유를 목표변수와 출력으로 설명할 수 있는가?</li>
+        <li>로그 오즈가 0일 때 사건 확률을 시그모이드 식으로 계산하면 얼마인가?</li>
+      </ol>
+    </section>
+
     <section id="recall" aria-labelledby="recall-title">
-      <p class="eyebrow">5분 · 답을 보지 않고 떠올리기</p>
-      <h2 id="recall-title">수식과 해석을 연결해 보기</h2>
+      <p class="eyebrow">5분 · 회귀식 핵심 관계</p>
+      <h2 id="recall-title">목표·식·계수·손실</h2>
       <div class="details-list">
         <details>
           <summary>1. 두 모형을 고르는 첫 기준은?</summary>
@@ -383,7 +408,7 @@ probability = clf.predict_proba(X_test)[:, 1]</code></pre>
     </section>
 
     <section class="panel finish" aria-labelledby="finish-title">
-      <p class="eyebrow">마무리 · 화면을 가리고</p>
+      <p class="eyebrow">마무리</p>
       <h2 id="finish-title">두 회귀모형을 구분하는 기준</h2>
       <p>구매금액처럼 연속값을 맞히면 선형회귀의 예측값과 잔차를 본다. 이탈 여부처럼 범주를 판단하면 선형식에 시그모이드를 적용해 확률을 만들고, 계수는 확률 자체가 아니라 로그 오즈의 변화로 해석한다.</p>
     </section>

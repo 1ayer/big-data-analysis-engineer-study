@@ -21,7 +21,7 @@ def demo():
     assert set(train).isdisjoint(test)
     assert sorted(train + test) == rows
     assert (train, test) == (train_again, test_again)
-    print(f"학습 {len(train)}개 / 시험 {len(test)}개: 같은 seed로 재현됨")
+    print(f"학습 {len(train)}개 / 시험 {len(test)}개: 같은 난수 시드로 재현됨")
 
 
 if __name__ == "__main__":

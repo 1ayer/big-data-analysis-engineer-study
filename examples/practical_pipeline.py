@@ -20,7 +20,7 @@ def load_example_csv(workdir: Path) -> pd.DataFrame:
     """내장 자료를 CSV로 저장했다가 다시 읽어 입력 단계까지 재현한다."""
     bunch = load_breast_cancer(as_frame=True)
     frame = bunch.frame.copy()
-    frame["target"] = 1 - frame["target"]  # 악성을 양성(1)으로 둔다.
+    frame["target"] = 1 - frame["target"]  # 악성을 사건 클래스(1)로 둔다.
     frame.loc[frame.index % 37 == 0, "mean area"] = pd.NA  # 결측 처리 연습용.
     source = workdir / "breast_cancer_sample.csv"
     frame.to_csv(source, index=False)
