@@ -1,0 +1,1447 @@
+/* 실기 핵심 자료집 전용 스타일 (body.page-essentials 범위 한정) */
+
+html:has(body.page-essentials) {
+  color-scheme: light;
+}
+
+body.page-essentials {
+  color-scheme: light;
+
+  /* 라이트 모드 토큰 */
+  --pe-bg: #F6F7F9;
+  --pe-surface: #FFFFFF;
+  --pe-surface-alt: #EEF1F5;
+  --pe-ink: #111827;
+  --pe-muted: #475569;
+  --pe-border: #CBD5E1;
+  --pe-border-strong: #64748B;
+  --pe-focus: #D97706;
+  --pe-focus-on-dark: #FBBF24;
+  --pe-link: #1D4ED8;
+  --pe-link-hover: #1E3A8A;
+  --pe-selection: #BFDBFE;
+
+  --pe-code-bg: #0F172A;
+  --pe-code-head: #1E293B;
+  --pe-code-ink: #F1F5F9;
+  --pe-code-border: #334155;
+  --pe-code-pill-bg: #334155;
+  --pe-code-pill-ink: #E2E8F0;
+
+  --pe-inline-code-bg: #EEF2F7;
+  --pe-inline-code-border: #CBD5E1;
+  --pe-inline-code-ink: #0F172A;
+
+  --pe-nav-bg: rgb(255 255 255 / 94%);
+  --pe-th-bg: #1E293B;
+  --pe-th-ink: #F8FAFC;
+  --pe-row-th-bg: #F1F5F9;
+
+  /* 작업형 1 (코발트) */
+  --pe-t1: #1D4ED8;
+  --pe-t1-soft: #EFF6FF;
+  --pe-t1-ink: #1E3A8A;
+  --pe-t1-border: #93C5FD;
+  --pe-t1-dot-ink: #FFFFFF;
+  --pe-t1-head: #1E3A8A;
+  --pe-t1-head-ink: #FFFFFF;
+
+  /* 작업형 2 (딥 틸) */
+  --pe-t2: #0B6B57;
+  --pe-t2-soft: #ECFDF5;
+  --pe-t2-ink: #064E3B;
+  --pe-t2-border: #6EE7B7;
+  --pe-t2-dot-ink: #FFFFFF;
+  --pe-t2-head: #064E3B;
+  --pe-t2-head-ink: #FFFFFF;
+
+  /* 작업형 3 (딥 베리) */
+  --pe-t3: #9D174D;
+  --pe-t3-soft: #FDF2F8;
+  --pe-t3-ink: #831843;
+  --pe-t3-border: #F9A8D4;
+  --pe-t3-dot-ink: #FFFFFF;
+  --pe-t3-head: #831843;
+  --pe-t3-head-ink: #FFFFFF;
+
+  /* 판독·경고 (딥 앰버) */
+  --pe-amber: #92400E;
+  --pe-amber-line: #B45309;
+  --pe-amber-soft: #FFFBEB;
+  --pe-amber-ink: #78350F;
+  --pe-amber-border: #F59E0B;
+  --pe-amber-head: #3B240C;
+  --pe-amber-head-ink: #FEF3C7;
+
+  --pe-shadow: none;
+  --pe-shadow-lg: 0 12px 32px rgb(15 23 42 / 14%);
+
+  /* 공용 styles.css 변수를 페이지 범위 안에서만 재연결 */
+  --ink: var(--pe-ink);
+  --muted: var(--pe-muted);
+  --paper: var(--pe-bg);
+  --surface: var(--pe-surface);
+  --line: var(--pe-border);
+  --accent: var(--pe-t1);
+  --accent-dark: var(--pe-t1-ink);
+  --accent-soft: var(--pe-t1-soft);
+  --warning: var(--pe-amber-soft);
+  --shadow: var(--pe-shadow);
+
+  margin: 0;
+  overflow-x: clip;
+  color: var(--pe-ink);
+  background: var(--pe-bg);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body.page-essentials.has-study-tools {
+  padding-bottom: 5.5rem;
+}
+
+body.page-essentials a {
+  color: var(--pe-link);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+
+body.page-essentials a:hover {
+  color: var(--pe-link-hover);
+}
+
+body.page-essentials :focus-visible {
+  outline: 3px solid var(--pe-focus);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+body.page-essentials ::selection {
+  color: var(--pe-ink);
+  background: var(--pe-selection);
+}
+
+body.page-essentials .pe-code :focus-visible {
+  outline-color: var(--pe-focus-on-dark);
+}
+
+body.page-essentials .skip-link {
+  border-radius: 0.4rem;
+  color: #FFFFFF;
+  background: #0F172A;
+  font-weight: 700;
+}
+
+/* 타이포그래피 */
+body.page-essentials h1,
+body.page-essentials h2,
+body.page-essentials h3 {
+  color: var(--pe-ink);
+  letter-spacing: -0.02em;
+}
+
+body.page-essentials h1 {
+  max-width: none;
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  line-height: 1.25;
+}
+
+body.page-essentials h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.1vw, 1.58rem);
+  line-height: 1.3;
+}
+
+body.page-essentials h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+body.page-essentials p,
+body.page-essentials li {
+  font-size: 1rem;
+}
+
+body.page-essentials .source-note,
+body.page-essentials .muted {
+  color: var(--pe-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+body.page-essentials code,
+body.page-essentials pre {
+  font-family: "JetBrains Mono", "D2Coding", "SFMono-Regular", ui-monospace, Consolas, "Liberation Mono", monospace;
+}
+
+body.page-essentials code {
+  padding: 0.1em 0.36em;
+  border: 1px solid var(--pe-inline-code-border);
+  border-radius: 0.25rem;
+  color: var(--pe-inline-code-ink);
+  background: var(--pe-inline-code-bg);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+/* 표 안에서는 열 폭을 단어 기준으로 잡아 식별자가 글자 중간에서 끊기지 않게 한다. */
+body.page-essentials .table-wrap code {
+  overflow-wrap: break-word;
+}
+
+/* 컨테이너 */
+body.page-essentials .pe-container,
+body.page-essentials .pe-main {
+  width: min(900px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* 머리 영역 */
+body.page-essentials .chapter-hero {
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--pe-border);
+  color: var(--pe-ink);
+  background: var(--pe-surface);
+}
+
+body.page-essentials .chapter-hero .breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+  color: var(--pe-muted);
+  font-size: 0.875rem;
+}
+
+body.page-essentials .chapter-hero .breadcrumb a {
+  font-weight: 600;
+}
+
+body.page-essentials .chapter-hero .lede {
+  max-width: none;
+  margin: 0 0 0.4rem;
+  color: var(--pe-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+body.page-essentials .pe-meta {
+  margin: 0;
+  color: var(--pe-muted);
+  font-size: 0.875rem;
+}
+
+/* 스티키 목차 바 */
+body.page-essentials .chapter-nav {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  border-bottom: 1px solid var(--pe-border);
+  background: var(--pe-nav-bg);
+  backdrop-filter: none;
+}
+
+body.page-essentials .chapter-nav .nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding-block: 0.45rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.page-essentials .chapter-nav .nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+body.page-essentials .chapter-nav .nav-links a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--pe-border);
+  border-radius: 999px;
+  color: var(--pe-ink);
+  background: var(--pe-surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  scroll-snap-align: start;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.page-essentials .chapter-nav .nav-links a:hover {
+  border-color: var(--pe-border-strong);
+  background: var(--pe-surface-alt);
+}
+
+body.page-essentials .chapter-nav .nav-links a.pe-nav-overview {
+  background: var(--pe-surface-alt);
+  border-color: var(--pe-border-strong);
+}
+
+body.page-essentials .chapter-nav .nav-links a.pe-nav-t1 {
+  border: 1.5px solid var(--pe-t1);
+  color: var(--pe-t1-ink);
+  background: var(--pe-t1-soft);
+}
+
+body.page-essentials .chapter-nav .nav-links a.pe-nav-t2 {
+  border: 1.5px solid var(--pe-t2);
+  color: var(--pe-t2-ink);
+  background: var(--pe-t2-soft);
+}
+
+body.page-essentials .chapter-nav .nav-links a.pe-nav-t3 {
+  border: 1.5px solid var(--pe-t3);
+  color: var(--pe-t3-ink);
+  background: var(--pe-t3-soft);
+}
+
+/* 본문 스택 및 폭 */
+body.page-essentials .pe-main.stack > * {
+  margin-block: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+body.page-essentials .pe-main.stack > :first-child {
+  margin-top: 1.25rem;
+}
+
+body.page-essentials .essentials-section {
+  scroll-margin-top: 4.75rem;
+}
+
+body.page-essentials .essentials-section:not(.pe-overview),
+body.page-essentials .bottom-nav {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* 섹션 헤더 */
+body.page-essentials .pe-section-head {
+  margin-bottom: 1.05rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--pe-border);
+}
+
+body.page-essentials .pe-overview .pe-section-head {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.55rem;
+}
+
+body.page-essentials .pe-track-mark {
+  margin-right: 0.45rem;
+  font-size: 0.85em;
+}
+
+body.page-essentials .pe-track-t1 .pe-section-head {
+  border-bottom-color: var(--pe-t1);
+}
+
+body.page-essentials .pe-track-t1 .pe-track-mark {
+  color: var(--pe-t1);
+}
+
+body.page-essentials .pe-track-t2 .pe-section-head {
+  border-bottom-color: var(--pe-t2);
+}
+
+body.page-essentials .pe-track-t2 .pe-track-mark {
+  color: var(--pe-t2);
+}
+
+body.page-essentials .pe-track-t3 .pe-section-head {
+  border-bottom-color: var(--pe-t3);
+}
+
+body.page-essentials .pe-track-t3 .pe-track-mark {
+  color: var(--pe-t3);
+}
+
+/* #overview: 핵심 6줄 → 요약 표 */
+body.page-essentials .pe-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+body.page-essentials .pe-overview-grid > * {
+  min-width: 0;
+  margin: 0;
+}
+
+body.page-essentials .callout.pe-quick-card {
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--pe-amber-border);
+  border-radius: 0.75rem;
+  color: var(--pe-ink);
+  background: var(--pe-amber-soft);
+}
+
+body.page-essentials .callout.pe-quick-card h3 {
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--pe-amber-border);
+  color: var(--pe-amber-ink);
+  font-size: 1.05rem;
+}
+
+body.page-essentials .callout.pe-quick-card .essentials-quick-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  line-height: 1.5;
+}
+
+body.page-essentials .callout.pe-quick-card .essentials-quick-list li {
+  margin-bottom: 0.55rem;
+  break-inside: avoid;
+}
+
+body.page-essentials .callout.pe-quick-card .essentials-quick-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* 카드 안 인라인 코드는 테두리 없이 옅은 바탕만 */
+body.page-essentials .callout.pe-quick-card code {
+  padding: 0 0.2em;
+  border: 0;
+  background: rgb(15 23 42 / 6%);
+  white-space: nowrap;
+}
+
+body.page-essentials .callout.pe-quick-card code.pe-quick-code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.3rem;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+body.page-essentials .callout.pe-quick-card strong {
+  color: var(--pe-amber-ink);
+}
+
+
+/* 표 공통 및 유형별 스타일 */
+body.page-essentials .table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--pe-border);
+  border-radius: 0.75rem;
+  background: var(--pe-surface);
+  box-shadow: var(--pe-shadow);
+}
+
+body.page-essentials .pe-overview-table {
+  margin: 0;
+}
+
+body.page-essentials table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--pe-ink);
+  background: var(--pe-surface);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+body.page-essentials th,
+body.page-essentials td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--pe-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+body.page-essentials thead th {
+  color: var(--pe-th-ink);
+  background: var(--pe-th-bg);
+  font-weight: 750;
+}
+
+body.page-essentials tbody th {
+  width: 24%;
+  color: var(--pe-ink);
+  background: var(--pe-row-th-bg);
+  font-weight: 700;
+}
+
+body.page-essentials .pe-track-t1 > .table-wrap thead th {
+  color: var(--pe-t1-head-ink);
+  background: var(--pe-t1-head);
+}
+
+body.page-essentials .pe-track-t2 > .table-wrap thead th {
+  color: var(--pe-t2-head-ink);
+  background: var(--pe-t2-head);
+}
+
+body.page-essentials .pe-track-t3 > .table-wrap thead th {
+  color: var(--pe-t3-head-ink);
+  background: var(--pe-t3-head);
+}
+
+/* #overview 요약 표 행: 작업형별 바탕 틴트 */
+body.page-essentials .pe-overview-table tbody th {
+  width: 18%;
+}
+
+body.page-essentials tr.pe-row-t1 th {
+  background: var(--pe-t1-soft);
+}
+
+body.page-essentials tr.pe-row-t2 th {
+  background: var(--pe-t2-soft);
+}
+
+body.page-essentials tr.pe-row-t3 th {
+  background: var(--pe-t3-soft);
+}
+
+body.page-essentials tr.pe-row-t1 th a {
+  color: var(--pe-t1-ink);
+}
+
+body.page-essentials tr.pe-row-t2 th a {
+  color: var(--pe-t2-ink);
+}
+
+body.page-essentials tr.pe-row-t3 th a {
+  color: var(--pe-t3-ink);
+}
+
+body.page-essentials .pe-overview-table tbody th a {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* 절차 목록 (.steps) */
+body.page-essentials .steps {
+  margin: 0.85rem 0 1.25rem;
+  padding: 0;
+  border: 1px solid var(--pe-border);
+  border-radius: 0.75rem;
+  background: var(--pe-surface);
+  box-shadow: var(--pe-shadow);
+  list-style: none;
+  overflow: hidden;
+}
+
+body.page-essentials .steps li {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid var(--pe-border);
+}
+
+body.page-essentials .steps li:last-child {
+  border-bottom: 0;
+}
+
+body.page-essentials .steps li > * {
+  min-width: 0;
+}
+
+body.page-essentials .steps li > strong {
+  color: var(--pe-t1-ink);
+  font-weight: 800;
+}
+
+body.page-essentials .pe-track-t2 .steps li > strong {
+  color: var(--pe-t2-ink);
+}
+
+/* 개념 카드 (.concept) */
+body.page-essentials .concept {
+  min-width: 0;
+  margin-block: 1.35rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--pe-border);
+  border-radius: 0.75rem;
+  background: var(--pe-surface);
+  box-shadow: var(--pe-shadow);
+}
+
+
+
+
+body.page-essentials .concept > h3 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+}
+
+body.page-essentials .concept > :last-child {
+  margin-bottom: 0;
+}
+
+/* 코드 블록 (.pe-code) */
+body.page-essentials .pe-code {
+  max-width: 100%;
+  min-width: 0;
+  margin: 0.95rem 0 1.1rem;
+  border: 1px solid var(--pe-code-border);
+  border-radius: 0.65rem;
+  background: var(--pe-code-bg);
+  box-shadow: var(--pe-shadow);
+  overflow: hidden;
+}
+
+body.page-essentials .pe-code .essentials-code-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.5rem 0.95rem;
+  border-bottom: 1px solid var(--pe-code-border);
+  color: #E2E8F0;
+  background: var(--pe-code-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+
+body.page-essentials .pe-code pre {
+  max-width: 100%;
+  margin: 0;
+  padding: 0.95rem 1.05rem;
+  border: 0;
+  border-radius: 0;
+  overflow-x: auto;
+  color: var(--pe-code-ink);
+  background: var(--pe-code-bg);
+  box-shadow: none;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+body.page-essentials .pe-code pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+body.page-essentials .pe-code-bare {
+  border-top: 3px solid var(--pe-code-head);
+}
+
+/* 판단 표 (.pe-judge / .pe-judge-table) */
+body.page-essentials .pe-judge {
+  max-width: 100%;
+  min-width: 0;
+  margin: 1.05rem 0 0.25rem;
+  border: 1px solid var(--pe-amber-border);
+  border-radius: 0.65rem;
+  background: var(--pe-amber-soft);
+  overflow: hidden;
+}
+
+body.page-essentials .pe-judge .essentials-code-label {
+  margin: 0;
+  padding: 0.55rem 0.95rem;
+  border-bottom: 1px solid var(--pe-amber-border);
+  color: var(--pe-amber-ink);
+  background: var(--pe-amber-soft);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+body.page-essentials .pe-judge .pe-judge-table {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.page-essentials .pe-judge-table thead th {
+  color: var(--pe-amber-head-ink);
+  background: var(--pe-amber-head);
+}
+
+body.page-essentials .pe-judge-table tbody th {
+  width: 36%;
+  color: var(--pe-ink);
+  background: var(--pe-surface-alt);
+  font-weight: 600;
+}
+
+body.page-essentials .pe-judge-table tbody td {
+  color: var(--pe-ink);
+  background: var(--pe-surface);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* 판독 규칙 경고 카드 (.warning.pe-rule-box) */
+body.page-essentials .warning.pe-rule-box {
+  margin-top: 1.4rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--pe-amber-border);
+  border-radius: 0.75rem;
+  color: var(--pe-ink);
+  background: var(--pe-amber-soft);
+  box-shadow: var(--pe-shadow);
+}
+
+body.page-essentials .warning.pe-rule-box h3 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--pe-amber-border);
+  color: var(--pe-amber-ink);
+  font-size: 1.08rem;
+}
+
+body.page-essentials .warning.pe-rule-box .check-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+body.page-essentials .warning.pe-rule-box .check-list li {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--pe-border);
+}
+
+body.page-essentials .warning.pe-rule-box .check-list li:first-child {
+  padding-top: 0;
+}
+
+body.page-essentials .warning.pe-rule-box .check-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* 접힌 보강 절 (<details class="essentials-details">) */
+body.page-essentials details.essentials-details {
+  min-width: 0;
+  margin-block: 1.35rem;
+  border: 1px solid var(--pe-border);
+  border-radius: 0.75rem;
+  background: var(--pe-surface);
+  box-shadow: var(--pe-shadow);
+  overflow: hidden;
+}
+
+body.page-essentials details.essentials-details > summary {
+  padding: 0.9rem 1.15rem;
+  color: var(--pe-ink);
+  background: var(--pe-surface-alt);
+  font-size: 1rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+body.page-essentials details.essentials-details > summary:hover {
+  background: var(--pe-border);
+}
+
+body.page-essentials details.essentials-details > *:not(summary) {
+  margin-inline: 1.15rem;
+}
+
+body.page-essentials details.essentials-details > p {
+  margin-top: 0.95rem;
+  margin-bottom: 0.95rem;
+  padding-left: 0;
+  color: var(--pe-ink);
+}
+
+body.page-essentials details.essentials-details > ul {
+  margin-top: 0.85rem;
+  margin-bottom: 1.1rem;
+  padding-left: 1.25rem;
+}
+
+body.page-essentials details.essentials-details > .pe-code,
+body.page-essentials details.essentials-details > .pe-judge {
+  margin-top: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+body.page-essentials details.essentials-details > :last-child {
+  margin-bottom: 1.15rem;
+}
+
+/* 출처·연계 링크·하단 이동·푸터 */
+body.page-essentials .sources {
+  padding-left: 1.25rem;
+}
+
+body.page-essentials .sources li {
+  margin-bottom: 0.65rem;
+}
+
+body.page-essentials .essentials-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+body.page-essentials .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--pe-t1);
+  border-radius: 0.55rem;
+  color: #FFFFFF;
+  background: var(--pe-t1);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.page-essentials .button:hover {
+  border-color: var(--pe-t1-ink);
+  color: #FFFFFF;
+  background: var(--pe-t1-ink);
+}
+
+body.page-essentials .button.secondary {
+  border-color: var(--pe-t1);
+  color: var(--pe-t1-ink);
+  background: var(--pe-surface);
+}
+
+body.page-essentials .button.secondary:hover {
+  color: #FFFFFF;
+  background: var(--pe-t1);
+}
+
+body.page-essentials .bottom-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--pe-border);
+}
+
+body.page-essentials .bottom-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--pe-border);
+  border-radius: 0.55rem;
+  color: var(--pe-ink);
+  background: var(--pe-surface);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.page-essentials .bottom-nav a:hover {
+  border-color: var(--pe-border-strong);
+  background: var(--pe-surface-alt);
+}
+
+body.page-essentials footer {
+  margin-top: 3.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--pe-border);
+  color: var(--pe-muted);
+  background: var(--pe-surface);
+  font-size: 0.875rem;
+}
+
+body.page-essentials footer p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* study.js 주입 UI (.card-save-button, .card-tray, .card-dialog) */
+body.page-essentials .concept > .card-save-button {
+  display: block;
+  min-height: 2.25rem;
+  margin: 0 0 0.65rem auto;
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid var(--pe-t1);
+  border-radius: 999px;
+  color: var(--pe-t1-ink);
+  background: var(--pe-surface-alt);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+body.page-essentials .pe-track-t2 .concept > .card-save-button {
+  border-color: var(--pe-t2);
+  color: var(--pe-t2-ink);
+}
+
+body.page-essentials .pe-track-t3 .concept > .card-save-button {
+  border-color: var(--pe-t3);
+  color: var(--pe-t3-ink);
+}
+
+body.page-essentials .concept > .card-save-button:hover,
+body.page-essentials .concept > .card-save-button.is-saved {
+  color: #FFFFFF;
+  background: var(--pe-t1);
+}
+
+body.page-essentials .pe-track-t2 .concept > .card-save-button:hover,
+body.page-essentials .pe-track-t2 .concept > .card-save-button.is-saved {
+  color: #FFFFFF;
+  background: var(--pe-t2);
+}
+
+body.page-essentials .pe-track-t3 .concept > .card-save-button:hover,
+body.page-essentials .pe-track-t3 .concept > .card-save-button.is-saved {
+  color: #FFFFFF;
+  background: var(--pe-t3);
+}
+
+body.page-essentials .card-tray button {
+  min-height: 2.75rem;
+  padding: 0.65rem 1.05rem;
+  border: 1.5px solid #334155;
+  border-radius: 999px;
+  color: #F8FAFC;
+  background: #0F172A;
+  box-shadow: var(--pe-shadow-lg);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+body.page-essentials .card-tray button:hover {
+  background: #1E293B;
+}
+
+body.page-essentials .card-dialog {
+  border: 1px solid var(--pe-border);
+  color: var(--pe-ink);
+  background: var(--pe-bg);
+  box-shadow: var(--pe-shadow-lg);
+}
+
+body.page-essentials .card-dialog::backdrop {
+  background: rgb(15 23 42 / 60%);
+}
+
+body.page-essentials .card-dialog > p,
+body.page-essentials .saved-card-meta {
+  color: var(--pe-muted);
+}
+
+body.page-essentials .card-dialog .tool-status {
+  color: var(--pe-link) !important;
+}
+
+body.page-essentials .card-dialog-close {
+  color: var(--pe-ink);
+}
+
+body.page-essentials .saved-card {
+  border-top-color: var(--pe-border);
+}
+
+body.page-essentials .saved-card-actions button {
+  color: var(--pe-link);
+}
+
+body.page-essentials .card-dialog-actions {
+  border-top-color: var(--pe-border);
+  background: var(--pe-surface);
+}
+
+body.page-essentials .card-storage-warning {
+  border: 1px solid var(--pe-amber-border);
+  color: var(--pe-amber-ink);
+  background: var(--pe-amber-soft);
+}
+
+/* 넓은 화면: 핵심 6줄을 두 단으로 */
+@media (min-width: 760px) {
+  body.page-essentials .callout.pe-quick-card .essentials-quick-list {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+/* 모바일(<= 680px) 보강: 390px 가로 넘침 방지 및 2열 표 min-width 해제 */
+@media (max-width: 680px) {
+  body.page-essentials .pe-container,
+  body.page-essentials .pe-main {
+    width: calc(100% - 1.5rem);
+  }
+
+  body.page-essentials .chapter-hero {
+    padding: 0.85rem 0 0.95rem;
+  }
+
+  body.page-essentials .chapter-hero .lede {
+    font-size: 1rem;
+  }
+
+  body.page-essentials .concept {
+    padding: 1rem 1rem;
+  }
+
+  body.page-essentials .callout.pe-quick-card {
+    padding: 0.95rem 1rem;
+  }
+
+  body.page-essentials .warning.pe-rule-box {
+    padding: 1rem;
+  }
+
+  body.page-essentials .steps li {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 0.75rem 0.85rem;
+  }
+
+  body.page-essentials .table-wrap.pe-two-col-table th,
+  body.page-essentials .table-wrap.pe-two-col-table td {
+    min-width: 0;
+  }
+
+  body.page-essentials .table-wrap.pe-two-col-table tbody th {
+    width: 34%;
+  }
+
+  body.page-essentials .table-wrap.pe-judge-table tbody th {
+    width: 38%;
+  }
+
+  body.page-essentials details.essentials-details > summary {
+    padding: 0.85rem 0.95rem;
+  }
+
+  body.page-essentials details.essentials-details > *:not(summary) {
+    margin-inline: 0.95rem;
+  }
+}
+
+@media screen and (max-width: 680px) {
+  body.page-essentials .pe-stack-table {
+    overflow-x: visible;
+  }
+
+  body.page-essentials .pe-stack-table table,
+  body.page-essentials .pe-stack-table tbody,
+  body.page-essentials .pe-stack-table tr,
+  body.page-essentials .pe-stack-table th,
+  body.page-essentials .pe-stack-table td {
+    display: block;
+    width: auto;
+  }
+
+  body.page-essentials .pe-stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  body.page-essentials .pe-stack-table tr {
+    border-bottom: 1px solid var(--pe-border);
+  }
+
+  body.page-essentials .pe-stack-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  body.page-essentials .pe-stack-table tbody th {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 0;
+  }
+
+  body.page-essentials .pe-stack-table td {
+    padding: 0.35rem 0.85rem 0.55rem;
+    border-bottom: 0;
+  }
+
+  body.page-essentials .pe-stack-table td::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    display: block;
+    color: var(--pe-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+}
+
+/* 다크 모드 (body.page-essentials / html:has(body.page-essentials) 한정) */
+@media (prefers-color-scheme: dark) {
+  html:has(body.page-essentials) {
+    color-scheme: dark;
+  }
+
+  body.page-essentials {
+    color-scheme: dark;
+
+    --pe-bg: #0B1120;
+    --pe-surface: #111827;
+    --pe-surface-alt: #1E293B;
+    --pe-ink: #F1F5F9;
+    --pe-muted: #94A3B8;
+    --pe-border: #334155;
+    --pe-border-strong: #64748B;
+    --pe-focus: #FBBF24;
+    --pe-focus-on-dark: #FBBF24;
+    --pe-link: #93C5FD;
+    --pe-link-hover: #BFDBFE;
+    --pe-selection: #1E3A8A;
+
+    --pe-code-bg: #070B14;
+    --pe-code-head: #162032;
+    --pe-code-ink: #E2E8F0;
+    --pe-code-border: #334155;
+    --pe-code-pill-bg: #263449;
+    --pe-code-pill-ink: #E2E8F0;
+
+    --pe-inline-code-bg: #1E293B;
+    --pe-inline-code-border: #334155;
+    --pe-inline-code-ink: #E2E8F0;
+
+    --pe-nav-bg: rgb(11 17 32 / 94%);
+    --pe-th-bg: #1E293B;
+    --pe-th-ink: #F1F5F9;
+    --pe-row-th-bg: #162032;
+
+    /* 작업형 1 다크 */
+    --pe-t1: #60A5FA;
+    --pe-t1-soft: #172554;
+    --pe-t1-ink: #DBEAFE;
+    --pe-t1-border: #2563EB;
+    --pe-t1-dot-ink: #0B1120;
+    --pe-t1-head: #172554;
+    --pe-t1-head-ink: #DBEAFE;
+
+    /* 작업형 2 다크 */
+    --pe-t2: #34D399;
+    --pe-t2-soft: #052E2B;
+    --pe-t2-ink: #A7F3D0;
+    --pe-t2-border: #0D9488;
+    --pe-t2-dot-ink: #0B1120;
+    --pe-t2-head: #052E2B;
+    --pe-t2-head-ink: #A7F3D0;
+
+    /* 작업형 3 다크 */
+    --pe-t3: #F472B6;
+    --pe-t3-soft: #4C0519;
+    --pe-t3-ink: #FBCFE8;
+    --pe-t3-border: #DB2777;
+    --pe-t3-dot-ink: #0B1120;
+    --pe-t3-head: #4C0519;
+    --pe-t3-head-ink: #FBCFE8;
+
+    /* 판독·경고 다크 */
+    --pe-amber: #FBBF24;
+    --pe-amber-line: #FBBF24;
+    --pe-amber-soft: #2B1D08;
+    --pe-amber-ink: #FDE68A;
+    --pe-amber-border: #B45309;
+    --pe-amber-head: #3B240C;
+    --pe-amber-head-ink: #FEF3C7;
+
+    --pe-shadow: none;
+    --pe-shadow-lg: 0 16px 40px rgb(0 0 0 / 55%);
+  }
+
+  body.page-essentials .callout.pe-quick-card code {
+    background: rgb(255 255 255 / 8%);
+  }
+
+  body.page-essentials details.essentials-details > summary:hover {
+    background: #263449;
+  }
+
+  body.page-essentials .button {
+    border-color: #60A5FA;
+    color: #0B1120;
+    background: #60A5FA;
+  }
+
+  body.page-essentials .button:hover {
+    border-color: #93C5FD;
+    color: #0B1120;
+    background: #93C5FD;
+  }
+
+  body.page-essentials .button.secondary {
+    border-color: #60A5FA;
+    color: #DBEAFE;
+    background: #111827;
+  }
+
+  body.page-essentials .button.secondary:hover {
+    border-color: #93C5FD;
+    color: #0B1120;
+    background: #93C5FD;
+  }
+
+  body.page-essentials .concept > .card-save-button:hover,
+  body.page-essentials .concept > .card-save-button.is-saved {
+    color: #0B1120;
+    background: #60A5FA;
+  }
+
+  body.page-essentials .pe-track-t2 .concept > .card-save-button:hover,
+  body.page-essentials .pe-track-t2 .concept > .card-save-button.is-saved {
+    color: #0B1120;
+    background: #34D399;
+  }
+
+  body.page-essentials .pe-track-t3 .concept > .card-save-button:hover,
+  body.page-essentials .pe-track-t3 .concept > .card-save-button.is-saved {
+    color: #0B1120;
+    background: #F472B6;
+  }
+
+  body.page-essentials .card-tray button {
+    border-color: #60A5FA;
+    color: #F8FAFC;
+    background: #1E293B;
+  }
+
+  body.page-essentials .card-tray button:hover {
+    background: #263449;
+  }
+
+  body.page-essentials .card-dialog::backdrop {
+    background: rgb(2 6 23 / 74%);
+  }
+}
+
+/* 모션 감소 */
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.page-essentials) {
+    scroll-behavior: auto;
+  }
+
+  body.page-essentials *,
+  body.page-essentials *::before,
+  body.page-essentials *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 인쇄 스타일 */
+@media print {
+  html:has(body.page-essentials) {
+    color-scheme: light !important;
+  }
+
+  body.page-essentials {
+    color-scheme: light !important;
+    --pe-bg: #FFFFFF;
+    --pe-surface: #FFFFFF;
+    --pe-surface-alt: #F8FAFC;
+    --pe-ink: #000000;
+    --pe-muted: #334155;
+    --pe-border: #94A3B8;
+    --pe-border-strong: #475569;
+    --pe-link: #000000;
+    --pe-shadow: none;
+    color: #000000 !important;
+    background: #FFFFFF !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  body.page-essentials p,
+  body.page-essentials li {
+    font-size: inherit;
+  }
+
+  body.page-essentials .pe-main.stack > * {
+    margin-block: 1.5rem;
+  }
+
+  body.page-essentials table,
+  body.page-essentials td,
+  body.page-essentials footer {
+    color: #000000;
+    background: #FFFFFF;
+  }
+
+  body.page-essentials footer {
+    margin-top: 1.5rem;
+  }
+
+  body.page-essentials.has-study-tools {
+    padding-bottom: 0;
+  }
+
+  body.page-essentials .chapter-nav,
+  body.page-essentials .skip-link,
+  body.page-essentials .bottom-nav,
+  body.page-essentials .essentials-links,
+  body.page-essentials .card-tray,
+  body.page-essentials .card-save-button,
+  body.page-essentials .card-dialog {
+    display: none !important;
+  }
+
+  body.page-essentials .pe-container,
+  body.page-essentials .pe-main,
+  body.page-essentials .essentials-section:not(.pe-overview) {
+    width: 100%;
+    max-width: none;
+  }
+
+  body.page-essentials .chapter-hero {
+    padding: 0 0 0.8rem;
+    border-bottom: 2px solid #000000;
+    color: #000000;
+    background: #FFFFFF;
+  }
+
+  body.page-essentials .chapter-hero h1,
+  body.page-essentials .chapter-hero .lede,
+  body.page-essentials .chapter-hero .breadcrumb,
+  body.page-essentials .chapter-hero .breadcrumb a {
+    color: #000000;
+  }
+
+  body.page-essentials .concept,
+  body.page-essentials .callout.pe-quick-card,
+  body.page-essentials .warning.pe-rule-box,
+  body.page-essentials .pe-judge,
+  body.page-essentials .table-wrap,
+  body.page-essentials .steps,
+  body.page-essentials details.essentials-details {
+    border-color: #94A3B8;
+    color: #000000;
+    background: #FFFFFF;
+    box-shadow: none;
+  }
+
+  body.page-essentials thead th,
+  body.page-essentials .pe-track-t1 > .table-wrap thead th,
+  body.page-essentials .pe-track-t2 > .table-wrap thead th,
+  body.page-essentials .pe-track-t3 > .table-wrap thead th,
+  body.page-essentials .pe-judge-table thead th {
+    border-bottom: 2px solid #334155;
+    color: #000000;
+    background: #F1F5F9;
+  }
+
+  body.page-essentials tbody th,
+  body.page-essentials tr.pe-row-t1 th,
+  body.page-essentials tr.pe-row-t2 th,
+  body.page-essentials tr.pe-row-t3 th,
+  body.page-essentials .pe-judge-table tbody th,
+  body.page-essentials .pe-judge-table tbody td {
+    color: #000000;
+    background: #FFFFFF;
+  }
+
+  body.page-essentials a,
+  body.page-essentials .callout.pe-quick-card h3,
+  body.page-essentials .callout.pe-quick-card strong,
+  body.page-essentials .warning.pe-rule-box h3,
+  body.page-essentials .pe-judge .essentials-code-label {
+    color: #000000;
+    background: #FFFFFF;
+  }
+
+  /* 접힌 details 강제 전개 (CSS 가능 범위) */
+  body.page-essentials details.essentials-details > summary {
+    border-bottom: 1px solid #94A3B8;
+    color: #000000;
+    background: #F8FAFC;
+  }
+
+  body.page-essentials details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+    height: auto !important;
+  }
+
+  body.page-essentials details > *:not(summary) {
+    display: block !important;
+  }
+
+  /* 코드 블록 인쇄 (연한 배경 + 자동 줄바꿈) */
+  body.page-essentials .pe-code {
+    border: 1px solid #94A3B8;
+    background: #F8FAFC;
+    box-shadow: none;
+  }
+
+  body.page-essentials .pe-code .essentials-code-label {
+    border-bottom: 1px solid #94A3B8;
+    color: #0F172A;
+    background: #F1F5F9;
+  }
+
+
+  body.page-essentials .pe-code pre,
+  body.page-essentials .pe-code pre code {
+    color: #0F172A;
+    background: #F8FAFC;
+    font-size: 9pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  body.page-essentials code {
+    border: 1px solid #CBD5E1;
+    color: #000000;
+    background: #F8FAFC;
+  }
+
+  /* 페이지 분할 제어 */
+  body.page-essentials h2,
+  body.page-essentials h3,
+  body.page-essentials .pe-section-head,
+  body.page-essentials .essentials-code-label {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  body.page-essentials .pe-code,
+  body.page-essentials pre,
+  body.page-essentials tr,
+  body.page-essentials .callout,
+  body.page-essentials .warning,
+  body.page-essentials .pe-judge {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.page-essentials .essentials-section,
+  body.page-essentials .concept,
+  body.page-essentials details.essentials-details {
+    break-inside: auto;
+  }
+}

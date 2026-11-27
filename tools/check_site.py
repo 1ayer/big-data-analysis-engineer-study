@@ -164,8 +164,8 @@ def check():
     parsed = {path: parse_page(path) for path in pages}
     errors = []
 
-    if len(pages) != 21:
-        errors.append(f"HTML {len(pages)}개(학습 사이트는 정확히 21개 필요)")
+    if len(pages) != 22:
+        errors.append(f"HTML {len(pages)}개(학습 사이트는 정확히 22개 필요)")
 
     for path, page in parsed.items():
         label = path.relative_to(ROOT)

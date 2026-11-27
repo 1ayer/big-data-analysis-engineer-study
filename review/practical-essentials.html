@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2026년 제13회 빅데이터분석기사 실기 시험 직전용 핵심 자료집: 시험 형식, 작업형 1~3 최소 코드 틀, 검정·회귀 해석과 제출 체크리스트">
+  <title>빅데이터분석기사 실기 핵심 자료집</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="practical-essentials.css">
+</head>
+<body class="page-essentials">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="chapter-hero">
+    <div class="page pe-container">
+      <nav class="breadcrumb" aria-label="현재 위치"><a href="../index.html">학습 홈</a><span aria-hidden="true">/</span><span>실기 핵심 자료집</span></nav>
+      <h1>빅데이터분석기사 실기 핵심 자료집</h1>
+      <p class="lede">작업형 1의 데이터 처리, 작업형 2의 분류·회귀 제출 틀, 작업형 3의 통계 검정과 회귀 해석을 한 화면에서 익히고 시험 직전에 다시 확인한다.</p>
+      <p class="pe-meta">제13회 실기 2026년 11월 28일(토), 공식 정보 2026-11-26 재확인, Python 기준</p>
+    </div>
+  </header>
+
+  <nav class="chapter-nav" aria-label="실기 핵심 자료집 차례">
+    <div class="page pe-container nav-links">
+      <a class="pe-nav-overview" href="#overview">핵심 지도</a>
+      <a href="#exam-format">형식·시간</a>
+      <a class="pe-nav-t1" href="#type1">작업형 1</a>
+      <a class="pe-nav-t2" href="#type2">작업형 2</a>
+      <a class="pe-nav-t3" href="#type3">작업형 3</a>
+      <a href="#checklist">실수·점검</a>
+      <a href="#sources">공식 자료</a>
+    </div>
+  </nav>
+
+  <main id="main" class="page pe-main stack">
+    <section id="overview" class="essentials-section pe-overview" aria-labelledby="overview-title">
+      <header class="pe-section-head">
+        <h2 id="overview-title">10분 핵심 지도</h2>
+      </header>
+      <p>2시간 정독할 때는 시험 형식과 시간 배분을 먼저 익힌 뒤 작업형 1·2·3의 최소 코드 틀과 결과 해석, 실수 목록까지 순서대로 읽는다. 시험장 이동 중이나 입실 직전 10분에는 이 절의 핵심 6줄과 요약 표, 각 절 첫머리의 참조표, 마지막 체크리스트만 훑는다. ‘보강’이라고 표시한 접힌 절(합계 약 35분)은 본문을 다 읽은 뒤 시간이 남을 때 펼친다. 작업형 3의 보강 4·5가 점수에 가장 가깝다.</p>
+      <div class="pe-overview-grid">
+        <aside class="callout pe-quick-card" aria-label="시험 10분 전 핵심 6줄">
+          <h3>시험 10분 전 핵심 6줄</h3>
+          <ul class="essentials-quick-list">
+            <li><strong>출력 확인:</strong> 모든 결과는 <code>print()</code>로 확인한다. 시험 화면은 마지막 줄을 자동으로 보여 주지 않는다.</li>
+            <li><strong>결측·이상치:</strong> 결측은 <code>isna().sum()</code>으로 센다. 사분위범위(interquartile range, IQR) 이상치는 Q1 − 1.5×IQR 미만이거나 Q3 + 1.5×IQR 초과인 값이다(Q1·Q3는 1·3사분위수).</li>
+            <li><strong>누수 방지:</strong> 평가 자료(test) 행은 지우지 않는다. 전처리기는 학습 자료(train)로만 <code>fit</code>하고 평가 자료에는 <code>transform</code>만 적용한다.</li>
+            <li><strong>분류 예측:</strong> 확률을 요구하면 <code>predict_proba(test)[:, 1]</code>, 범주를 요구하면 <code>predict(test)</code>를 쓴다.</li>
+            <li><strong>CSV 제출:</strong> 예측 열 1개만 저장하고, 다시 읽어 행 수와 결측을 확인한다.<code class="pe-quick-code">pd.DataFrame({"pred": pred}).to_csv("result.csv", index=False)</code></li>
+            <li><strong>검정 판독:</strong> 유의수준 0.05에서 p값이 0.05보다 작으면 귀무가설을 기각하고, 0.05 이상이면 기각하지 못한다.</li>
+          </ul>
+        </aside>
+        <div class="table-wrap pe-stack-table pe-overview-table" tabindex="0" aria-label="작업형 1~3 입력, 핵심 도구와 출력 형식 요약">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">유형</th>
+                <th scope="col">입력 자료</th>
+                <th scope="col">핵심 도구</th>
+                <th scope="col">출력·제출 형식</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="pe-row-t1">
+                <th scope="row"><a href="#type1">작업형 1</a></th>
+                <td data-label="입력 자료">단일 표 자료(<code>DataFrame</code>)</td>
+                <td data-label="핵심 도구">Python 데이터 처리 도구 <code>pandas</code></td>
+                <td data-label="출력·제출 형식"><code>print()</code>로 값을 확인한 뒤 별도 답안 화면에 숫자 입력</td>
+              </tr>
+              <tr class="pe-row-t2">
+                <th scope="row"><a href="#type2">작업형 2</a></th>
+                <td data-label="입력 자료">학습(<code>train</code>)·평가(<code>test</code>) 자료</td>
+                <td data-label="핵심 도구">기계학습 도구 <code>scikit-learn</code></td>
+                <td data-label="출력·제출 형식">예측 열 1개만 담은 쉼표로 값을 구분한 CSV(comma-separated values) 생성 코드 제출</td>
+              </tr>
+              <tr class="pe-row-t3">
+                <th scope="row"><a href="#type3">작업형 3</a></th>
+                <td data-label="입력 자료">집단·변수 표 자료</td>
+                <td data-label="핵심 도구">통계 검정 도구 <code>scipy.stats</code>, 통계 모형 도구 <code>statsmodels</code></td>
+                <td data-label="출력·제출 형식">통계량·유의확률(p-value, p값)·회귀계수 확인 뒤 별도 답안 화면에 입력</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="exam-format" class="essentials-section" aria-labelledby="exam-format-title">
+      <header class="pe-section-head">
+        <h2 id="exam-format-title">시험 형식과 180분 시간 배분</h2>
+      </header>
+      <p>한국데이터산업진흥원 데이터자격시험(DATAQ) 공식 안내(확인일 2026-11-24) 기준, 제13회 실기는 2026년 11월 28일(토)에 클라우드에서 실행되는 컴퓨터 기반 시험(computer-based testing, CBT)으로 치른다. 현행 출제기준 적용기간은 2024년 1월 1일~2026년 12월 31일이다. 작업형별 문항 수와 배점은 DATAQ 종목 안내·수험자 유의사항·체험환경 가이드에 나오지 않는다(2026-11-26 재확인).</p>
+      <p><strong>공식 미확인, 응시자 후기·강의 자료 기준:</strong> 그동안 작업형 1은 3문항×10점, 작업형 2는 1문항 40점, 작업형 3은 2문항×15점(문항마다 소문항 여러 개)으로 치러졌다고 알려져 있다. 회차마다 바뀔 수 있으므로 시험 화면의 문항별 배점을 먼저 확인한다. 이 구성이 맞다면 작업형 2 하나가 40점이므로, 작업형 2의 기본 제출을 일찍 확보하는 아래 시간 배분이 합격선 60점에 가장 안전하다.</p>
+      <div class="table-wrap pe-two-col-table" tabindex="0" aria-label="2026년 제13회 실기 공식 구성과 환경 제한">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">공식 기준(확인일 2026-11-24)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">시험일·발표</th>
+              <td>2026년 11월 28일(토) 시험 / 12월 18일 결과(합격 예정자) 발표</td>
+            </tr>
+            <tr>
+              <th scope="row">입실·시험시간</th>
+              <td>09:30 입실 완료(10:00 시작 후 입실 불가), 시험 10:00~13:00(180분), 화장실 10:30부터, 퇴실 11:30부터</td>
+            </tr>
+            <tr>
+              <th scope="row">구성·합격 기준</th>
+              <td>통합형(필답형, 작업형), 100점 만점, 총점 60점 이상 합격</td>
+            </tr>
+            <tr>
+              <th scope="row">반입·부정행위</th>
+              <td>계산기 불가, 실기시험은 필기구도 책상에 둘 수 없다. 아날로그 손목시계만 허용하며 휴대전화·스마트워치 등 전자통신기기는 착용·소지만으로 무효 처리될 수 있다. 허가되지 않은 웹사이트 접속·검색, USB(Universal Serial Bus) 등 허가되지 않은 장치 연결은 부정행위다.</td>
+            </tr>
+            <tr>
+              <th scope="row">실행 환경 제한</th>
+              <td>Chrome 브라우저, 문제별 Python·R 선택 가능(회차별 패키지 상이). 라인별 실행·그래프·단축키·자동완성 미제공, 코드 실행 1분 제한(초과 시 강제 취소), 패키지 추가 설치 불가(<code>help</code>·<code>dir</code> 참조 가능).</td>
+            </tr>
+            <tr>
+              <th scope="row">제출·저장 방식</th>
+              <td>제1·3유형은 별도 답안 화면에 소문항 순서·지시 형식대로 입력(형식 불일치 시 오류). 제2유형은 CSV 생성 코드 제출(마지막 제출본 채점). 저장 버튼으로 주기적 저장을 권장하며, 메모장은 풀이 화면에서만 1초 내 자동 저장된다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="essentials-details">
+        <summary>시험장 설치 패키지·버전 확인 코드(공식 가이드 원문)</summary>
+        <p>제13회 실기 제공 패키지 버전은 공식 공개되지 않았다(2026-11-26 재확인). 체험환경 가이드는 제공 패키지가 회차별로 다를 수 있다고만 적는다. 수험서 저자의 공개 자료에는 제9회부터 판다스·사이킷런이 구글 코랩(Colab)과 같은 버전으로 바뀌었다는 안내가 있으나 공식 미확인이다. 버전을 짧게 보려면 <code>import pandas, sklearn; print(pandas.__version__, sklearn.__version__)</code>를 실행하고, 전체 목록은 아래 공식 체험환경 가이드(2025-06-05 판) 코드로 본다.</p>
+        <div class="pe-code pe-code-bare">
+        <pre><code>import pkg_resources
+import pandas
+pandas.set_option('display.max_rows', None)
+OutputDataSet = pandas.DataFrame(sorted(
+    [(i.key, i.version) for i in pkg_resources.working_set]))
+print(OutputDataSet)</code></pre>
+        </div>
+      </details>
+      <p class="source-note">아래 모든 예제 코드는 pandas 1.5.3·scikit-learn 1.2.2·scipy 1.10.1·statsmodels 0.13.5에서 실행해 확인했고, 최신 버전에서 없어진 인자(<code>squared=False</code> 등)는 쓰지 않았다. 시험 환경의 실제 버전은 위 확인 코드로 본다. 코드가 오류 없이 실행되면 Warning 메시지는 무시해도 된다.</p>
+      <h3>180분 권장 시간 배분</h3>
+      <ol class="steps">
+        <li><strong>0~35분</strong><span><strong>작업형 1:</strong> 문제 조건을 먼저 읽고 <code>pandas</code>로 결측·집계·필터를 처리한 뒤 별도 답안 화면에 지시된 형식으로 입력한다.</span></li>
+        <li><strong>35~95분</strong><span><strong>작업형 2 기본 제출:</strong> 누수 없는 전처리 파이프라인과 기본 모형으로 CSV 생성 코드를 완성해 1회 제출하고 행 수·열 이름·결측을 확인한다.</span></li>
+        <li><strong>95~135분</strong><span><strong>작업형 3:</strong> 가설검정과 회귀 모형을 실행해 통계량·p값·계수를 확인하고 답안 화면에 소수점 자릿수대로 입력한다.</span></li>
+        <li><strong>135~180분</strong><span><strong>작업형 2 보완·최종 점검:</strong> 남은 시간으로 파생변수나 모형 후보를 비교해 검증 점수가 개선되면 재제출하고, 모든 유형의 입력 형식과 파일 조건을 점검한다.</span></li>
+      </ol>
+      <p class="source-note">위 시간 배분은 풀이 순서를 잡기 위한 권장안이며 공식 규정이 아니다.</p>
+    </section>
+
+    <section id="type1" class="essentials-section pe-track pe-track-t1" aria-labelledby="type1-title">
+      <header class="pe-section-head">
+        <h2 id="type1-title"><span class="pe-track-mark" aria-hidden="true">■</span>작업형 1: pandas 표 처리 11가지</h2>
+      </header>
+      <p>1~7은 본문에서 코드와 함께 읽고, 8~11은 7번 뒤의 접힌 보강 절에서 한 번에 본다.</p>
+      <div class="table-wrap pe-stack-table" tabindex="0" aria-label="작업형 1 상황별 pandas 함수 빠른 참조표">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">상황</th>
+              <th scope="col">핵심 함수·문법</th>
+              <th scope="col">확인할 점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. 결측치</th>
+              <td data-label="핵심 함수·문법"><code>isna().sum()</code>, <code>fillna()</code>, <code>dropna()</code></td>
+              <td data-label="확인할 점"><code>inplace=True</code> 대신 대입 사용</td>
+            </tr>
+            <tr>
+              <th scope="row">2. 그룹 집계</th>
+              <td data-label="핵심 함수·문법"><code>groupby("열")["값"].agg(...)</code>, <code>reset_index()</code></td>
+              <td data-label="확인할 점">대상 열을 명시해 경고 방지</td>
+            </tr>
+            <tr>
+              <th scope="row">3. 정렬·상위 N</th>
+              <td data-label="핵심 함수·문법"><code>sort_values()</code>, <code>head()</code>, <code>nlargest()</code></td>
+              <td data-label="확인할 점">동점 정렬 기준과 오름·내림차순</td>
+            </tr>
+            <tr>
+              <th scope="row">4. IQR 이상치</th>
+              <td data-label="핵심 함수·문법"><code>quantile(0.25)</code>, <code>quantile(0.75)</code></td>
+              <td data-label="확인할 점">경계 포함 여부(<code>&lt;</code>·<code>&gt;</code> vs <code>&lt;=</code>·<code>&gt;=</code>)</td>
+            </tr>
+            <tr>
+              <th scope="row">5. 날짜 처리</th>
+              <td data-label="핵심 함수·문법"><code>pd.to_datetime()</code>, <code>.dt.year/month/dayofweek</code></td>
+              <td data-label="확인할 점">월요일=0, 일요일=6 규칙</td>
+            </tr>
+            <tr>
+              <th scope="row">6. 스케일링</th>
+              <td data-label="핵심 함수·문법"><code>StandardScaler()</code>, <code>MinMaxScaler()</code></td>
+              <td data-label="확인할 점">2차원 <code>df[["x"]]</code> 입력과 표준편차 기준</td>
+            </tr>
+            <tr>
+              <th scope="row">7. 조건 필터</th>
+              <td data-label="핵심 함수·문법"><code>&amp;</code>, <code>|</code>, <code>~</code>, <code>.isin()</code>, <code>.loc[조건, 열]</code></td>
+              <td data-label="확인할 점">비교식마다 소괄호 필수</td>
+            </tr>
+            <tr>
+              <th scope="row">8. 문자열</th>
+              <td data-label="핵심 함수·문법"><code>.str.contains(..., na=False)</code>, <code>.str.split()</code>, <code>.str[:3]</code>, <code>.str.replace()</code></td>
+              <td data-label="확인할 점">결측이 있으면 <code>na=False</code></td>
+            </tr>
+            <tr>
+              <th scope="row">9. 파생변수·구간화</th>
+              <td data-label="핵심 함수·문법"><code>np.where</code>, <code>map</code>, <code>apply(lambda ...)</code>, <code>pd.cut</code>, <code>pd.qcut</code></td>
+              <td data-label="확인할 점"><code>pd.cut</code>은 오른쪽 경계 포함이 기본</td>
+            </tr>
+            <tr>
+              <th scope="row">10. 결합·피벗</th>
+              <td data-label="핵심 함수·문법"><code>pd.merge(..., on=, how=)</code>, <code>pd.pivot_table</code></td>
+              <td data-label="확인할 점">결합 뒤 행 수와 <code>aggfunc</code></td>
+            </tr>
+            <tr>
+              <th scope="row">11. 빈도·상관·시차</th>
+              <td data-label="핵심 함수·문법"><code>value_counts()</code>, <code>corr()</code>, <code>shift()</code>, <code>cumsum()</code></td>
+              <td data-label="확인할 점"><code>shift</code> 첫 행은 <code>NaN</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="concept">
+        <h3>1. 결측치 확인과 대체·삭제</h3>
+        <p>비어 있는 값(결측값, Not a Number, <code>NaN</code>) 개수를 세고 중앙값·최빈값으로 채우거나 결측 행을 제거할 때 쓴다. <code>isna().sum()</code>은 열별 결측 개수를 <code>Series</code>로 반환한다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">결측치</p>
+        <pre><code>import pandas as pd
+# df = pd.read_csv("data/train.csv")
+df = pd.DataFrame({"a": [10.0, None, 30.0], "b": ["X", None, "X"]})
+print(df.isna().sum())
+dropped = df.dropna(subset=["a"])  # 삭제 지시일 때: a 결측 행 제거
+df["a"] = df["a"].fillna(df["a"].median())  # 대체 지시일 때
+df["b"] = df["b"].fillna(df["b"].mode()[0])
+print(len(dropped))
+print(df)</code></pre>
+        </div>
+        <p>삭제와 대체는 지문이 지시한 한 가지만 쓴다. 대체한 뒤에 <code>dropna</code>를 하면 지울 행이 남아 있지 않다.</p>
+        <p><strong>자주 틀리는 조건:</strong> <code>mode()</code>는 <code>Series</code>를 반환하므로 <code>mode()[0]</code>으로 첫 번째 최빈값을 꺼낸다. 연쇄 대입 오류를 피하려면 <code>inplace=True</code> 대신 열에 직접 대입한다.</p>
+      </article>
+
+      <article class="concept">
+        <h3>2. 그룹별 단일·다중 집계</h3>
+        <p>부서·지역·연도 같은 범주마다 평균·합계·최댓값을 구한다. <code>groupby</code> 결과는 그룹 열이 인덱스로 들어가므로 표 형태를 유지하려면 <code>reset_index()</code>를 붙인다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">groupby</p>
+        <pre><code>import pandas as pd
+df = pd.DataFrame({"g": ["A", "A", "B", "B"], "v": [10, 30, 20, 40]})
+one = df.groupby("g")["v"].mean()
+multi = df.groupby("g")["v"].agg(["mean", "max"]).reset_index()
+print(one)
+print(multi)</code></pre>
+        </div>
+        <p><strong>자주 틀리는 조건:</strong> <code>df.groupby("g").mean()</code>처럼 집계 대상 열을 생략하면 문자열 열 때문에 경고가 생기거나 의도치 않은 열이 섞이므로 <code>["v"]</code>를 명시한다.</p>
+      </article>
+
+      <article class="concept">
+        <h3>3. 정렬과 상위 N건 추출</h3>
+        <p>지문이 점수나 매출 기준 상위 N개 행, 또는 여러 기준의 순위를 요구하면 정렬을 쓴다. <code>sort_values</code>는 정렬된 <code>DataFrame</code>을, <code>nlargest</code>는 지정 열 기준 상위 N행을 반환한다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">정렬과 상위 N</p>
+        <pre><code>import pandas as pd
+df = pd.DataFrame({"id": [1, 2, 3, 4], "s": [70, 95, 80, 95]})
+res = df.sort_values(["s", "id"], ascending=[False, True]).head(2)
+top_n = df.nlargest(2, "s")
+print(res)
+print(top_n)</code></pre>
+        </div>
+        <p><strong>자주 틀리는 조건:</strong> 동점 처리 기준이 주어지면 <code>ascending=[False, True]</code>처럼 열별 정렬 방향을 리스트로 맞춘다. 상위 N개 행을 뽑은 뒤 인덱스가 필요하면 <code>reset_index(drop=True)</code>로 다시 매긴다.</p>
+      </article>
+
+      <article class="concept">
+        <h3>4. 사분위범위(IQR) 이상치 판별</h3>
+        <p>분포 양 끝의 극단값을 찾아 개수를 세거나 합계를 구할 때 쓴다. 1사분위수(<code>Q1</code>, 하위 25%)와 3사분위수(<code>Q3</code>, 하위 75%)의 차이를 <code>IQR = Q3 - Q1</code>로 두고 <code>Q1 - 1.5*IQR</code> 미만 또는 <code>Q3 + 1.5*IQR</code> 초과 값을 이상치로 본다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">IQR 이상치</p>
+        <pre><code>import pandas as pd
+s = pd.Series([10, 12, 13, 15, 18, 20, 95])
+q1, q3 = s.quantile(0.25), s.quantile(0.75)
+iqr = q3 - q1
+low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+outliers = s[(s &lt; low) | (s &gt; high)]
+print(len(outliers), outliers.tolist())</code></pre>
+        </div>
+        <p><strong>자주 틀리는 조건:</strong> 지문이 "초과·미만"인지 "이상·이하"인지에 따라 부등호(<code>&lt;</code>·<code>&gt;</code>와 <code>&lt;=</code>·<code>&gt;=</code>)가 달라진다. 이상치를 제외한 자료를 구할 때는 <code>(s &gt;= low) &amp; (s &lt;= high)</code>로 조건을 반전한다.</p>
+      </article>
+
+      <article class="concept">
+        <h3>5. 날짜 변환과 기간 필터링</h3>
+        <p>문자열 날짜에서 연·월·요일을 뽑거나 특정 기간 행만 고르려면 먼저 날짜 자료형으로 바꿔야 한다. <code>pd.to_datetime()</code>으로 바꾼 뒤 <code>.dt</code> 접근자로 연·월·요일을 꺼낸다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">날짜 처리</p>
+        <pre><code>import pandas as pd
+df = pd.DataFrame({"d": ["2026-01-05", "2026-05-10", "2026-05-24"]})
+df["d"] = pd.to_datetime(df["d"])
+df["ym"] = df["d"].dt.year * 100 + df["d"].dt.month
+df["dow"] = df["d"].dt.dayofweek
+may = df[(df["d"] &gt;= "2026-05-01") &amp; (df["d"] &lt; "2026-06-01")]
+print(may[["d", "ym", "dow"]])</code></pre>
+        </div>
+        <p><strong>자주 틀리는 조건:</strong> <code>.dt.dayofweek</code>는 월요일이 0, 일요일이 6이므로 주말 조건은 <code>df["dow"] &gt;= 5</code> 또는 <code>.isin([5, 6])</code>으로 작성한다. 기간 끝은 <code>&lt; "다음 달 1일"</code>로 쓴다. <code>&lt;= "2026-05-31"</code>은 5월 31일 0시까지만 포함하므로 시각이 붙은 31일 자료를 놓친다.</p>
+      </article>
+
+      <article class="concept">
+        <h3>6. 스케일링: 표준화와 최소-최대 변환</h3>
+        <p>단위가 다른 수치 열을 평균 0·표준편차 1(표준화) 또는 0~1 범위(최소-최대 변환)로 맞출 때 쓴다. 변환기는 2차원 배열을 받아 변환된 값을 반환한다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">스케일링</p>
+        <pre><code>import pandas as pd
+from sklearn.preprocessing import StandardScaler, MinMaxScaler
+df = pd.DataFrame({"x": [10.0, 20.0, 30.0, 40.0]})
+df["z"] = StandardScaler().fit_transform(df[["x"]])
+df["mm"] = MinMaxScaler().fit_transform(df[["x"]])
+print(df)</code></pre>
+        </div>
+        <p><strong>자주 틀리는 조건:</strong> 1차원 <code>df["x"]</code>를 넘기면 차원 오류가 나므로 대괄호 두 개인 <code>df[["x"]]</code>를 넘긴다. 또한 <code>StandardScaler</code>는 모표준편차(<code>ddof=0</code>)를 쓰고 <code>pandas</code>의 <code>.std()</code>는 표본표준편차(<code>ddof=1</code>)가 기본이므로 문제 지시에 맞춰 선택한다.</p>
+      </article>
+
+      <article class="concept">
+        <h3>7. 복합 조건 필터와 열 선택</h3>
+        <p>여러 조건을 함께 만족하는 행이나 특정 목록에 든 행에서 원하는 열만 꺼낸다. <code>.loc[조건, 열]</code>은 조건에 맞는 행과 지정한 열을 함께 선택한다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">조건 필터</p>
+        <pre><code>import pandas as pd
+df = pd.DataFrame({"city": ["A", "B", "C"], "age": [22, 35, 29]})
+cond = (df["age"] &gt;= 25) &amp; (~df["city"].isin(["C"]))
+cond_or = (df["city"] == "A") | (df["age"] &gt; 30)
+print(df.loc[cond, "age"])
+print(df.loc[cond_or, ["city", "age"]])</code></pre>
+        </div>
+        <p><strong>자주 틀리는 조건:</strong> <code>pandas</code> 조건 결합에는 <code>and</code>·<code>or</code>·<code>not</code> 대신 <code>&amp;</code>·<code>|</code>·<code>~</code>를 쓴다. 연산자 우선순위 오류를 막으려면 각 비교식을 반드시 소괄호로 감싼다.</p>
+      </article>
+
+      <details class="essentials-details">
+        <summary>보강 8~11(10분): 문자열, 파생변수와 구간화, 결합과 피벗, 빈도·상관·시차</summary>
+        <div class="pe-code">
+        <p class="essentials-code-label">문자열·파생변수·구간화</p>
+        <pre><code>import numpy as np
+import pandas as pd
+df = pd.DataFrame({"name": ["Kim A", "Lee B", None, "Kim C"],
+                   "score": [55, 82, 91, 60]})
+has_kim = df["name"].str.contains("Kim", na=False)
+df["family"] = df["name"].str.split(" ").str[0]
+df["code"] = df["name"].str[:3].str.upper()
+df["pass"] = np.where(df["score"] &gt;= 60, "Y", "N")
+df["bonus"] = df["score"].apply(lambda v: v + 5 if v &lt; 60 else v)
+df["band"] = pd.cut(df["score"], bins=[0, 60, 80, 100],
+                    labels=["L", "M", "H"])
+print(has_kim.sum())
+print(df)</code></pre>
+        </div>
+        <p>실행하면 <code>has_kim.sum()</code>은 2이고, 점수 60의 <code>band</code>는 <code>L</code>이다. <code>pd.cut</code>은 기본값 <code>right=True</code>라 구간이 (0, 60], (60, 80], (80, 100]이 되어 60이 아래 구간에 들어간다. "60 이상"을 새 구간 시작으로 묶으라는 지시면 <code>right=False</code>를 준다. 결측 이름은 <code>na=False</code> 덕분에 <code>False</code>로 세어지고, <code>.str</code> 결과에는 그대로 결측이 남는다. 개수가 같은 구간으로 나누라는 지시는 <code>pd.qcut(df["score"], q=4)</code>를 쓴다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">결합·피벗·빈도·상관·시차</p>
+        <pre><code>import pandas as pd
+df = pd.DataFrame({"dept": ["HR", "IT", "IT", "HR"],
+                   "month": [1, 1, 2, 2], "sales": [10, 20, 40, 30]})
+info = pd.DataFrame({"dept": ["HR", "IT"], "floor": [3, 5]})
+m = pd.merge(df, info, on="dept", how="left")
+pv = pd.pivot_table(df, index="dept", columns="month",
+                    values="sales", aggfunc="sum")
+print(m["floor"].tolist())
+print(pv)
+print(df["dept"].value_counts().to_dict())
+print(round(df["sales"].corr(df["month"]), 4))
+df["prev"] = df["sales"].shift(1)
+df["cum"] = df["sales"].cumsum()
+print(df[["sales", "prev", "cum"]])</code></pre>
+        </div>
+        <p>실행하면 <code>floor</code>는 <code>[3, 5, 5, 3]</code>, 피벗표는 HR 행이 10·30, IT 행이 20·40, 상관계수는 0.8944, <code>prev</code> 첫 행은 <code>NaN</code>, <code>cum</code> 마지막 값은 100이다. <code>how="left"</code>는 왼쪽 표의 행을 모두 남기고, 오른쪽 표에 같은 키가 여러 번 있으면 행이 늘어나므로 결합 뒤 <code>len()</code>을 확인한다. <code>pivot_table</code>의 <code>aggfunc</code> 기본값은 평균이다.</p>
+      </details>
+    </section>
+
+    <section id="type2" class="essentials-section pe-track pe-track-t2" aria-labelledby="type2-title">
+      <header class="pe-section-head">
+        <h2 id="type2-title"><span class="pe-track-mark" aria-hidden="true">◆</span>작업형 2: 분류와 회귀 제출 틀</h2>
+      </header>
+      <p>작업형 2는 목표변수가 범주인지 연속 수치인지에 따라 분류와 회귀로 나뉜다. 아래 비교표에서 평가지표와 예측 메서드를 먼저 확인한 뒤 5단계 절차대로 코드를 작성한다.</p>
+      <div class="table-wrap pe-stack-table" tabindex="0" aria-label="작업형 2 분류와 회귀 비교표">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">분류(Classification)</th>
+              <th scope="col">회귀(Regression)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">목표변수</th>
+              <td data-label="분류(Classification)">이진(0/1) 또는 다중 범주</td>
+              <td data-label="회귀(Regression)">연속 수치(가격, 매출, 시간 등)</td>
+            </tr>
+            <tr>
+              <th scope="row">기준선 모형</th>
+              <td data-label="분류(Classification)"><code>RandomForestClassifier</code></td>
+              <td data-label="회귀(Regression)"><code>RandomForestRegressor</code></td>
+            </tr>
+            <tr>
+              <th scope="row">주요 평가지표</th>
+              <td data-label="분류(Classification)">수신자 조작 특성(receiver operating characteristic, ROC) 곡선 아래 면적(area under the curve, AUC), 즉 ROC-AUC · 정밀도와 재현율의 조화평균인 F1 점수 · 정확도</td>
+              <td data-label="회귀(Regression)">평균제곱근오차(root mean squared error, RMSE) · 평균절대오차(mean absolute error, MAE) · 결정계수(R<sup>2</sup>)</td>
+            </tr>
+            <tr>
+              <th scope="row">예측 메서드</th>
+              <td data-label="분류(Classification)">확률 요구: <code>predict_proba(X)[:, 1]</code> / 범주 요구: <code>predict(X)</code></td>
+              <td data-label="회귀(Regression)"><code>predict(X)</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5단계 풀이 흐름</h3>
+      <ol class="steps">
+        <li><strong>1. 열 분리</strong><span><code>train</code>에서 목표 열을 분리하고, <code>test = test[X.columns]</code>로 학습·평가 입력 열 순서를 맞춘다.</span></li>
+        <li><strong>2. 전처리</strong><span>수치형은 중앙값 대체·표준화, 범주형은 최빈값 대체·원핫인코딩(<code>handle_unknown="ignore"</code>)으로 묶어 <code>ColumnTransformer</code>와 <code>Pipeline</code>에 넣는다.</span></li>
+        <li><strong>3. 분할·학습</strong><span><code>train_test_split</code>으로 학습·검증 자료를 나누고(분류는 <code>stratify=y</code>), 기준선 랜덤 포레스트(<code>n_estimators=100~200</code>, <code>random_state=42</code>)를 <code>X_tr</code>에만 <code>fit</code>한다.</span></li>
+        <li><strong>4. 검증 평가</strong><span>검증 자료(<code>X_va</code>)에서 문제의 평가지표를 <code>print()</code>로 확인한다. 1분 실행 제한 때문에 무거운 격자 탐색(<code>GridSearchCV</code>)은 피한다.</span></li>
+        <li><strong>5. 제출·확인</strong><span>전체 학습 자료(<code>X, y</code>)에 다시 <code>fit</code>한 뒤 <code>test</code> 예측값 열 1개만 <code>index=False</code>로 CSV 저장하고, 다시 읽어 행 수·열 이름·결측을 확인한다.</span></li>
+      </ol>
+
+      <article class="concept">
+        <h3>분류 제출 최소 틀</h3>
+        <p>전처리와 분류 모형을 하나의 <code>Pipeline</code>에 묶으면 검증 자료와 평가 자료에도 <code>train</code>에서 구한 기준만 적용하므로 데이터 누수를 막는다. 문제가 범주(레이블)를 요구하면 마지막 <code>out</code> 줄을 <code>pipe.predict(test)</code>로 바꾼다. 행 번호처럼 뜻 없는 행 식별자(identifier, ID) 열은 목표 열과 함께 입력에서 뺀다. 문자열 ID를 남기면 원핫인코딩으로 수천 개 열이 생겨 1분 제한을 넘길 수 있다. 예제의 <code>test_size=0.5</code>는 8행짜리 예시 자료 때문이며 실제 자료에서는 0.2를 쓴다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">코드 1: 분류 전체 제출 틀(확률 기준)</p>
+        <pre><code>import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+# train = pd.read_csv("data/train.csv")
+train = pd.DataFrame({"x": [25, 42, None, 51, 28, 39, 46, 31],
+    "g": ["A", "B", "A", None, "B", "A", "B", "A"],
+    "y": [0, 1, 0, 1, 0, 1, 1, 0]})
+test = pd.DataFrame({"x": [30, None, 48], "g": ["A", "C", "B"]})
+# ID 열이 있으면 함께 뺀다: train.drop(columns=["id", "y"])
+X, y = train.drop(columns=["y"]), train["y"]
+test = test[X.columns]
+num = X.select_dtypes(include="number").columns
+cat = X.select_dtypes(exclude="number").columns
+num_p = Pipeline([("i", SimpleImputer(strategy="median")),
+                  ("s", StandardScaler())])
+cat_p = Pipeline([("i", SimpleImputer(strategy="most_frequent")),
+                  ("o", OneHotEncoder(handle_unknown="ignore"))])
+pre = ColumnTransformer([("n", num_p, num), ("c", cat_p, cat)])
+clf = RandomForestClassifier(n_estimators=100, random_state=42)
+pipe = Pipeline([("pre", pre), ("clf", clf)])
+X_tr, X_va, y_tr, y_va = train_test_split(  # 실전은 test_size=0.2
+    X, y, test_size=0.5, stratify=y, random_state=42)
+pipe.fit(X_tr, y_tr)
+prob, lbl = pipe.predict_proba(X_va)[:, 1], pipe.predict(X_va)
+print(roc_auc_score(y_va, prob), f1_score(y_va, lbl),
+      accuracy_score(y_va, lbl))
+pipe.fit(X, y)
+out = pipe.predict_proba(test)[:, 1]
+pd.DataFrame({"pred": out}).to_csv("result.csv", index=False)</code></pre>
+        </div>
+      </article>
+
+      <article class="concept">
+        <h3>회귀 제출 최소 틀</h3>
+        <p>회귀에서는 <code>stratify</code> 없이 분할하고, 오차 크기를 나타내는 RMSE·MAE와 설명력을 나타내는 R<sup>2</sup>를 확인한다. RMSE는 <code>np.sqrt(mean_squared_error(y_va, pred))</code>로 계산한다. <code>root_mean_squared_error</code>는 <code>scikit-learn</code> 1.4부터 있고, <code>squared=False</code> 인자는 1.6에서 없어졌으므로 제곱근을 직접 씌우는 방식이 어느 버전에서나 동작한다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">코드 2: 회귀 전체 제출 틀</p>
+        <pre><code>import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.impute import SimpleImputer
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.metrics import r2_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+# train = pd.read_csv("data/train.csv")
+train = pd.DataFrame({
+    "area": [50, 75, None, 90, 60, 82, 110, 55,
+             68, 95, 72, 120, 58, 88, 102, 64],
+    "g": ["A", "B", "A", None, "B", "A", "B", "A",
+          "B", "A", "B", "A", "A", "B", "A", "B"],
+    "y": [200, 310, 220, 390, 250, 340, 460, 230,
+          290, 380, 300, 470, 240, 370, 410, 270]})
+test = pd.DataFrame({"area": [65, None, 100], "g": ["A", "C", "B"]})
+X, y = train.drop(columns=["y"]), train["y"]
+test = test[X.columns]
+num = X.select_dtypes(include="number").columns
+cat = X.select_dtypes(exclude="number").columns
+num_p = Pipeline([("i", SimpleImputer(strategy="median")),
+                  ("s", StandardScaler())])
+cat_p = Pipeline([("i", SimpleImputer(strategy="most_frequent")),
+                  ("o", OneHotEncoder(handle_unknown="ignore"))])
+pre = ColumnTransformer([("n", num_p, num), ("c", cat_p, cat)])
+reg = RandomForestRegressor(n_estimators=100, random_state=42)
+pipe = Pipeline([("pre", pre), ("reg", reg)])
+X_tr, X_va, y_tr, y_va = train_test_split(
+    X, y, test_size=0.25, random_state=42)
+pipe.fit(X_tr, y_tr)
+pred = pipe.predict(X_va)
+rmse = np.sqrt(mean_squared_error(y_va, pred))
+print(rmse, mean_absolute_error(y_va, pred), r2_score(y_va, pred))
+pipe.fit(X, y)
+out = pipe.predict(test)
+pd.DataFrame({"pred": out}).to_csv("result.csv", index=False)</code></pre>
+        </div>
+      </article>
+
+      <details class="essentials-details">
+        <summary>보강(5분): 다중분류와 <code>get_dummies</code>를 쓸 때</summary>
+        <p>목표 범주가 3개 이상이면 <code>predict_proba</code>가 범주 수만큼 열을 돌려주므로 <code>[:, 1]</code>로 자르면 틀린다. 열 순서는 <code>clf.classes_</code>와 같다. <code>f1_score</code>는 <code>average="macro"</code> 같은 평균 방식을 주지 않으면 <code>ValueError</code>가 난다. 다중분류 ROC-AUC는 <code>roc_auc_score(y_va, prob, multi_class="ovr")</code>로 구한다. 파이프라인 대신 <code>pd.get_dummies</code>로 인코딩하면 <code>test</code>에만 있거나 빠진 범주 때문에 열이 달라지므로 <code>reindex(columns=X.columns, fill_value=0)</code>로 학습 열에 맞춘다.</p>
+        <div class="pe-code pe-code-bare">
+        <pre><code>import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import f1_score
+from sklearn.model_selection import train_test_split
+train = pd.DataFrame({
+    "x": [1, 2, 3, 4, 5, 51, 52, 53, 54, 55, 91, 92, 93, 94, 95],
+    "g": ["P", "Q", "P", "Q", "P"] * 3,
+    "y": ["A"] * 5 + ["B"] * 5 + ["C"] * 5})
+test = pd.DataFrame({"x": [2, 53, 94], "g": ["P", "R", "Q"]})
+X, y = pd.get_dummies(train.drop(columns=["y"])), train["y"]
+T = pd.get_dummies(test).reindex(columns=X.columns, fill_value=0)
+print(list(X.columns), list(T.columns))
+X_tr, X_va, y_tr, y_va = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)
+clf = RandomForestClassifier(n_estimators=100, random_state=42)
+clf.fit(X_tr, y_tr)
+print(clf.classes_.tolist(), clf.predict_proba(X_va).shape)
+print(f1_score(y_va, clf.predict(X_va), average="macro"))
+print(clf.fit(X, y).predict(T).tolist())</code></pre>
+        </div>
+        <p>실행하면 두 열 목록이 <code>['x', 'g_P', 'g_Q']</code>로 같고, 범주는 <code>['A', 'B', 'C']</code>, 확률 배열 모양은 <code>(3, 3)</code>, 매크로 F1은 1.0, 평가 자료 예측은 <code>['A', 'B', 'C']</code>다. 학습 때 없던 범주 <code>R</code>은 <code>reindex</code>로 사라지고 나머지 더미 열이 0으로 채워진다.</p>
+      </details>
+
+      <article class="concept">
+        <h3>CSV 저장 형식과 제출 직전 재확인</h3>
+        <p>공식 체험환경 가이드 기준 제2유형 제출 파일은 지시된 열 이름으로 <strong>예측 결과 열 1개만</strong> 만들고, 자동 생성 인덱스 열을 빼며(<code>index=False</code>), 별도 디렉터리 없이 지시된 파일명으로 저장한다. ID 열을 함께 넣는 옛 형식은 쓰지 않는다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">코드 3: 저장 뒤 다시 읽어 행 수·열 이름·결측 확인</p>
+        <pre><code>import pandas as pd
+pred = [0.12, 0.85, 0.41]  # 범주 요구 시 [0, 1, 0] 형태
+pd.DataFrame({"pred": pred}).to_csv("result.csv", index=False)
+chk = pd.read_csv("result.csv")
+print(chk.shape, list(chk.columns), chk.isna().sum().to_dict())
+print(chk.head())</code></pre>
+        </div>
+      </article>
+    </section>
+
+    <section id="type3" class="essentials-section pe-track pe-track-t3" aria-labelledby="type3-title">
+      <header class="pe-section-head">
+        <h2 id="type3-title"><span class="pe-track-mark" aria-hidden="true">▲</span>작업형 3: 검정과 회귀 해석</h2>
+      </header>
+      <div class="table-wrap pe-stack-table" tabindex="0" aria-label="작업형 3 질문 유형별 검정과 회귀 선택표">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">질문 유형</th>
+              <th scope="col">검정·함수</th>
+              <th scope="col">읽을 값</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">표본 평균 vs 기준값</th>
+              <td data-label="검정·함수"><code>stats.ttest_1samp(a, popmean)</code></td>
+              <td data-label="읽을 값">t통계량, p값</td>
+            </tr>
+            <tr>
+              <th scope="row">독립 두 집단 평균 차이</th>
+              <td data-label="검정·함수"><code>stats.levene</code> 후 <code>stats.ttest_ind(..., equal_var)</code></td>
+              <td data-label="읽을 값">등분산 여부, t통계량, p값</td>
+            </tr>
+            <tr>
+              <th scope="row">정규성 확인 → 비모수 대안</th>
+              <td data-label="검정·함수"><code>stats.shapiro</code>, 독립 <code>stats.mannwhitneyu</code>, 대응 <code>stats.wilcoxon</code></td>
+              <td data-label="읽을 값">W통계량, p값(0.05 미만이면 정규성 기각)</td>
+            </tr>
+            <tr>
+              <th scope="row">세 집단 이상 평균 차이</th>
+              <td data-label="검정·함수"><code>stats.f_oneway</code> 또는 <code>anova_lm(smf.ols("y ~ C(g)", data).fit())</code></td>
+              <td data-label="읽을 값">F통계량, p값</td>
+            </tr>
+            <tr>
+              <th scope="row">두 연속 변수의 상관</th>
+              <td data-label="검정·함수"><code>stats.pearsonr</code>, 순위 기준 <code>stats.spearmanr</code></td>
+              <td data-label="읽을 값">상관계수, p값</td>
+            </tr>
+            <tr>
+              <th scope="row">동일 대상 전·후 평균 차이</th>
+              <td data-label="검정·함수"><code>stats.ttest_rel(after, before)</code></td>
+              <td data-label="읽을 값">차이 부호, t통계량, p값</td>
+            </tr>
+            <tr>
+              <th scope="row">관측 빈도 vs 기대 비율</th>
+              <td data-label="검정·함수"><code>stats.chisquare(f_obs, f_exp)</code></td>
+              <td data-label="읽을 값">카이제곱 통계량, p값</td>
+            </tr>
+            <tr>
+              <th scope="row">두 범주 변수의 독립성</th>
+              <td data-label="검정·함수"><code>pd.crosstab</code> + <code>stats.chi2_contingency</code></td>
+              <td data-label="읽을 값">통계량, p값, 자유도, 기대빈도</td>
+            </tr>
+            <tr>
+              <th scope="row">연속 목표변수 회귀</th>
+              <td data-label="검정·함수"><code>smf.ols("y ~ x1 + C(cat)", data).fit()</code></td>
+              <td data-label="읽을 값">회귀계수, p값, R<sup>2</sup></td>
+            </tr>
+            <tr>
+              <th scope="row">이진 목표변수 회귀</th>
+              <td data-label="검정·함수"><code>smf.logit("y ~ x1 + x2", data).fit()</code></td>
+              <td data-label="읽을 값">회귀계수, 오즈비(<code>np.exp</code>), p값, 예측확률, 로그우도·이탈도·AIC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="concept">
+        <h3>1. t-검정 3종과 등분산·단측 옵션</h3>
+        <p>연속 변수의 평균 차이를 검정할 때 단일표본·독립표본·대응표본을 구분해 함수를 고른다. 독립표본 검정은 두 집단의 분산이 같은지에 따라 계산식이 달라진다. <code>levene</code> 검정 p값이 0.05 이상이면 <code>equal_var=True</code>, 미만이면 <code>equal_var=False</code>를 준다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">코드 1: 단일·독립·대응표본 t-검정</p>
+        <pre><code>from scipy import stats
+a = [72, 75, 78, 74, 80, 77]
+b = [68, 70, 71, 69, 73, 72]
+before = [60, 62, 65, 63, 64, 66]
+after = [65, 66, 70, 67, 68, 71]
+t1, p1 = stats.ttest_1samp(a, popmean=70, alternative="two-sided")
+_, p_lev = stats.levene(a, b)
+t2, p2 = stats.ttest_ind(a, b, equal_var=(p_lev &gt;= 0.05))
+t3, p3 = stats.ttest_rel(after, before, alternative="greater")
+print("1samp:", round(t1, 4), round(p1, 4))
+print("ind:", round(t2, 4), round(p2, 4), "levene_p:", round(p_lev, 4))
+print("rel:", round(t3, 4), round(p3, 4))</code></pre>
+        </div>
+        <div class="pe-judge">
+        <p class="essentials-code-label">실행 결과 읽기</p>
+        <div class="table-wrap pe-judge-table pe-two-col-table" tabindex="0" aria-label="t-검정 실행 결과와 판단">
+          <table>
+            <thead><tr><th scope="col">출력</th><th scope="col">판단(유의수준 0.05)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>1samp: 5.0709 0.0039</code></th><td>p값 0.0039 &lt; 0.05이므로 귀무가설(평균=70)을 기각한다. t가 양수이므로 <code>a</code>의 평균은 70보다 크다.</td></tr>
+              <tr><th scope="row"><code>ind: 3.9054 0.0029 levene_p: 0.2398</code></th><td>levene p값 0.2398 ≥ 0.05이므로 등분산을 가정했다(<code>equal_var=True</code>). t-검정 p값 0.0029 &lt; 0.05이므로 두 집단 평균이 다르다고 판단한다.</td></tr>
+              <tr><th scope="row"><code>rel: 20.1246 0.0</code></th><td>p값이 소수 넷째 자리에서 반올림되어 0.0으로 보인다. 0.05보다 작으므로 "처치 후 평균이 증가했다"는 대립가설을 채택한다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <h3>2. 카이제곱 적합도와 독립성 검정</h3>
+        <p>범주형 자료의 빈도가 기대 비율과 맞는지 볼 때는 적합도 검정(<code>chisquare</code>), 두 범주 변수가 서로 독립인지 볼 때는 교차표(<code>pd.crosstab</code>)와 독립성 검정(<code>chi2_contingency</code>)을 쓴다. <code>chi2_contingency</code>는 <code>(통계량, p값, 자유도, 기대빈도 배열)</code> 4개 값을 튜플로 반환한다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">코드 2: 적합도와 독립성 카이제곱 검정</p>
+        <pre><code>import pandas as pd
+from scipy import stats
+obs = [30, 50, 20]
+exp = [25, 50, 25]
+c_stat, c_p = stats.chisquare(f_obs=obs, f_exp=exp)
+print("gof:", round(c_stat, 4), round(c_p, 4))
+df = pd.DataFrame({
+    "grp": ["A", "A", "A", "A", "B", "B", "B", "B"],
+    "buy": [1, 1, 1, 0, 0, 0, 1, 0],
+})
+tab = pd.crosstab(df["grp"], df["buy"])
+stat, p, dof, expected = stats.chi2_contingency(tab)
+print("ind:", round(stat, 4), round(p, 4), "dof:", dof)
+print(pd.DataFrame(expected, index=tab.index, columns=tab.columns))</code></pre>
+        </div>
+        <p>실행하면 <code>gof: 2.0 0.3679</code>와 <code>ind: 0.5 0.4795 dof: 1</code>이 나온다. 두 p값 모두 0.05 이상이므로 관측 빈도가 기대 비율과 다르다고 할 수 없고, 집단(<code>grp</code>)과 구매(<code>buy</code>)가 관련 있다고 할 수도 없다. 교차표의 자유도는 (행 수−1)×(열 수−1)=1이다. 마지막 줄은 기대빈도를 교차표 모양으로 보여 주며 이 예시는 네 칸 모두 2.0이다. 카이제곱 근사는 보통 기대빈도가 5 이상일 때 믿을 만하므로 실제 자료였다면 이 결과를 조심해서 읽는다. 지문이 기대빈도를 물으면 이 표의 값을 답한다.</p>
+        <p>적합도 검정의 <code>f_exp</code>는 비율이 아니라 빈도다. 비율이 주어지면 <code>[0.25, 0.5, 0.25]</code>에 관측 합계 <code>sum(obs)</code>를 곱해 넣는다. 합계가 다르면 <code>ValueError</code>가 난다.</p>
+        <p class="muted">2×2 교차표에서 <code>chi2_contingency</code>는 기본적으로 예이츠 연속성 보정(<code>correction=True</code>)을 적용한다. 문제가 보정 없는 피어슨 카이제곱 통계량을 요구하면 <code>correction=False</code>를 지정한다.</p>
+      </article>
+
+      <article class="concept">
+        <h3>3. 선형회귀와 로지스틱 회귀 해석</h3>
+        <p>수식 기반 최소제곱법(ordinary least squares, OLS) <code>smf.ols</code>와 로지스틱 회귀 <code>smf.logit</code>은 절편을 자동으로 포함한다. 선형회귀의 계수 부호는 다른 변수를 고정했을 때 설명변수가 1단위 늘면 목표변수 평균이 증가(+) 또는 감소(-)하는 방향을 뜻한다. R<sup>2</sup>는 모형이 목표변수 변동을 설명하는 비율이다. 로지스틱 회귀의 계수는 로그오즈 변화량이므로 지수 변환한 <code>np.exp(coef)</code>가 오즈비(odds ratio)가 되며, 1보다 크면 사건 발생 오즈가 늘고 1보다 작으면 준다.</p>
+        <div class="pe-code">
+        <p class="essentials-code-label">코드 3: 선형회귀와 로지스틱 회귀</p>
+        <pre><code>import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+df = pd.DataFrame({
+    "x1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "x2": [3, 1, 4, 1, 5, 2, 6, 2, 3, 5, 4, 6],
+    "cat": ["A", "B"] * 6,
+    "y_reg": [12, 15, 19, 21, 26, 28, 33, 36, 40, 42, 47, 50],
+    "y_bin": [0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1],
+})
+ols = smf.ols("y_reg ~ x1 + C(cat)", data=df).fit()
+print("R2:", round(ols.rsquared, 4))
+print(ols.params.round(4))
+print(ols.pvalues.round(4))
+logit = smf.logit("y_bin ~ x1 + x2", data=df).fit(disp=False)
+print("coef:", logit.params.round(4).to_dict())
+print("odds_ratio:", np.exp(logit.params).round(4).to_dict())
+print("pvalues:", logit.pvalues.round(4).to_dict())</code></pre>
+        </div>
+        <div class="pe-judge">
+        <p class="essentials-code-label">실행 결과 읽기</p>
+        <div class="table-wrap pe-judge-table pe-two-col-table" tabindex="0" aria-label="회귀 실행 결과와 판단">
+          <table>
+            <thead><tr><th scope="col">출력</th><th scope="col">판단(유의수준 0.05)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>R2: 0.9991</code></th><td>선형회귀 모형이 <code>y_reg</code> 변동의 약 99.9%를 설명한다.</td></tr>
+              <tr><th scope="row"><code>x1</code> 계수 3.5071, p값 0.0000</th><td><code>cat</code>이 같을 때 <code>x1</code>이 1 늘면 <code>y_reg</code> 평균이 약 3.51 늘고, p값이 0.05보다 작으므로 유의하다.</td></tr>
+              <tr><th scope="row"><code>C(cat)[T.B]</code> 계수 −1.0071, p값 0.0022</th><td>기준 범주 A에 비해 B의 <code>y_reg</code> 평균이 약 1.01 낮고, 유의하다. 범주형 변수는 알파벳순 첫 범주가 기준이 된다.</td></tr>
+              <tr><th scope="row">로지스틱 <code>x1</code> 계수 0.4657, 오즈비 1.5932, p값 0.0814</th><td><code>x1</code>이 1 늘면 사건 오즈가 약 1.59배가 되는 방향이지만, p값 0.0814 ≥ 0.05이므로 유의하다고 할 수 없다.</td></tr>
+              <tr><th scope="row">로지스틱 <code>x2</code> 오즈비 0.6213, p값 0.3103</th><td>오즈비가 1보다 작아 오즈가 줄어드는 방향이지만 유의하지 않다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </article>
+
+      <details class="essentials-details">
+        <summary>보강 4(10분): 정규성, 비모수, 분산분석, 상관 검정</summary>
+        <p>정규성 검정(<code>shapiro</code>)의 귀무가설은 "정규분포를 따른다"이다. p값이 0.05 이상이면 t-검정을 쓰고, 0.05 미만이면 독립 두 집단은 <code>mannwhitneyu</code>, 같은 대상 전·후는 <code>wilcoxon</code>을 쓴다. 지문이 검정을 지정하면 정규성 결과와 관계없이 지정한 검정을 쓴다. 세 집단 이상이면 일원분산분석(<code>f_oneway</code>), 두 연속 변수의 관계는 상관 검정(<code>pearsonr</code>, 순위 기준 <code>spearmanr</code>)이다.</p>
+        <div class="pe-code pe-code-bare">
+        <pre><code>from scipy import stats
+a = [72, 75, 78, 74, 80, 77]
+b = [68, 70, 71, 69, 73, 72]
+c = [65, 66, 70, 64, 69, 67]
+before = [60, 62, 65, 63, 64, 66]
+after = [65, 66, 70, 67, 68, 71]
+res = {
+    "shapiro_a": stats.shapiro(a),
+    "mannwhitneyu": stats.mannwhitneyu(a, b, alternative="two-sided"),
+    "wilcoxon": stats.wilcoxon(after, before, alternative="greater"),
+    "f_oneway": stats.f_oneway(a, b, c),
+    "pearsonr": stats.pearsonr(a, b),
+    "spearmanr": stats.spearmanr(a, b),
+}
+for k, (s, p) in res.items():
+    print(k, round(s, 4), round(p, 4))</code></pre>
+        </div>
+        <div class="pe-judge pe-judge-bare">
+        <div class="table-wrap pe-judge-table pe-two-col-table" tabindex="0" aria-label="정규성·비모수·분산분석·상관 검정 실행 결과와 판단">
+          <table>
+            <thead><tr><th scope="col">출력</th><th scope="col">판단(유의수준 0.05)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>shapiro_a 0.9884 0.985</code></th><td>p값 ≥ 0.05라 정규성을 기각하지 못한다. t-검정을 쓸 수 있다.</td></tr>
+              <tr><th scope="row"><code>mannwhitneyu 34.5 0.0103</code></th><td>두 집단의 분포 위치가 다르다고 판단한다.</td></tr>
+              <tr><th scope="row"><code>wilcoxon 21.0 0.0156</code></th><td><code>after − before</code>가 0보다 크다는 단측 대립가설을 채택한다.</td></tr>
+              <tr><th scope="row"><code>f_oneway 22.1911 0.0</code></th><td>p값이 반올림되어 0.0이다. 세 집단 중 적어도 한 쌍의 평균이 다르다. 어느 쌍인지는 사후검정이 따로 필요하다.</td></tr>
+              <tr><th scope="row"><code>pearsonr 0.959 0.0025</code>, <code>spearmanr 0.9429 0.0048</code></th><td>양의 상관이 유의하다. 피어슨은 선형 관계, 스피어만은 순위의 단조 관계를 본다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </details>
+
+      <details class="essentials-details">
+        <summary>보강 5(10분): 회귀 예측값, 잔차, 신뢰구간, 분산분석표, 이탈도</summary>
+        <p>작업형 3 회귀 문항은 계수와 p값 외에 새 자료의 예측값, 잔차, 신뢰구간, 로지스틱 회귀의 예측확률과 이탈도를 자주 묻는다. 잔차는 실제값에서 예측값을 뺀 값(<code>resid</code>)이다.</p>
+        <div class="pe-code pe-code-bare">
+        <pre><code>import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+from statsmodels.stats.anova import anova_lm
+df = pd.DataFrame({"x": [1, 2, 3, 4], "y": [2, 4, 5, 9]})
+ols = smf.ols("y ~ x", data=df).fit()
+new = pd.DataFrame({"x": [2.5]})
+sf = ols.get_prediction(new).summary_frame(alpha=0.05)
+print("resid:", ols.resid.round(2).tolist())
+print("x_ci:", ols.conf_int(alpha=0.05).loc["x"].round(4).tolist())
+print(sf[["mean", "mean_ci_lower", "mean_ci_upper",
+          "obs_ci_lower", "obs_ci_upper"]].round(4))
+g = pd.DataFrame({"g": ["A"] * 3 + ["B"] * 3 + ["C"] * 3,
+                  "y": [10, 12, 14, 15, 17, 19, 20, 22, 24]})
+tbl = anova_lm(smf.ols("y ~ C(g)", data=g).fit())
+print(tbl.loc["C(g)", ["F", "PR(&gt;F)"]].round(4).tolist())
+d2 = pd.DataFrame({"x": [0, 0, 0, 0, 1, 1, 1, 1],
+                   "y": [1, 0, 0, 0, 1, 1, 1, 0]})
+logit = smf.logit("y ~ x", data=d2).fit(disp=False)
+print("prob:", round(logit.predict(pd.DataFrame({"x": [1]}))[0], 4))
+print("or_x:", round(np.exp(logit.params["x"]), 4),
+      "or_x*2:", round(np.exp(logit.params["x"] * 2), 4))
+print("llf:", round(logit.llf, 4), "deviance:", round(-2 * logit.llf, 4),
+      "aic:", round(logit.aic, 4))</code></pre>
+        </div>
+        <ul class="check-list">
+          <li><strong>신뢰구간:</strong> <code>x_ci</code> [0.3745, 4.0255]는 기울기의 95% 신뢰구간이다. 0을 포함하지 않으므로 유의수준 0.05에서 기울기가 0이 아니다.</li>
+          <li><strong>예측구간:</strong> x=2.5의 예측값은 5.0이다. <code>mean_ci</code>(2.9591~7.0409)는 평균 반응의 신뢰구간, <code>obs_ci</code>(0.4363~9.5637)는 개별 관측값의 예측구간이라 더 넓다.</li>
+          <li><strong>분산분석표:</strong> <code>anova_lm</code>의 <code>F</code> 18.75와 <code>PR(&gt;F)</code> 0.0026이 <code>f_oneway</code> 결과와 같다.</li>
+          <li><strong>로지스틱:</strong> <code>predict</code>는 확률 0.75를 준다. 오즈비 9.0은 x가 1 늘 때 오즈가 9배라는 뜻이고, 2 늘 때는 <code>np.exp(coef * 2)</code>=81배다. 0/1 자료의 잔차이탈도는 <code>-2 * llf</code>=8.9974, AIC는 <code>aic</code>=12.9974다.</li>
+        </ul>
+      </details>
+
+      <aside class="warning pe-rule-box" aria-label="가설검정 판독과 반올림 규칙">
+        <h3>판독 규칙과 자주 놓치는 3가지</h3>
+        <ul class="check-list">
+          <li><strong>귀무가설 판단(유의수준 0.05):</strong> <code>p값 &lt; 0.05</code>이면 귀무가설을 기각한다. <code>p값 &gt;= 0.05</code>이면 귀무가설을 기각하지 못한다. 이는 귀무가설이 참이라는 증명이 아니라 기각할 근거가 부족하다는 뜻이다.</li>
+          <li><strong>단측·양측 방향:</strong> "다르다"는 <code>alternative="two-sided"</code>, "크다·증가했다"는 <code>"greater"</code>, "작다·감소했다"는 <code>"less"</code>를 고른다. 대응표본 <code>ttest_rel(after, before)</code>은 첫째 인자에서 둘째 인자를 뺀 부호가 기준이다.</li>
+          <li><strong>소수점 반올림:</strong> 중간 계산 단계에서 값을 자르지 말고 최종 출력할 때만 지시된 자릿수로 반올림해 답안 화면에 입력한다.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="checklist" class="essentials-section" aria-labelledby="checklist-title">
+      <header class="pe-section-head">
+        <h2 id="checklist-title">감점 실수 9가지와 제출 직전 체크리스트</h2>
+      </header>
+      <div class="table-wrap pe-stack-table" tabindex="0" aria-label="실기 자주 하는 실수와 예방법 9가지">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">자주 하는 실수</th>
+              <th scope="col">발생하는 문제</th>
+              <th scope="col">예방 방법</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. <code>test</code>에 <code>fit_transform</code> 호출</th>
+              <td data-label="발생하는 문제">평가 자료 통계량이 전처리에 섞여 데이터 누수 발생</td>
+              <td data-label="예방 방법"><code>train</code>에서만 <code>fit</code>하고 <code>test</code>에는 <code>transform</code>만 적용</td>
+            </tr>
+            <tr>
+              <th scope="row">2. <code>test</code> 결측 행 삭제</th>
+              <td data-label="발생하는 문제">예측 행 수가 평가 자료 행 수와 달라 채점 오류</td>
+              <td data-label="예방 방법"><code>test</code> 행은 삭제하지 말고 <code>SimpleImputer</code>로 대체</td>
+            </tr>
+            <tr>
+              <th scope="row">3. <code>index=False</code> 누락</th>
+              <td data-label="발생하는 문제">인덱스 열이 함께 저장되어 열 개수 조건 불일치</td>
+              <td data-label="예방 방법"><code>to_csv("result.csv", index=False)</code> 고정 사용</td>
+            </tr>
+            <tr>
+              <th scope="row">4. <code>predict</code>와 <code>predict_proba</code> 혼동</th>
+              <td data-label="발생하는 문제">확률 제출 문제에 0/1 범주를 내거나 반대로 제출</td>
+              <td data-label="예방 방법">지문에서 "확률"과 "분류·범주" 표현을 먼저 확인</td>
+            </tr>
+            <tr>
+              <th scope="row">5. 조건 필터 괄호 누락</th>
+              <td data-label="발생하는 문제">연산자 우선순위 오류로 <code>ValueError</code> 또는 오답</td>
+              <td data-label="예방 방법"><code>&amp;</code>·<code>|</code>·<code>~</code> 앞뒤 비교식을 각각 소괄호로 감싸기</td>
+            </tr>
+            <tr>
+              <th scope="row">6. <code>print()</code> 누락</th>
+              <td data-label="발생하는 문제">노트북 환경이 아니어서 결과값이 화면에 표시되지 않음</td>
+              <td data-label="예방 방법">확인할 수치·표·검증 점수를 모두 <code>print()</code>로 출력</td>
+            </tr>
+            <tr>
+              <th scope="row">7. 검정 옵션 미확인</th>
+              <td data-label="발생하는 문제">등분산·단측 방향·연속성 보정 차이로 p값 오차</td>
+              <td data-label="예방 방법"><code>equal_var</code>, <code>alternative</code>, <code>correction</code>을 지문과 대조</td>
+            </tr>
+            <tr>
+              <th scope="row">8. 버전 비호환 함수 사용</th>
+              <td data-label="발생하는 문제">시험장 버전에 없는 함수·인자(<code>root_mean_squared_error</code>, <code>squared=False</code>)나 미지 범주 오류</td>
+              <td data-label="예방 방법"><code>np.sqrt(mean_squared_error(...))</code>, <code>handle_unknown="ignore"</code> 사용</td>
+            </tr>
+            <tr>
+              <th scope="row">9. 열 이름·파일명·반올림 오타</th>
+              <td data-label="발생하는 문제">형식 오류 메시지 또는 채점 파일 인식 실패</td>
+              <td data-label="예방 방법">별도 디렉터리 없이 지시 파일명·열 이름·자릿수 그대로 일치</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="concept">
+        <h3>시험장·제출 직전 체크리스트</h3>
+        <ul class="check-list">
+          <li><strong>입실 전:</strong> 신분증과 수험표를 챙겨 09:30까지 지정 좌석에 입실한다. 계산기와 전자통신기기는 쓸 수 없고, 실기시험은 책상 위에 필기구도 둘 수 없다.</li>
+          <li><strong>시작 직후:</strong> 필요하면 패키지 확인 코드로 버전을 확인하고, 저장 버튼으로 풀이 코드를 주기적으로 저장한다.</li>
+          <li><strong>실행 시간:</strong> 코드 실행 1분 제한에 걸리지 않도록 무거운 탐색 대신 기본 모형으로 1차 제출을 먼저 확보한다.</li>
+          <li><strong>작업형 1:</strong> 결측·이상치·정렬 순서를 지문 그대로 적용했는지 확인하고 <code>print()</code>로 최종 값을 읽는다.</li>
+          <li><strong>작업형 2 파일 형식:</strong> 예측 결과 열 1개만 있는지, 지시된 열 이름·파일명인지, 별도 디렉터리 경로를 쓰지 않았는지 확인한다.</li>
+          <li><strong>작업형 2 재읽기:</strong> <code>pd.read_csv("result.csv")</code>로 다시 읽어 행 수가 <code>len(test)</code>와 같고 결측치가 0개인지 <code>print()</code>로 확인한다.</li>
+          <li><strong>작업형 2 값 범위:</strong> 확률 요구 문제면 0~1 사이 실수인지, 범주 요구 문제면 지시된 클래스 값인지 확인한다.</li>
+          <li><strong>작업형 3 판독:</strong> 유의수준(보통 0.05), 단측·양측 방향, 선형 계수와 로지스틱 오즈비 구분을 지문과 다시 대조한다.</li>
+          <li><strong>최종 제출:</strong> 제1·3유형은 별도 답안 제출 화면에서 소문항 순서와 반올림 자릿수 오류 메시지가 없는지 확인한 뒤 제출한다.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="sources" class="essentials-section" aria-labelledby="sources-title">
+      <header class="pe-section-head">
+        <h2 id="sources-title">공식 자료와 이어서 볼 페이지</h2>
+      </header>
+      <p class="source-note">아래 DATAQ 공식 링크와 시험 운영 정보는 <strong>2026-11-24</strong>에 확인했고, 작업형별 배점과 패키지 버전이 공개되지 않았음을 <strong>2026-11-26</strong>에 다시 확인했다. 시험 전날 최신 공지를 다시 확인한다.</p>
+      <ul class="sources">
+        <li><a href="https://www.dataq.or.kr/www/accept/schedule.do">DATAQ · 시험 일정</a> — 2026년 제13회 실기 시험일(11월 28일)과 합격 예정자 발표일(12월 18일).</li>
+        <li><a href="https://www.dataq.or.kr/www/sub/a_07.do">DATAQ · 빅데이터분석기사 종목 안내</a> — CBT 통합형 구성, 180분, 100점 만점, 60점 이상 합격 기준과 출제기준 적용기간(2024.1.1~2026.12.31).</li>
+        <li><a href="https://www.dataq.or.kr/www/accept/warning.do">DATAQ · 수험자 유의사항</a> — 입실(09:30)·시험(10:00~13:00)·화장실(10:30)·퇴실(11:30) 시간, 반입 제한과 부정행위 규정.</li>
+        <li><a href="https://kr.object.gov-ncloudstorage.com/dataq/dataq-10th/%5BK-DATA%5D%20%EB%B9%85%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B6%84%EC%84%9D%EA%B8%B0%EC%82%AC%20%EC%8B%A4%EA%B8%B0%20%EC%B2%B4%ED%97%98%ED%99%98%EA%B2%BD%20%EA%B0%80%EC%9D%B4%EB%93%9C_250605.pdf">DATAQ · 실기 체험환경 가이드(Portable Document Format, PDF, 2025-06-05 판)</a> — Chrome CBT 조작, 1분 실행 제한, 패키지 확인 코드, 유형별 답안·CSV 제출 방식.</li>
+        <li><a href="https://dataq.goorm.io/exam/3/%EC%B2%B4%ED%97%98%ED%95%98%EA%B8%B0/quiz/1">DATAQ · 실기 체험환경</a> — 실제 시험과 같은 클라우드 기반 CBT 화면 조작 확인(실제 출제 경향과 다를 수 있음).</li>
+      </ul>
+      <div class="essentials-links" aria-label="이어서 볼 내부 자료">
+        <a class="button secondary" href="exam-guide.html">시험 일정과 당일 안내</a>
+        <a class="button secondary" href="../practice/practical-pipeline.html">분류 실기 파이프라인 상세</a>
+        <a class="button secondary" href="../index.html">학습 홈으로 이동</a>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="학습 이동"><a href="../index.html">← 학습 홈</a><a href="exam-guide.html">시험 안내 →</a></nav>
+  </main>
+
+  <footer><div class="page pe-container"><p>빅데이터분석기사 · 실기 핵심 자료집 · 공식 정보 확인일 2026-11-24, 재확인 2026-11-26</p></div></footer>
+  <script src="../study.js" defer></script>
+</body>
+</html>

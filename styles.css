@@ -1319,3 +1319,47 @@ footer p {
     color: black;
   }
 }
+
+/* 실기 핵심 자료집 */
+.essentials-section {
+  scroll-margin-top: 4.5rem;
+}
+
+.essentials-section code {
+  overflow-wrap: anywhere;
+}
+
+.essentials-section pre code {
+  overflow-wrap: normal;
+}
+
+.essentials-quick-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.essentials-quick-list li {
+  margin-bottom: 0.45rem;
+}
+
+.essentials-quick-list li:last-child {
+  margin-bottom: 0;
+}
+
+.essentials-code-label {
+  margin: 1.25rem 0 -0.75rem;
+  color: var(--accent-dark);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.essentials-details pre {
+  margin: 0.5rem 0 1rem;
+}
+
+.essentials-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
