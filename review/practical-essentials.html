@@ -139,7 +139,7 @@ OutputDataSet = pandas.DataFrame(sorted(
 print(OutputDataSet)</code></pre>
         </div>
       </details>
-      <p class="source-note">아래 모든 예제 코드는 pandas 1.5.3·scikit-learn 1.2.2·scipy 1.10.1·statsmodels 0.13.5에서 실행해 확인했고, 최신 버전에서 없어진 인자(<code>squared=False</code> 등)는 쓰지 않았다. 시험 환경의 실제 버전은 위 확인 코드로 본다. 코드가 오류 없이 실행되면 Warning 메시지는 무시해도 된다.</p>
+      <p class="source-note">아래 모든 예제 코드는 pandas 1.5.3·scikit-learn 1.2.2·scipy 1.10.1·statsmodels 0.13.5에서 실행해 확인했고, 최신 버전에서 없어진 인자(<code>squared=False</code> 등)는 쓰지 않았다. 시험 환경의 실제 버전은 위 확인 코드로 본다. <code>FutureWarning</code>처럼 앞으로 바뀔 기능을 알리는 경고는 무시해도 된다. statsmodels의 <code>ConvergenceWarning</code>처럼 모형이 수렴하지 않았다는 경고가 나오면 결과를 답안에 옮기기 전에 원인을 확인한다.</p>
       <h3>180분 권장 시간 배분</h3>
       <ol class="steps">
         <li><strong>0~35분</strong><span><strong>작업형 1:</strong> 문제 조건을 먼저 읽고 <code>pandas</code>로 결측·집계·필터를 처리한 뒤 별도 답안 화면에 지시된 형식으로 입력한다.</span></li>
@@ -255,7 +255,7 @@ multi = df.groupby("g")["v"].agg(["mean", "max"]).reset_index()
 print(one)
 print(multi)</code></pre>
         </div>
-        <p><strong>자주 틀리는 조건:</strong> <code>df.groupby("g").mean()</code>처럼 집계 대상 열을 생략하면 문자열 열 때문에 경고가 생기거나 의도치 않은 열이 섞이므로 <code>["v"]</code>를 명시한다.</p>
+        <p><strong>자주 틀리는 조건:</strong> <code>df.groupby("g").mean()</code>처럼 집계 대상 열을 생략하면 pandas 1.5.3은 문자열 열 때문에 경고를 내고, 그 경고문은 이후 버전에서 <code>TypeError</code>가 난다고 알린다. 그러니 <code>["v"]</code>를 명시한다. 행 수를 그대로 둔 채 그룹 평균을 각 행에 붙이거나 그룹 평균으로 결측을 채울 때는 <code>df.groupby("g")["v"].transform("mean")</code>을 쓴다.</p>
       </article>
 
       <article class="concept">
@@ -425,10 +425,11 @@ print(df[["sales", "prev", "cum"]])</code></pre>
 
       <article class="concept">
         <h3>분류 제출 최소 틀</h3>
-        <p>전처리와 분류 모형을 하나의 <code>Pipeline</code>에 묶으면 검증 자료와 평가 자료에도 <code>train</code>에서 구한 기준만 적용하므로 데이터 누수를 막는다. 문제가 범주(레이블)를 요구하면 마지막 <code>out</code> 줄을 <code>pipe.predict(test)</code>로 바꾼다. 행 번호처럼 뜻 없는 행 식별자(identifier, ID) 열은 목표 열과 함께 입력에서 뺀다. 문자열 ID를 남기면 원핫인코딩으로 수천 개 열이 생겨 1분 제한을 넘길 수 있다. 예제의 <code>test_size=0.5</code>는 8행짜리 예시 자료 때문이며 실제 자료에서는 0.2를 쓴다.</p>
+        <p>전처리와 분류 모형을 하나의 <code>Pipeline</code>에 묶으면 검증 자료와 평가 자료에도 <code>train</code>에서 구한 기준만 적용하므로 데이터 누수를 막는다. 문제가 범주(레이블)를 요구하면 마지막 <code>out</code> 줄을 <code>pipe.predict(test)</code>로 바꾼다. 행 번호처럼 뜻 없는 행 식별자(identifier, ID) 열은 목표 열과 함께 입력에서 뺀다. 문자열 ID를 남기면 원핫인코딩으로 수천 개 열이 생겨 1분 제한을 넘길 수 있다. 예제의 <code>test_size=0.5</code>는 8행짜리 예시 자료 때문이며 실제 자료에서는 0.2를 쓴다. <code>[:, 1]</code>은 <code>pipe.classes_</code>의 두 번째 범주 확률이다. 목표가 <code>"Yes"</code>·<code>"No"</code> 같은 문자열이면 <code>print(pipe.classes_)</code>로 순서를 확인하고, <code>f1_score</code>에 <code>pos_label="Yes"</code>처럼 양성 범주를 준다. 주지 않으면 <code>ValueError</code>가 난다.</p>
         <div class="pe-code">
         <p class="essentials-code-label">코드 1: 분류 전체 제출 틀(확률 기준)</p>
-        <pre><code>import pandas as pd
+        <pre><code>import numpy as np
+import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
@@ -437,8 +438,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # train = pd.read_csv("data/train.csv")
+# test = pd.read_csv("data/test.csv")
 train = pd.DataFrame({"x": [25, 42, None, 51, 28, 39, 46, 31],
-    "g": ["A", "B", "A", None, "B", "A", "B", "A"],
+    "g": ["A", "B", "A", np.nan, "B", "A", "B", "A"],
     "y": [0, 1, 0, 1, 0, 1, 1, 0]})
 test = pd.DataFrame({"x": [30, None, 48], "g": ["A", "C", "B"]})
 # ID 열이 있으면 함께 뺀다: train.drop(columns=["id", "y"])
@@ -481,10 +483,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # train = pd.read_csv("data/train.csv")
+# test = pd.read_csv("data/test.csv")
 train = pd.DataFrame({
     "area": [50, 75, None, 90, 60, 82, 110, 55,
              68, 95, 72, 120, 58, 88, 102, 64],
-    "g": ["A", "B", "A", None, "B", "A", "B", "A",
+    "g": ["A", "B", "A", np.nan, "B", "A", "B", "A",
           "B", "A", "B", "A", "A", "B", "A", "B"],
     "y": [200, 310, 220, 390, 250, 340, 460, 230,
           290, 380, 300, 470, 240, 370, 410, 270]})
@@ -514,7 +517,7 @@ pd.DataFrame({"pred": out}).to_csv("result.csv", index=False)</code></pre>
 
       <details class="essentials-details">
         <summary>보강(5분): 다중분류와 <code>get_dummies</code>를 쓸 때</summary>
-        <p>목표 범주가 3개 이상이면 <code>predict_proba</code>가 범주 수만큼 열을 돌려주므로 <code>[:, 1]</code>로 자르면 틀린다. 열 순서는 <code>clf.classes_</code>와 같다. <code>f1_score</code>는 <code>average="macro"</code> 같은 평균 방식을 주지 않으면 <code>ValueError</code>가 난다. 다중분류 ROC-AUC는 <code>roc_auc_score(y_va, prob, multi_class="ovr")</code>로 구한다. 파이프라인 대신 <code>pd.get_dummies</code>로 인코딩하면 <code>test</code>에만 있거나 빠진 범주 때문에 열이 달라지므로 <code>reindex(columns=X.columns, fill_value=0)</code>로 학습 열에 맞춘다.</p>
+        <p>목표 범주가 3개 이상이면 <code>predict_proba</code>가 범주 수만큼 열을 돌려주므로 <code>[:, 1]</code>로 자르면 틀린다. 열 순서는 <code>clf.classes_</code>와 같다. <code>f1_score</code>는 <code>average="macro"</code> 같은 평균 방식을 주지 않으면 <code>ValueError</code>가 난다. 다중분류 ROC-AUC는 <code>roc_auc_score(y_va, prob, multi_class="ovr")</code>로 구한다. 파이프라인 대신 <code>pd.get_dummies</code>로 인코딩하면 <code>test</code>에만 있거나 빠진 범주 때문에 열이 달라지므로 <code>reindex(columns=X.columns, fill_value=0)</code>로 학습 열에 맞춘다. <code>get_dummies</code>는 결측을 채우지 않고, scikit-learn 1.2.2의 랜덤 포레스트는 결측이 있으면 <code>ValueError</code>를 내므로 수치 결측은 먼저 <code>fillna</code>로 채운다.</p>
         <div class="pe-code pe-code-bare">
         <pre><code>import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -541,12 +544,11 @@ print(clf.fit(X, y).predict(T).tolist())</code></pre>
 
       <article class="concept">
         <h3>CSV 저장 형식과 제출 직전 재확인</h3>
-        <p>공식 체험환경 가이드 기준 제2유형 제출 파일은 지시된 열 이름으로 <strong>예측 결과 열 1개만</strong> 만들고, 자동 생성 인덱스 열을 빼며(<code>index=False</code>), 별도 디렉터리 없이 지시된 파일명으로 저장한다. ID 열을 함께 넣는 옛 형식은 쓰지 않는다.</p>
+        <p>공식 체험환경 가이드 기준 제2유형 제출 파일은 지시된 열 이름으로 <strong>예측 결과 열 1개만</strong> 만들고, 자동 생성 인덱스 열을 빼며(<code>index=False</code>), 별도 디렉터리 없이 지시된 파일명으로 저장한다. 지문의 제출 예시가 이와 다르면 지문을 따른다.</p>
         <div class="pe-code">
         <p class="essentials-code-label">코드 3: 저장 뒤 다시 읽어 행 수·열 이름·결측 확인</p>
         <pre><code>import pandas as pd
-pred = [0.12, 0.85, 0.41]  # 범주 요구 시 [0, 1, 0] 형태
-pd.DataFrame({"pred": pred}).to_csv("result.csv", index=False)
+# 제출 틀의 to_csv 줄 뒤에 붙인다. 저장한 파일을 읽기만 한다.
 chk = pd.read_csv("result.csv")
 print(chk.shape, list(chk.columns), chk.isna().sum().to_dict())
 print(chk.head())</code></pre>
@@ -624,7 +626,7 @@ print(chk.head())</code></pre>
 
       <article class="concept">
         <h3>1. t-검정 3종과 등분산·단측 옵션</h3>
-        <p>연속 변수의 평균 차이를 검정할 때 단일표본·독립표본·대응표본을 구분해 함수를 고른다. 독립표본 검정은 두 집단의 분산이 같은지에 따라 계산식이 달라진다. <code>levene</code> 검정 p값이 0.05 이상이면 <code>equal_var=True</code>, 미만이면 <code>equal_var=False</code>를 준다.</p>
+        <p>연속 변수의 평균 차이를 검정할 때 단일표본·독립표본·대응표본을 구분해 함수를 고른다. 독립표본 검정은 두 집단의 분산이 같은지에 따라 계산식이 달라진다. <code>levene</code> 검정 p값이 0.05 이상이면 <code>equal_var=True</code>, 미만이면 <code>equal_var=False</code>를 준다. 표에서 집단을 뽑을 때는 <code>df.loc[df["grp"] == "A", "y"]</code>처럼 조건으로 고르고, 대응표본은 <code>df[["before", "after"]].dropna()</code>로 짝을 함께 남긴다. 자유도를 물으면 단일·대응표본은 n−1, 등분산 독립표본은 n1+n2−2다. scipy 1.10.1의 t-검정 결과에는 자유도 속성(<code>.df</code>)이 없다.</p>
         <div class="pe-code">
         <p class="essentials-code-label">코드 1: 단일·독립·대응표본 t-검정</p>
         <pre><code>from scipy import stats
@@ -646,7 +648,7 @@ print("rel:", round(t3, 4), round(p3, 4))</code></pre>
           <table>
             <thead><tr><th scope="col">출력</th><th scope="col">판단(유의수준 0.05)</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>1samp: 5.0709 0.0039</code></th><td>p값 0.0039 &lt; 0.05이므로 귀무가설(평균=70)을 기각한다. t가 양수이므로 <code>a</code>의 평균은 70보다 크다.</td></tr>
+              <tr><th scope="row"><code>1samp: 5.0709 0.0039</code></th><td>p값 0.0039 &lt; 0.05이므로 귀무가설(모평균=70)을 기각하고 모평균이 70과 다르다고 판단한다. t가 양수이므로 표본평균은 70보다 크다. "70보다 크다"를 검정하라는 지시면 <code>alternative="greater"</code>를 준다.</td></tr>
               <tr><th scope="row"><code>ind: 3.9054 0.0029 levene_p: 0.2398</code></th><td>levene p값 0.2398 ≥ 0.05이므로 등분산을 가정했다(<code>equal_var=True</code>). t-검정 p값 0.0029 &lt; 0.05이므로 두 집단 평균이 다르다고 판단한다.</td></tr>
               <tr><th scope="row"><code>rel: 20.1246 0.0</code></th><td>p값이 소수 넷째 자리에서 반올림되어 0.0으로 보인다. 0.05보다 작으므로 "처치 후 평균이 증가했다"는 대립가설을 채택한다.</td></tr>
             </tbody>
@@ -683,6 +685,7 @@ print(pd.DataFrame(expected, index=tab.index, columns=tab.columns))</code></pre>
       <article class="concept">
         <h3>3. 선형회귀와 로지스틱 회귀 해석</h3>
         <p>수식 기반 최소제곱법(ordinary least squares, OLS) <code>smf.ols</code>와 로지스틱 회귀 <code>smf.logit</code>은 절편을 자동으로 포함한다. 선형회귀의 계수 부호는 다른 변수를 고정했을 때 설명변수가 1단위 늘면 목표변수 평균이 증가(+) 또는 감소(-)하는 방향을 뜻한다. R<sup>2</sup>는 모형이 목표변수 변동을 설명하는 비율이다. 로지스틱 회귀의 계수는 로그오즈 변화량이므로 지수 변환한 <code>np.exp(coef)</code>가 오즈비(odds ratio)가 되며, 1보다 크면 사건 발생 오즈가 늘고 1보다 작으면 준다.</p>
+        <p>속성 이름이 기억나지 않으면 <code>print(ols.summary())</code>로 계수·p값·R<sup>2</sup>·수정 R<sup>2</sup>·F통계량을 한 번에 본다. 모형 전체 F검정은 <code>ols.fvalue</code>·<code>ols.f_pvalue</code>, 로지스틱 회귀의 우도비 검정은 <code>logit.llr</code>·<code>logit.llr_pvalue</code>로 읽는다. <code>smf.logit</code>의 목표변수가 문자열이면 <code>ValueError</code>가 나므로 0/1 숫자로 바꾼다. 1·2·3처럼 숫자로 적힌 범주 변수는 <code>C(열)</code>로 감싸야 범주로 다룬다.</p>
         <div class="pe-code">
         <p class="essentials-code-label">코드 3: 선형회귀와 로지스틱 회귀</p>
         <pre><code>import numpy as np
@@ -723,7 +726,7 @@ print("pvalues:", logit.pvalues.round(4).to_dict())</code></pre>
 
       <details class="essentials-details">
         <summary>보강 4(10분): 정규성, 비모수, 분산분석, 상관 검정</summary>
-        <p>정규성 검정(<code>shapiro</code>)의 귀무가설은 "정규분포를 따른다"이다. p값이 0.05 이상이면 t-검정을 쓰고, 0.05 미만이면 독립 두 집단은 <code>mannwhitneyu</code>, 같은 대상 전·후는 <code>wilcoxon</code>을 쓴다. 지문이 검정을 지정하면 정규성 결과와 관계없이 지정한 검정을 쓴다. 세 집단 이상이면 일원분산분석(<code>f_oneway</code>), 두 연속 변수의 관계는 상관 검정(<code>pearsonr</code>, 순위 기준 <code>spearmanr</code>)이다.</p>
+        <p>정규성 검정(<code>shapiro</code>)의 귀무가설은 "정규분포를 따른다"이다. p값이 0.05 이상이면 t-검정을 쓰고, 0.05 미만이면 독립 두 집단은 <code>mannwhitneyu</code>, 같은 대상 전·후는 <code>wilcoxon</code>을 쓴다. 대응표본의 정규성은 전·후 값 각각이 아니라 차이(<code>after − before</code>)로 본다. 지문이 검정을 지정하면 정규성 결과와 관계없이 지정한 검정을 쓴다. 세 집단 이상이면 일원분산분석(<code>f_oneway</code>), 두 연속 변수의 관계는 상관 검정(<code>pearsonr</code>, 순위 기준 <code>spearmanr</code>)이다.</p>
         <div class="pe-code pe-code-bare">
         <pre><code>from scipy import stats
 a = [72, 75, 78, 74, 80, 77]
